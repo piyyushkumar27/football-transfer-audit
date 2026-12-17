@@ -29,9 +29,10 @@ with sync_playwright() as p:
     findings=' '.join(page.locator('.key-findings').inner_text().split())
     check('Key findings preserve audited fee counts, spend leader and held-out MAE', all(x in findings for x in ['3,551','2,000','1,238','313','Chelsea','€2.88bn','€489,436']))
     page.get_by_role('button',name='Limitations and method').click()
-    expect(page.locator('.method')).to_be_visible()
-    check('Key-findings method link opens the existing methodology panel')
-    page.get_by_role('button',name='Close methodology').click()
+    expect(page.locator('.methodology-page')).to_be_visible()
+    methodology=' '.join(page.locator('.methodology-page').inner_text().split())
+    check('Methodology page documents scope, fee states, model split and limitations', all(x in methodology for x in ['Zero is a value. Unknown is missing.','2013–2023','2024','2025','No inflation adjustment.','Loans versus permanent transfers.','sell-on clauses','Transfermarkt valuations are estimates.']))
+    page.get_by_role('button',name='The audit',exact=True).click()
     page.evaluate('window.scrollTo(0,0)')
     page.screenshot(path=str(OUT/'desktop-overview.png'),full_page=True)
     check('Desktop overview and two charts render')
@@ -91,7 +92,7 @@ with sync_playwright() as p:
         expect(page.locator('.recharts-surface')).to_have_count(2)
         if width==390:page.screenshot(path=str(OUT/'mobile-overview.png'),full_page=True)
         check(f'{width}px overview has no page-level horizontal overflow',page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
-        for name in ['Value gaps','Twin finder','January lab']:
+        for name in ['Value gaps','Twin finder','January lab','Method']:
             page.get_by_role('button',name='Toggle navigation').click()
             page.get_by_role('button',name=name,exact=True).click()
             if name=='Twin finder':expect(page.locator('.twin-match')).to_have_count(5)

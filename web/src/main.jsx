@@ -46,6 +46,7 @@ import './wow.css';
 import './editorial.css';
 import './street.css';
 import './vibrant-findings.css';
+import './vibrant-methodology.css';
 import StreetEnergy from './StreetEnergy';
 const Matchday = lazy(() => import('./Wow'));
 const Cinema = lazy(() => import('./Wow').then((m) => ({ default: m.Cinema })));
@@ -58,6 +59,7 @@ const tabs = [
   ['twins', 'Twin finder'],
   ['january', 'January lab'],
   ['matchday', 'Matchday'],
+  ['methodology', 'Method'],
 ];
 function Select({ label, value, onChange, children }) {
   return (
@@ -299,11 +301,13 @@ function App() {
               exit={{ opacity: 0, y: reduced ? 0 : -6 }}
               transition={{ duration: reduced ? 0 : 0.16 }}
             >
-              {tab === 'overview' ? (
+              {tab === 'methodology' ? (
+                <Methodology data={data} />
+              ) : tab === 'overview' ? (
                 <Overview
                   data={data}
                   onTab={changeTab}
-                  onMethod={openMethod}
+                  onMethod={() => changeTab('methodology')}
                   onCinema={() => setCinema(true)}
                   cinemaTrigger={cinemaTrigger}
                   cinemaOpen={cinema}
@@ -383,12 +387,7 @@ function App() {
           TRANSFER AUDIT<span className="lime">.</span>
         </span>
         <p>A data story by Piyush. Not a verdict on a player.</p>
-        <button
-          onClick={() => {
-            setMethod(true);
-            setTimeout(() => document.querySelector('.method')?.scrollIntoView(), 0);
-          }}
-        >
+        <button onClick={() => changeTab('methodology')}>
           Sources & methodology <ArrowUpRight size={13} />
         </button>
         <p className="photo-credit">
@@ -401,6 +400,196 @@ function App() {
     </>
   );
 }
+function Methodology({ data }) {
+  return (
+    <article className="methodology-page" aria-labelledby="methodology-title">
+      <header className="methodology-hero">
+        <span className="eyebrow">THE RECEIPTS / METHOD & LIMITATIONS</span>
+        <h1 id="methodology-title">HOW THIS AUDIT WORKS.</h1>
+        <p>
+          Trace the source, follow the joins, inspect the model, and see what the available
+          data cannot establish. This is a transparent audit—not a definitive verdict on clubs,
+          players, or transfers.
+        </p>
+        <nav className="methodology-jumps" aria-label="Methodology sections">
+          <a href="#method-data">Data & joins</a>
+          <a href="#method-model">Value model</a>
+          <a href="#limitations">Known limitations</a>
+        </nav>
+      </header>
+      <section className="methodology-section" id="method-data">
+        <span className="methodology-step">01 / SOURCE AND JOINS</span>
+        <h2>One source snapshot. Several careful joins.</h2>
+        <p>
+          The audit uses the Kaggle <em>davidcariboo/player-scores</em> dataset, which
+          attributes the underlying transfer, player, club, match and valuation records to
+          Transfermarkt. The loaded snapshot is version {data.meta.version}, updated{' '}
+          {data.meta.source_updated}. The dataset’s Kaggle license label does not license
+          third-party photographs; see the separate portrait-rights note.
+        </p>
+        <ol className="method-steps">
+          <li>
+            Transfer rows are linked to player records by player ID. Club IDs are used when
+            available, but the source club dimension is not a complete global club directory;
+            unmatched references are not silently fabricated or dropped from the source audit.
+          </li>
+          <li>
+            Premier League candidate movements are identified using the destination club’s
+            observed participation in the source-labelled season. This creates candidates; it
+            does not verify that a record is a permanent signing or that the source transfer
+            type is complete.
+          </li>
+          <li>
+            Match results are converted to on-pitch points (3/1/0) for home and away clubs.
+            Appearance records connect players, games and their club/season context for
+            observed playing-time features. Missing joins remain a coverage limitation.
+          </li>
+          <li>
+            Valuation history and player appearances are ordered by date to construct strictly
+            earlier model inputs. Transfer fees are not used as model features or as the
+            model’s prediction target.
+          </li>
+        </ol>
+        <p className="methodology-source">
+          <a
+            href="https://www.kaggle.com/datasets/davidcariboo/player-scores"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Open the Kaggle source dataset <ExternalLink size={14} />
+          </a>
+          <span>Audit cutoff and row-level checks: reports/phase1_audit.md</span>
+        </p>
+      </section>
+      <section className="methodology-section" id="method-fees">
+        <span className="methodology-step">02 / RECORDED FEES</span>
+        <h2>Zero is a value. Unknown is missing.</h2>
+        <div className="methodology-callouts">
+          <div>
+            <b>Numeric zero</b>
+            <p>
+              The source records a fee of zero. It may represent a free transfer, loan, loan
+              return or another zero-fee movement; the source has no transfer-type field to
+              distinguish these.
+            </p>
+          </div>
+          <div>
+            <b>Unknown fee</b>
+            <p>
+              No usable numeric fee is recorded. It remains missing and is never replaced with
+              zero.
+            </p>
+          </div>
+          <div>
+            <b>Positive fee</b>
+            <p>
+              A positive fee is a recorded amount, not necessarily the full guaranteed cost.
+              The data does not establish all add-ons or later clauses.
+            </p>
+          </div>
+        </div>
+        <p>
+          Club totals sum observed incoming fees in nominal euros. They are not net spend,
+          squad cost, or a causal measure of points. On-pitch points are not adjusted for
+          official deductions.
+        </p>
+      </section>
+      <section className="methodology-section" id="method-model">
+        <span className="methodology-step">03 / VALUE MODEL</span>
+        <h2>A rolling estimate of an estimate.</h2>
+        <p>
+          The regression target is Transfermarkt’s estimated market value at a valuation
+          date—not a transfer fee, asking price, realized sale price, or ground-truth measure
+          of player ability. The task is a rolling nowcast for players across available
+          leagues, not a January forecast of future prices.
+        </p>
+        <div className="methodology-model-grid">
+          <div>
+            <b>Inputs</b>
+            <p>
+              Last strictly earlier estimated value, days since that valuation, age, and
+              strictly earlier 365-day minutes, goals, assists and cards. No future
+              appearances, current club, transfer fee, current/highest value or latest position
+              is used.
+            </p>
+          </div>
+          <div>
+            <b>Chronological evaluation</b>
+            <p>
+              Train: 2013–2023 ({integer(458884)} rows). Validation/model selection: 2024 (
+              {integer(45376)} rows). Untouched test: 2025 ({integer(45482)} rows). Earlier
+              observations within 2025 may inform later 2025 nowcasts.
+            </p>
+          </div>
+          <div>
+            <b>Model and metric</b>
+            <p>
+              Gradient boosting with absolute-error loss, selected using validation data;
+              compared against a previous-value baseline and linear regression. Test MAE: €
+              {integer(Math.round(data.meta.model_mae_eur))}; previous-value baseline MAE:
+              €537,817. Lower MAE is better, but a single overall error is not an uncertainty
+              interval.
+            </p>
+          </div>
+        </div>
+        <p className="methodology-caveat">
+          The estimate can differ from market reality and may reflect missing coverage. In the
+          held-out set, 54.9% of rows have no observed appearance in the preceding 365 days;
+          absence in this dataset is not proof of inactivity.
+        </p>
+        <p className="methodology-source">
+          Full split, metrics and feature controls: reports/phase3/phase3_findings.md
+        </p>
+      </section>
+      <section className="methodology-section limitations-section" id="limitations">
+        <span className="methodology-step">04 / KNOWN LIMITATIONS</span>
+        <h2>What this audit cannot tell you.</h2>
+        <ul className="limitation-list">
+          <li>
+            <b>No inflation adjustment.</b> Recorded euros are nominal and are not adjusted
+            across eras using an inflation index. Cross-era totals therefore compare nominal
+            figures, not constant purchasing power.
+          </li>
+          <li>
+            <b>Loans versus permanent transfers.</b> The source transfer table has no reliable
+            transfer-type field. Zero-fee records are unclassified; a movement must not be
+            assumed to be a permanent free signing.
+          </li>
+          <li>
+            <b>Incomplete deal economics.</b> Recorded fees may omit or not separately identify
+            add-ons, bonuses, sell-on clauses, wages and other employment costs. Totals are not
+            full transfer costs or net spend.
+          </li>
+          <li>
+            <b>Survivorship, history and missing joins.</b> Valuation and appearance coverage
+            is selective; players with observable histories are easier to model. The club
+            reference table is not exhaustive, and unmatched or absent appearance rows can
+            distort apparent participation. The source has no publication/revision timestamps,
+            so historical corrections and same-day availability cannot be fully verified.
+          </li>
+          <li>
+            <b>Transfermarkt valuations are estimates.</b> They are not transaction prices or
+            independent ground truth. A value gap is not proof of a bargain, a failure, waste,
+            fraud or causal impact.
+          </li>
+          <li>
+            <b>Outcomes are incomplete.</b> Appearance coverage, injuries, contract length,
+            wages, role, team context and future events are not fully represented. Correlations
+            and model errors do not establish causation.
+          </li>
+        </ul>
+      </section>
+      <aside className="methodology-bottomline">
+        <strong>Interpret the record, not the headline.</strong>
+        <p>
+          These methods describe what the source snapshot supports. Unknowns stay unknown;
+          estimates stay estimates.
+        </p>
+      </aside>
+    </article>
+  );
+}
+
 function Overview({ data, onTab, onMethod, onCinema, cinemaTrigger, cinemaOpen }) {
   const [season, setSeason] = useState('all'),
     [club, setClub] = useState('631'),

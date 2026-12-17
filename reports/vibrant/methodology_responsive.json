@@ -1,0 +1,13 @@
+{
+  "passed": 8,
+  "checks": [
+    "320px keyboard navigation opens Method page without overflow",
+    "320px in-page limitations link is operable",
+    "390px keyboard navigation opens Method page without overflow",
+    "390px in-page limitations link is operable",
+    "768px keyboard navigation opens Method page without overflow",
+    "768px in-page limitations link is operable",
+    "1440px keyboard navigation opens Method page without overflow",
+    "1440px in-page limitations link is operable"
+  ]
+}
