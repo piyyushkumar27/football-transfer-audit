@@ -41,12 +41,8 @@ import {
   aboveModelTotal,
 } from './wow-logic';
 import './wow.css';
-const GalaxyScene = lazy(() =>
-  import('./ExperienceScenes').then((m) => ({ default: m.GalaxyScene })),
-);
-const CinemaScene = lazy(() =>
-  import('./ExperienceScenes').then((m) => ({ default: m.CinemaScene })),
-);
+const GalaxyScene = lazy(() => import('./GalaxyScene'));
+const CinemaScene = lazy(() => import('./CinemaScene'));
 const choices = [
   ['director', '01', 'The director'],
   ['analyst', '02', 'Sign Piyush'],

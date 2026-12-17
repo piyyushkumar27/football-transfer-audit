@@ -46,7 +46,7 @@ with sync_playwright() as p:
   q.get_by_role('button',name='Toggle navigation').click();q.get_by_role('button',name='The audit',exact=True).click()
   q.get_by_role('button',name=re.compile('Play the matchday intro')).click();expect(q.get_by_role('button',name='Enter the audit',exact=True)).to_be_visible();expect(q.locator('.cinema canvas')).to_have_count(0);q.keyboard.press('Escape');expect(q.get_by_role('dialog')).to_have_count(0)
   check(f'{width}px reduced-motion cinematic is static and Escape dismisses it')
-  check(f'{width}px reduced-motion views skip the shared 3D engine',not any('footballGeometry-' in u or 'ExperienceScenes-' in u for u in requests))
+  check(f'{width}px reduced-motion views skip the shared 3D engine',not any(any(chunk in u for chunk in ['footballGeometry-','FootballScene-','GalaxyScene-','CinemaScene-']) for u in requests))
   c.close()
  b.close()
  b=p.chromium.launch(headless=True,args=['--disable-webgl']);q=b.new_page();q.on('pageerror',lambda e:errors.append(str(e)));q.goto(BASE);q.get_by_role('button',name='Matchday',exact=True).click();experience(q,'Transfer galaxy');expect(q.locator('.galaxy-viewport')).to_have_attribute('data-galaxy','2d');q.get_by_role('button',name='Enter 3D galaxy').click();expect(q.locator('.wow-hint').filter(has_text='WebGL unavailable')).to_be_visible();expect(q.locator('.galaxy-viewport canvas')).to_have_count(0);check('No-WebGL galaxy degrades to the exact route map and table');b.close()
