@@ -29,6 +29,7 @@ import {
   aggregateClubs,
 } from './analytics';
 import { Reveal, useMotionPreferences } from './Motion';
+import { supportsWebGL2 } from './webgl-support';
 import { portfolio } from './portfolio';
 import { PlayerPhoto } from './PlayerPhotos';
 import {
@@ -79,17 +80,6 @@ function useResource(path) {
     };
   }, [path]);
   return { data, error };
-}
-function can3D() {
-  try {
-    const c = document.createElement('canvas'),
-      g = c.getContext('webgl2');
-    if (!g) return false;
-    g.getExtension('WEBGL_lose_context')?.loseContext();
-    return true;
-  } catch {
-    return false;
-  }
 }
 class Boundary extends Component {
   constructor(p) {
@@ -886,7 +876,7 @@ function Galaxy() {
             <button
               className="primary"
               onClick={() => {
-                if (!enabled && !can3D()) {
+                if (!enabled && !supportsWebGL2()) {
                   lost();
                   return;
                 }
@@ -1160,7 +1150,7 @@ export function Cinema({ onClose }) {
   const [ready, setReady] = useState(false),
     [failed, setFailed] = useState(false),
     [phase, setPhase] = useState(0),
-    [supported] = useState(() => !reduced && !compact && can3D());
+    [supported] = useState(() => !reduced && !compact && supportsWebGL2());
   const close = useRef();
   const start = useCallback(() => setReady(true), []),
     lost = useCallback(() => setFailed(true), []);

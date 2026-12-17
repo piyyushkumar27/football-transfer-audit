@@ -10,20 +10,8 @@ import React, {
 import { useInView } from 'framer-motion';
 import { useMotionPreferences } from './Motion';
 import { graphicsPolicy } from './motion-policy';
+import { supportsWebGL2 } from './webgl-support';
 const FootballScene = lazy(() => import('./FootballScene'));
-let supported;
-function hasWebGL() {
-  if (supported !== undefined) return supported;
-  try {
-    const canvas = document.createElement('canvas');
-    const gl = canvas.getContext('webgl2');
-    supported = Boolean(gl);
-    gl?.getExtension('WEBGL_lose_context')?.loseContext();
-  } catch {
-    supported = false;
-  }
-  return supported;
-}
 class SceneBoundary extends Component {
   constructor(p) {
     super(p);
@@ -57,7 +45,7 @@ export default function HeroVisual({ StaticPitch, suspended = false }) {
   }, []);
   useEffect(() => {
     if (enabled && !reduced && inView && visible) {
-      if (hasWebGL()) {
+      if (supportsWebGL2()) {
         setMounted(true);
       } else {
         setUnavailable(true);
