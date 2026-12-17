@@ -1,8 +1,8 @@
 # Football Transfer Audit
 **Piyush · BSc Mathematics · Data analyst portfolio**
 
-Question: which Premier League club used its transfer budget least effectively?
-No answer is claimed yet. Spending is not the same as waste.
+Guiding question: **Where did Premier League transfer money go, and what did it buy?**
+This is an evidence-first audit of recorded fees and model-based player-value estimates—not a verdict that any club or transfer was wasteful. Spending is not the same as value, and a model estimate is not proof of transfer success or failure.
 
 ## Status
 Phases 1–7 complete: data audit, SQL, ML, recruitment tools, React dashboard, 3D/motion

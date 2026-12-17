@@ -419,10 +419,11 @@ function Overview({ data, onTab, onCinema, cinemaTrigger, cinemaOpen }) {
             <span className="status-dot" />
             THE TRANSFER AUDIT / NO HYPE. JUST FOOTBALL.
           </span>
-          <h1>
-            BIG MONEY.
-            <br />
-            <em>BIG GAME?</em>
+          <h1 className="hero-question">
+            <span>Where did Premier</span>
+            <span>League transfer</span>
+            <span>money go, and</span>
+            <em>what did it buy?</em>
           </h1>
           <p>
             A fee is a fact. Value is an argument.
@@ -475,7 +476,7 @@ function Overview({ data, onTab, onCinema, cinemaTrigger, cinemaOpen }) {
         <span>
           <i /> THE QUESTION
         </span>
-        <strong>Which Premier League club wasted the most money?</strong>
+        <strong>Where did Premier League transfer money go, and what did it buy?</strong>
         <span className="ticker-answer">
           Spending ≠ waste. We audit the evidence. <ArrowUpRight size={15} />
         </span>
