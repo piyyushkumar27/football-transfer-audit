@@ -45,6 +45,7 @@ import './style.css';
 import './wow.css';
 import './editorial.css';
 import './street.css';
+import './vibrant-findings.css';
 import StreetEnergy from './StreetEnergy';
 const Matchday = lazy(() => import('./Wow'));
 const Cinema = lazy(() => import('./Wow').then((m) => ({ default: m.Cinema })));
@@ -201,6 +202,16 @@ function App() {
     setMobile(false);
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
+  function openMethod() {
+    setMethod(true);
+    window.setTimeout(
+      () =>
+        document
+          .querySelector('.method')
+          ?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }),
+      0,
+    );
+  }
   return (
     <>
       <a className="skip" href="#main">
@@ -237,13 +248,7 @@ function App() {
               </button>
             ))}
           </nav>
-          <button
-            className="about-button"
-            onClick={() => {
-              setMethod(true);
-              setTimeout(() => document.querySelector('.method')?.scrollIntoView(), 0);
-            }}
-          >
+          <button className="about-button" onClick={openMethod}>
             <span className="status-dot" />
             Built by Piyush
             <ArrowUpRight size={15} />
@@ -298,6 +303,7 @@ function App() {
                 <Overview
                   data={data}
                   onTab={changeTab}
+                  onMethod={openMethod}
                   onCinema={() => setCinema(true)}
                   cinemaTrigger={cinemaTrigger}
                   cinemaOpen={cinema}
@@ -395,7 +401,7 @@ function App() {
     </>
   );
 }
-function Overview({ data, onTab, onCinema, cinemaTrigger, cinemaOpen }) {
+function Overview({ data, onTab, onMethod, onCinema, cinemaTrigger, cinemaOpen }) {
   const [season, setSeason] = useState('all'),
     [club, setClub] = useState('631'),
     [detail, setDetail] = useState(false),
@@ -408,6 +414,15 @@ function Overview({ data, onTab, onCinema, cinemaTrigger, cinemaOpen }) {
     selected = ranked.find((r) => String(r.club_id) === club),
     history = data.clubSeasons.filter((r) => String(r.club_id) === club);
   const seasons = [...new Set(data.clubSeasons.map((r) => r.season))].sort((a, b) => b - a);
+  const auditTotals = data.clubSeasons.reduce(
+    (acc, row) => ({
+      movements: acc.movements + row.movement_records,
+      zero: acc.zero + row.zero_fee_records,
+      unknown: acc.unknown + row.unknown_fee_records,
+      positive: acc.positive + row.positive_fee_records,
+    }),
+    { movements: 0, zero: 0, unknown: 0, positive: 0 },
+  );
   const total = ranked.reduce((s, r) => s + (r.spend ?? 0), 0),
     movements = ranked.reduce((s, r) => s + r.movements, 0),
     unknown = ranked.reduce((s, r) => s + r.unknown, 0);
@@ -481,6 +496,58 @@ function Overview({ data, onTab, onCinema, cinemaTrigger, cinemaOpen }) {
           Spending ≠ waste. We audit the evidence. <ArrowUpRight size={15} />
         </span>
       </div>
+      <section className="key-findings" id="key-findings" aria-labelledby="findings-title">
+        <div className="key-findings-head">
+          <div>
+            <span className="eyebrow">THE QUICK READ / 30 SECONDS</span>
+            <h2 id="findings-title">WHAT THE NUMBERS SAY.</h2>
+          </div>
+          <button className="text-link key-findings-method" onClick={onMethod}>
+            Limitations and method <ArrowUpRight size={15} />
+          </button>
+        </div>
+        <div className="key-findings-grid">
+          <article className="finding-tile">
+            <span className="finding-index">01 / SCOPE</span>
+            <strong>{integer(auditTotals.movements)}</strong>
+            <h3>PL candidate movements</h3>
+            <p>
+              Candidate records, not verified permanent signings; transfer type is unavailable.
+            </p>
+          </article>
+          <article className="finding-tile orange-tile">
+            <span className="finding-index">02 / FEE COVERAGE</span>
+            <strong>
+              {integer(auditTotals.zero)} zero · {integer(auditTotals.unknown)} unknown
+            </strong>
+            <h3>{integer(auditTotals.positive)} positive-fee records</h3>
+            <p>
+              Zero and unknown are separate source states. A zero does not prove a free
+              permanent transfer.
+            </p>
+          </article>
+          <article className="finding-tile cobalt-tile">
+            <span className="finding-index">03 / RECORDED SPEND</span>
+            <strong>
+              {shortClub(clubs[0]?.club_name ?? 'N/A')} · {money(clubs[0]?.spend, 2)}
+            </strong>
+            <h3>Highest known incoming total</h3>
+            <p>
+              Across {integer(clubs[0]?.seasons ?? 0)} observed PL seasons. Nominal recorded
+              fees—not net spend or waste.
+            </p>
+          </article>
+          <article className="finding-tile model-tile">
+            <span className="finding-index">04 / MODEL CHECK</span>
+            <strong>€{integer(Math.round(data.meta.model_mae_eur))}</strong>
+            <h3>2025 held-out value MAE</h3>
+            <p>
+              Transfermarkt value estimates, not fee predictions or transfer outcomes; this is
+              not an uncertainty interval.
+            </p>
+          </article>
+        </div>
+      </section>
       <section className="audit-section" id="club-audit">
         <SectionHead eyebrow="01 / THE MONEY TRAIL" title="OPEN THE BOOKS.">
           <div className="filter-row">
