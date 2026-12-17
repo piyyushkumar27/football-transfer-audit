@@ -9,51 +9,51 @@
             "file": "index-C94dx9k6.js",
             "decoded_bytes": 486798,
             "transfer_bytes": 159621,
-            "duration_ms": 31.7
+            "duration_ms": 36.5
           },
           {
             "file": "Charts-C266V9zv.js",
             "decoded_bytes": 492363,
             "transfer_bytes": 140179,
-            "duration_ms": 36.7
+            "duration_ms": 22.3
           },
           {
             "file": "with-selector-DEXkDWp_.js",
             "decoded_bytes": 2351,
             "transfer_bytes": 1333,
-            "duration_ms": 27.2
+            "duration_ms": 10
           },
           {
             "file": "FootballScene-pSWUmZ-5.js",
             "decoded_bytes": 6904,
             "transfer_bytes": 2911,
-            "duration_ms": 5.8
-          },
-          {
-            "file": "react-three-fiber.esm-CibK6kyb.js",
-            "decoded_bytes": 929945,
-            "transfer_bytes": 249506,
-            "duration_ms": 67.2
+            "duration_ms": 18.7
           },
           {
             "file": "footballGeometry-D-tPpXJU.js",
             "decoded_bytes": 1593,
             "transfer_bytes": 1123,
-            "duration_ms": 16.2
+            "duration_ms": 43.7
+          },
+          {
+            "file": "react-three-fiber.esm-CibK6kyb.js",
+            "decoded_bytes": 929945,
+            "transfer_bytes": 249506,
+            "duration_ms": 54.7
           },
           {
             "file": "Stars-BkK8CFRQ.js",
             "decoded_bytes": 2202,
             "transfer_bytes": 1428,
-            "duration_ms": 16.8
+            "duration_ms": 44
           }
         ],
         "decoded_js_bytes": 1922156,
         "transfer_js_bytes": 556101,
         "navigation": {
-          "dom_content_loaded_ms": 78.2,
-          "load_ms": 78.3,
-          "response_ms": 6.1
+          "dom_content_loaded_ms": 83.5,
+          "load_ms": 83.5,
+          "response_ms": 6
         }
       },
       "three_runtime_requested": true
@@ -65,27 +65,27 @@
             "file": "index-C94dx9k6.js",
             "decoded_bytes": 486798,
             "transfer_bytes": 159621,
-            "duration_ms": 26.7
+            "duration_ms": 40.3
           },
           {
             "file": "Charts-C266V9zv.js",
             "decoded_bytes": 492363,
             "transfer_bytes": 140179,
-            "duration_ms": 21.5
+            "duration_ms": 15.2
           },
           {
             "file": "with-selector-DEXkDWp_.js",
             "decoded_bytes": 2351,
             "transfer_bytes": 1333,
-            "duration_ms": 8.5
+            "duration_ms": 7.2
           }
         ],
         "decoded_js_bytes": 981512,
         "transfer_js_bytes": 301133,
         "navigation": {
-          "dom_content_loaded_ms": 84.6,
-          "load_ms": 84.7,
-          "response_ms": 6.9
+          "dom_content_loaded_ms": 101.6,
+          "load_ms": 102.9,
+          "response_ms": 8.3
         }
       },
       "three_runtime_requested": false
@@ -97,27 +97,27 @@
             "file": "index-C94dx9k6.js",
             "decoded_bytes": 486798,
             "transfer_bytes": 159621,
-            "duration_ms": 31.6
+            "duration_ms": 24.3
           },
           {
             "file": "Charts-C266V9zv.js",
             "decoded_bytes": 492363,
             "transfer_bytes": 140179,
-            "duration_ms": 35.1
+            "duration_ms": 27.7
           },
           {
             "file": "with-selector-DEXkDWp_.js",
             "decoded_bytes": 2351,
             "transfer_bytes": 1333,
-            "duration_ms": 5.2
+            "duration_ms": 23.4
           }
         ],
         "decoded_js_bytes": 981512,
         "transfer_js_bytes": 301133,
         "navigation": {
-          "dom_content_loaded_ms": 84,
-          "load_ms": 84.1,
-          "response_ms": 5.3
+          "dom_content_loaded_ms": 72,
+          "load_ms": 72,
+          "response_ms": 5.5
         }
       },
       "three_runtime_requested": false
@@ -129,7 +129,7 @@
           "file": "GalaxyScene-BRXa3Pff.js",
           "decoded_bytes": 18282,
           "transfer_bytes": 6313,
-          "duration_ms": 4.4
+          "duration_ms": 4
         }
       ],
       "scene_module_bytes": 18282
@@ -141,7 +141,7 @@
           "file": "CinemaScene-DTPPoj3X.js",
           "decoded_bytes": 2269,
           "transfer_bytes": 1365,
-          "duration_ms": 7.7
+          "duration_ms": 6.1
         }
       ],
       "scene_module_bytes": 2269
