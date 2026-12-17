@@ -5,9 +5,9 @@ Question: which Premier League club used its transfer budget least effectively?
 No answer is claimed yet. Spending is not the same as waste.
 
 ## Status
-Phases 1–4 complete: pandas cleaning, DuckDB analysis, chronological valuation ML,
-pre-transfer-information value gaps and limited-stat cosine twins.
-The React dashboard and visual effects are deliberately not started.
+Phases 1–5 complete: pandas cleaning, DuckDB analysis, chronological valuation ML,
+pre-transfer-information value gaps, cosine twins, and the React + Recharts dashboard.
+3D, animation, wow features and deployment are deliberately not started.
 
 ## Laptop setup
 Install Python 3.11/3.12 and Git. Unzip this project and open a terminal in its folder.
@@ -26,19 +26,21 @@ python src/clean.py
 python src/analyze.py
 python src/train.py
 python src/recruitment.py
+python src/export_dashboard.py
 python -m unittest discover -s tests -v
 ```
 The delivered workspace already contains compressed raw data and processed files;
 the portable ZIP excludes those large files. Run the download command to obtain them.
 No Kaggle credentials are required for the public endpoint used here. If Kaggle changes
-access requirements, download the CSVs manually, gzip them, and place them in data/raw/.
+access requirements, download the CSVs manually, compress them as .csv.xz or .csv.gz, and place them in data/raw/.
+Keep exactly one compressed version of each table.
 
 The downloader resolves a dataset version once and requests that version for all files.
 The report records source metadata and SHA-256 hashes. A future download can be a newer
 version, so expect counts to change; retain the manifest alongside your original data.
 
 ## Files
-- `src/download.py`: downloads eight source CSVs, stores losslessly gzipped originals.
+- `src/download.py`: downloads eight source CSVs, stores losslessly XZ-compressed originals.
 - `src/clean.py`: profiles data, removes exact duplicates, parses dates, checks keys,
   preserves unknowns, flags transfers and identifies historical PL club seasons.
 - `tests/test_clean.py`: checks fee logic, date flags and cleaned PL membership.
@@ -193,3 +195,69 @@ framework-independent dashboard payload; it is not a live/current recommendation
 Seven Phase 4 tests cover the date guard, exact inference/training feature parity,
 same-day/future exclusion, safe score bounds, scaler dating, cosine/self/tie handling,
 and exported coverage checks. All 20 tests across Phases 1–4 passed.
+
+## Phase 5: React + Recharts dashboard
+**Fastest way to open the dashboard (Python not required):** install Node.js 20.19+
+or 22.12+, then run:
+```bash
+cd web
+npm ci
+npm run dev
+```
+Open the local address printed by Vite. The checked-in `web/public/data/` JSON files
+are audited static exports, so the dashboard works without Kaggle credentials,
+a Python backend, external fonts or live APIs. They are not a current transfer feed.
+
+### Views
+1. **The audit:** season filters, club report cards, recorded-spend chart, spending/points
+   history and a ledger with exact values. Non-participating clubs show an empty state.
+2. **Value gaps:** positive/negative gaps, unscored movements, player/club filters and
+   expandable pre-transfer dates. Deliberately avoids asserting literal scams.
+3. **Twin finder:** lazy-loads the 4,146-player January 2025 pool; browser cosine matches
+   the Python reference. Includes selectable neighbours, exact per-90 rates and a
+   pair-normalized display radar (not the cosine calculation).
+4. **January lab:** historical January 2025 screen, previous-valuation ceiling and age
+   filters, session watchlist and CSV export. No asking-price or availability claim.
+
+### Rebuild data and production assets
+From the project root, after completing the Python pipeline:
+```bash
+python src/export_dashboard.py
+cd web
+npm test
+npm run build
+npm run preview
+```
+`export_dashboard.py` reconstructs January features strictly before 2025-01-01,
+uses the frozen model and records export hashes. JSON metadata reads model errors
+from Phase 3 results; it is not a live service. Names are descriptive snapshot labels,
+not guaranteed historical name spellings. The last-observed club is not guaranteed
+January registration or transfer availability.
+
+Frontend source: `web/src/main.jsx` (views), `Charts.jsx` (lazy-loaded charts),
+`analytics.js` (testable calculations) and `style.css` (responsive sports-brand design).
+No React Three Fiber or Framer Motion is installed yet: that is Phase 6.
+
+### QA
+- 22 Python tests and 6 Node tests passed.
+- Production build passed; npm reported zero dependency vulnerabilities at installation.
+- Optional browser smoke test passed 17 checks at 1440px, 768px and 390px, including
+  navigation, filters, empty states, twins, saved watchlist, CSV download and zero
+  uncaught JS errors. Mobile/tablet checks requested reduced motion.
+- Charts have data-table equivalents; native labelled inputs and visible keyboard
+  focus are included. This is not a full accessibility certification.
+
+Optional browser test (keep the Vite server running):
+```bash
+python -m pip install -r requirements-dev.txt
+python -m playwright install chromium
+python web/scripts/browser_smoke.py
+```
+The default test URL is localhost:5173; override with BASE_URL to test a production
+preview. Screenshots/downloads go into ignored `web/test-results/`.
+
+### Storage/provenance note
+Raw originals are now losslessly XZ-compressed to reduce workspace size. Each file's
+uncompressed SHA-256 was verified against the original Phase 1 manifest before the
+gzip copy was removed. Cleaning accepts either format and rejects duplicate tables.
+No source records or computed results were changed by recompression.

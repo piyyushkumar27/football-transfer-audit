@@ -36,8 +36,10 @@ def main(cutoff=None):
     report = {'source_version':metadata['currentVersionNumber'], 'cutoff':cutoff,
               'tables':{}, 'relationships':{}}
     tables = {}
-    for path in sorted((ROOT/'data/raw').glob('*.csv.gz')):
-        name = path.name.removesuffix('.csv.gz')
+    for path in sorted([*(ROOT/'data/raw').glob('*.csv.gz'), *(ROOT/'data/raw').glob('*.csv.xz')]):
+        name = path.name.split('.csv.')[0]
+        if name in tables:
+            raise ValueError(f'Duplicate compressed source for {name}; keep just one format')
         # Keep raw fee tokens, including blank strings, to distinguish parsing failures.
         df = pd.read_csv(path, low_memory=False)
         original_rows = len(df)

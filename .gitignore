@@ -11,3 +11,8 @@ kaggle.json
 
 # Generated fitted models (recreate with src/train.py)
 models/*
+
+# Frontend dependencies, builds and browser test output
+node_modules/
+dist/
+web/test-results/

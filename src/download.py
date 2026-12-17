@@ -1,5 +1,5 @@
 """Download public Kaggle CSVs without credentials; preserve compressed originals."""
-import gzip
+import lzma
 import hashlib
 import io
 import json
@@ -30,7 +30,8 @@ def main():
             content = zipfile.ZipFile(io.BytesIO(content)).read(f'{name}.csv')
         if not content.splitlines()[0].count(b','):
             raise ValueError(f'Unexpected non-CSV response: {name}')
-        (raw / f'{name}.csv.gz').write_bytes(gzip.compress(content, mtime=0))
+        (raw / f'{name}.csv.xz').write_bytes(lzma.compress(content, preset=1))
+        (raw / f'{name}.csv.gz').unlink(missing_ok=True)
         manifest[name] = {'sha256_uncompressed': hashlib.sha256(content).hexdigest(),
                           'bytes_uncompressed': len(content), 'version': version, 'url': url}
         print('Downloaded', name, flush=True)

@@ -1,0 +1,24 @@
+{
+  "base_url": "http://127.0.0.1:5173",
+  "checks_passed": [
+    "Desktop overview and two charts render",
+    "Season/club filters update; non-participating club has explicit empty state",
+    "Deal search, directions, unscored states and dated input details work",
+    "Twin search, self-exclusion and comparison selection work",
+    "January valuation-ceiling filter changes result count",
+    "January name search, saving and CSV download work",
+    "Watchlist persists while navigating tabs",
+    "Analyst/methodology control opens visible content",
+    "390px overview has no page-level horizontal overflow",
+    "390px Value gaps has no page-level horizontal overflow",
+    "390px Twin finder has no page-level horizontal overflow",
+    "390px January lab has no page-level horizontal overflow",
+    "768px overview has no page-level horizontal overflow",
+    "768px Value gaps has no page-level horizontal overflow",
+    "768px Twin finder has no page-level horizontal overflow",
+    "768px January lab has no page-level horizontal overflow",
+    "No uncaught browser JavaScript errors"
+  ],
+  "page_errors": [],
+  "server_mode": "Vite production preview (npm run build + npm run preview)"
+}
