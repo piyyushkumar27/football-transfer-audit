@@ -33,6 +33,7 @@ with sync_playwright() as p:
       ('Ticker text','.street-ticker-track > span','.street-ticker',4.5),
       ('Ticker yellow accent','.street-ticker-track b','.street-ticker',4.5),
       ('Motion toggle label','.street-motion-toggle','.street-motion-toggle',4.5),
+      ('Effects mode control text','.street-effects-control select','.street-effects-control select',4.5),
       ('Cobalt report heading','.club-card .club-identity h3','.club-card',4.5),
       ('Cobalt report secondary text','.club-card .club-identity p','.club-card',4.5),
       ('Orange key-finding body','.finding-tile.orange-tile p','.finding-tile.orange-tile',4.5),

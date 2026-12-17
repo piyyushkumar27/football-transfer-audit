@@ -43,6 +43,13 @@
       "minimum": 4.5
     },
     {
+      "label": "Effects mode control text",
+      "foreground": "#131d37",
+      "background": "#ffdf3d",
+      "ratio": 12.613,
+      "minimum": 4.5
+    },
+    {
       "label": "Cobalt report heading",
       "foreground": "#fffdf4",
       "background": "#2448ed",

@@ -1,0 +1,15 @@
+{
+  "checks": [
+    "Effects mode selector is labelled and defaults to Full",
+    "Keyboard selection of Off removes decorative motion and progress",
+    "Reduced keeps static identity while pausing the ticker animation",
+    "Reduced mode keeps interactive value-gap details available without a flip animation",
+    "Selected mode persists after reload",
+    "320px effects controls have no horizontal overflow",
+    "390px effects controls have no horizontal overflow",
+    "768px effects controls have no horizontal overflow",
+    "1440px effects controls have no horizontal overflow",
+    "System reduced-motion blocks Full but still permits Off"
+  ],
+  "page_errors": []
+}

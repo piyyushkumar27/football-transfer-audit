@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { effectiveEffectsMode, normalizeEffectsMode } from './effects-policy';
 import {
   motion,
   useInView,
@@ -17,10 +18,54 @@ export function useMedia(query) {
   }, [query]);
   return v;
 }
+const EffectsModeContext = createContext({
+  selectedMode: 'full',
+  systemReduced: null,
+  setMode: () => {},
+});
+function readSavedEffectsMode() {
+  try {
+    return normalizeEffectsMode(window.localStorage.getItem('effects-mode'));
+  } catch {
+    return 'full';
+  }
+}
+export function EffectsModeProvider({ children }) {
+  const systemReduced = useMedia('(prefers-reduced-motion: reduce)');
+  const [selectedMode, setSelectedMode] = useState(readSavedEffectsMode);
+  const mode = effectiveEffectsMode(selectedMode, systemReduced);
+  const setMode = (value) => {
+    const next = normalizeEffectsMode(value);
+    if (systemReduced && next === 'full') return;
+    setSelectedMode(next);
+  };
+  useEffect(() => {
+    document.documentElement.dataset.effectsMode = mode;
+    try {
+      window.localStorage.setItem('effects-mode', selectedMode);
+    } catch {
+      // The mode still works for this session when storage is unavailable.
+    }
+  }, [mode, selectedMode]);
+  return (
+    <EffectsModeContext.Provider value={{ selectedMode, systemReduced, setMode }}>
+      {children}
+    </EffectsModeContext.Provider>
+  );
+}
 export function useMotionPreferences() {
   const setting = useReducedMotion();
   const media = useMedia('(prefers-reduced-motion: reduce)');
-  return { reduced: setting ?? media, compact: useMedia('(max-width: 768px)') };
+  const effects = useContext(EffectsModeContext);
+  const systemReduced = effects.systemReduced ?? setting ?? media;
+  const effectsMode = effectiveEffectsMode(effects.selectedMode, systemReduced);
+  return {
+    reduced: effectsMode !== 'full',
+    compact: useMedia('(max-width: 768px)'),
+    effectsMode,
+    systemReduced,
+    setEffectsMode: effects.setMode,
+  };
 }
 export function Reveal({ children, className = '', ...props }) {
   const { reduced, compact } = useMotionPreferences();
@@ -91,7 +136,7 @@ export function PlayerFlipCard({ children, back, ...props }) {
     >
       <motion.div
         className="flip-inner"
-        animate={{ rotateY: reduced ? 0 : flipped ? 180 : 0 }}
+        animate={{ rotateY: flipped ? 180 : 0 }}
         transition={{ duration: reduced ? 0 : 0.58, ease: [0.22, 0.8, 0.2, 1] }}
       >
         <div

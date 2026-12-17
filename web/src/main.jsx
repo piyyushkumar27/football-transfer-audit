@@ -9,7 +9,13 @@ import React, {
 } from 'react';
 import { createRoot } from 'react-dom/client';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
-import { Reveal, AnimatedNumber, PlayerFlipCard, useMotionPreferences } from './Motion';
+import {
+  Reveal,
+  AnimatedNumber,
+  PlayerFlipCard,
+  useMotionPreferences,
+  EffectsModeProvider,
+} from './Motion';
 import HeroVisual from './HeroVisual';
 import { PortraitProvider, PlayerPhoto, PhotoDeck } from './PlayerPhotos';
 import {
@@ -1575,8 +1581,10 @@ function Empty() {
 }
 createRoot(document.getElementById('root')).render(
   <MotionConfig reducedMotion="user">
-    <PortraitProvider>
-      <App />
-    </PortraitProvider>
+    <EffectsModeProvider>
+      <PortraitProvider>
+        <App />
+      </PortraitProvider>
+    </EffectsModeProvider>
   </MotionConfig>,
 );
