@@ -18,7 +18,7 @@ import {
   januaryCandidates,
   aggregateClubs,
 } from './analytics';
-import { Reveal, useMotionPreferences } from './Motion';
+import { Reveal, useMotionPreferences, useSharedInterval, motionDuration } from './Motion';
 import { supportsWebGL2 } from './webgl-support';
 import { portfolio } from './portfolio';
 import { PlayerPhoto } from './PlayerPhotos';
@@ -479,7 +479,9 @@ function Analyst() {
         <motion.div
           className="analyst-inner"
           animate={{ rotateY: reduced ? 0 : flip ? 180 : 0 }}
-          transition={{ duration: reduced ? 0 : 0.65 }}
+          transition={{
+            duration: reduced ? 0 : motionDuration('--motion-duration-card', 0.65),
+          }}
         >
           <div
             className="analyst-face analyst-front"
@@ -692,14 +694,18 @@ function Battle() {
             ))}
             <motion.polygon
               animate={{ points: points(a) }}
-              transition={{ duration: reduced ? 0 : 0.65 }}
+              transition={{
+                duration: reduced ? 0 : motionDuration('--motion-duration-card', 0.65),
+              }}
               fill="#dd573833"
               stroke="#dd5738"
               strokeWidth="2"
             />
             <motion.polygon
               animate={{ points: points(b) }}
-              transition={{ duration: reduced ? 0 : 0.65 }}
+              transition={{
+                duration: reduced ? 0 : motionDuration('--motion-duration-card', 0.65),
+              }}
               fill="#5a85a422"
               stroke="#5a85a4"
               strokeWidth="2"
@@ -736,11 +742,11 @@ function TimeMachine({ data }) {
   const [season, setSeason] = useState(2012);
   const { reduced } = useMotionPreferences();
   const [ref, visible] = useVisible();
-  useEffect(() => {
-    if (reduced || !visible) return;
-    const id = setInterval(() => setSeason((s) => (s >= 2025 ? 2012 : s + 1)), 1400);
-    return () => clearInterval(id);
-  }, [reduced, visible]);
+  useSharedInterval(
+    () => setSeason((s) => (s >= 2025 ? 2012 : s + 1)),
+    1400,
+    !reduced && visible,
+  );
   const rows = seasonRace(data.clubSeasons, season);
   return (
     <section ref={ref}>
@@ -770,7 +776,9 @@ function TimeMachine({ data }) {
             layout={!reduced ? 'position' : false}
             key={r.club_id}
             className="race-row"
-            transition={{ duration: reduced ? 0 : 0.7 }}
+            transition={{
+              duration: reduced ? 0 : motionDuration('--motion-duration-layout', 0.7),
+            }}
           >
             <span>{String(i + 1).padStart(2, '0')}</span>
             <b>{shortClub(r.club_name)}</b>
@@ -780,7 +788,9 @@ function TimeMachine({ data }) {
                 animate={{
                   width: `${(100 * (r.known_recorded_spend_eur ?? 0)) / (rows[0].known_recorded_spend_eur || 1)}%`,
                 }}
-                transition={{ duration: reduced ? 0 : 0.8 }}
+                transition={{
+                  duration: reduced ? 0 : motionDuration('--motion-duration-scene', 0.8),
+                }}
               />
             </div>
             <strong>{money(r.known_recorded_spend_eur, 2)}</strong>
@@ -1245,7 +1255,9 @@ export default function Matchday({ data }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: reduced ? 0 : 0.15 }}
+          transition={{
+            duration: reduced ? 0 : motionDuration('--motion-duration-fast', 0.15),
+          }}
         >
           {view === 'director' ? (
             <Director data={data} />

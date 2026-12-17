@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { effectiveEffectsMode } from './effects-policy';
+import { subscribeMotionFrame } from './motion-runtime';
 import {
   motion,
   useInView,
@@ -8,6 +9,44 @@ import {
   useMotionValue,
   useTransform,
 } from 'framer-motion';
+function readMotionToken(name, fallback) {
+  if (typeof document === 'undefined') return fallback;
+  const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  return value || fallback;
+}
+export function motionDuration(name, fallback) {
+  const value = readMotionToken(name, `${fallback}s`);
+  const parsed = Number.parseFloat(value);
+  if (!Number.isFinite(parsed)) return fallback;
+  return value.endsWith('ms') ? parsed / 1000 : parsed;
+}
+export function motionLength(name, fallback) {
+  const value = readMotionToken(name, `${fallback}px`);
+  const parsed = Number.parseFloat(value);
+  return Number.isFinite(parsed) ? parsed : fallback;
+}
+export function motionEasing(name, fallback) {
+  const value = readMotionToken(name, fallback);
+  const bezier = value.match(/^cubic-bezier\(([^)]+)\)$/);
+  if (!bezier) return value;
+  const points = bezier[1].split(',').map((point) => Number.parseFloat(point.trim()));
+  return points.length === 4 && points.every(Number.isFinite) ? points : fallback;
+}
+export function useSharedInterval(callback, intervalMs, enabled = true) {
+  const callbackRef = useRef(callback);
+  callbackRef.current = callback;
+  useEffect(() => {
+    if (!enabled || intervalMs <= 0) return undefined;
+    let elapsed = 0;
+    return subscribeMotionFrame((_, delta) => {
+      elapsed += delta;
+      if (elapsed >= intervalMs) {
+        elapsed %= intervalMs;
+        callbackRef.current();
+      }
+    });
+  }, [enabled, intervalMs]);
+}
 export function useMedia(query) {
   const [v, setV] = useState(() => window.matchMedia(query).matches);
   useEffect(() => {
@@ -73,18 +112,24 @@ export function useMotionPreferences() {
 }
 export function Reveal({ children, className = '', ...props }) {
   const { reduced, compact } = useMotionPreferences();
+  const revealDuration = motionDuration('--motion-duration-reveal', 0.42);
+  const revealDistance = motionLength('--motion-distance-reveal', 16);
+  const standardEase = motionEasing(
+    '--motion-ease-standard',
+    'cubic-bezier(0.2, 0.7, 0.2, 1)',
+  );
   return (
     <motion.article
       {...props}
       className={className}
       layout={reduced || compact ? false : 'position'}
-      initial={reduced ? false : { opacity: 0, y: 16 }}
+      initial={reduced ? false : { opacity: 0, y: revealDistance }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.04 }}
       transition={{
-        duration: reduced ? 0 : 0.42,
-        ease: [0.2, 0.7, 0.2, 1],
-        layout: { duration: 0.25 },
+        duration: reduced ? 0 : revealDuration,
+        ease: standardEase,
+        layout: { duration: motionDuration('--motion-duration-base', 0.24) },
       }}
     >
       {children}
@@ -92,6 +137,7 @@ export function Reveal({ children, className = '', ...props }) {
   );
 }
 export function AnimatedNumber({ value, format }) {
+  const countDuration = motionDuration('--motion-duration-count', 0.95);
   const ref = useRef(null),
     seen = useInView(ref, { once: true, amount: 0.2 });
   const { reduced } = useMotionPreferences();
@@ -101,9 +147,12 @@ export function AnimatedNumber({ value, format }) {
   const text = useTransform(n, (v) => f.current(v));
   useEffect(() => {
     if (value == null || !seen) return;
-    const control = animate(n, value, { duration: reduced ? 0 : 0.95, ease: 'easeOut' });
+    const control = animate(n, value, {
+      duration: reduced ? 0 : countDuration,
+      ease: 'easeOut',
+    });
     return () => control.stop();
-  }, [value, reduced, seen, n]);
+  }, [value, reduced, seen, n, countDuration]);
   return (
     <strong ref={ref} data-final={value == null ? 'N/A' : format(value)}>
       <span className="sr-only">{value == null ? 'N/A' : format(value)}</span>
@@ -128,6 +177,11 @@ export function PlayerFlipCard({ children, back, ...props }) {
     wasFlipped.current = flipped;
   }, [flipped]);
   const { reduced } = useMotionPreferences();
+  const flipDuration = motionDuration('--motion-duration-flip', 0.58);
+  const emphasizedEase = motionEasing(
+    '--motion-ease-emphasized',
+    'cubic-bezier(0.22, 0.8, 0.2, 1)',
+  );
   return (
     <Reveal
       {...props}
@@ -141,7 +195,7 @@ export function PlayerFlipCard({ children, back, ...props }) {
       <motion.div
         className="flip-inner"
         animate={{ rotateY: flipped ? 180 : 0 }}
-        transition={{ duration: reduced ? 0 : 0.58, ease: [0.22, 0.8, 0.2, 1] }}
+        transition={{ duration: reduced ? 0 : flipDuration, ease: emphasizedEase }}
       >
         <div
           className="flip-face flip-front"

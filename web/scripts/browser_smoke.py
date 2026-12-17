@@ -20,7 +20,7 @@ with sync_playwright() as p:
     browser=p.chromium.launch(headless=True)
     context=browser.new_context(viewport={'width':1440,'height':1000},accept_downloads=True)
     page=context.new_page();errors=[]
-    page.on('pageerror',lambda e:errors.append(str(e)))
+    page.on('pageerror',lambda e:errors.append(getattr(e,'stack',str(e))))
     page.goto(BASE);expect(page.locator('.kpi')).to_have_count(4)
     expect(page.locator('.recharts-surface')).to_have_count(2)
     expect(page.get_by_role('button',name='Motion on. Activate to turn motion off.')).to_have_count(1)
@@ -95,7 +95,7 @@ with sync_playwright() as p:
     context.close()
     for width in [390,768]:
         context=browser.new_context(viewport={'width':width,'height':844},is_mobile=width<500,has_touch=width<500,reduced_motion='reduce')
-        page=context.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
+        page=context.new_page();page.on('pageerror',lambda e:errors.append(getattr(e,'stack',str(e))))
         page.goto(BASE);expect(page.locator('.kpi')).to_have_count(4)
         expect(page.locator('.recharts-surface')).to_have_count(2)
         if width==390:page.screenshot(path=str(OUT/'mobile-overview.png'),full_page=True)
@@ -106,7 +106,7 @@ with sync_playwright() as p:
             if name=='Twin finder':expect(page.locator('.twin-match')).to_have_count(5)
             check(f'{width}px {name} has no page-level horizontal overflow',page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
         context.close()
-    check('No uncaught browser JavaScript errors',not errors)
+    check(f'No uncaught browser JavaScript errors: {errors}',not errors)
     browser.close()
 Path(os.environ.get('QA_REPORT',str(ROOT/'reports/phase5/browser_qa.json'))).write_text(json.dumps({'base_url':BASE,'checks_passed':checks,'page_errors':errors},indent=2))
 print(json.dumps({'passed':len(checks),'errors':errors},indent=2))

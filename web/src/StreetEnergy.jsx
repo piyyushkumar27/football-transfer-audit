@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { useMotionPreferences } from './Motion';
+import { subscribeMotionFrame } from './motion-runtime';
 
 export default function StreetEnergy() {
   const { reduced, compact, effectsMode } = useMotionPreferences();
@@ -10,32 +11,41 @@ export default function StreetEnergy() {
     document.documentElement.dataset.streetMotion = reduced ? 'off' : 'on';
     document.documentElement.dataset.effectsMode = effectsMode;
     if (reduced || compact) return;
-    let frame;
+    let cancelFrame = null;
+    let pointer = null;
+    const renderTilt = () => {
+      cancelFrame = null;
+      const el = document.querySelector('.hero-media');
+      if (!el || !pointer) return;
+      const r = el.getBoundingClientRect();
+      const inside =
+        pointer.x >= r.left &&
+        pointer.x <= r.right &&
+        pointer.y >= r.top &&
+        pointer.y <= r.bottom;
+      el.style.setProperty(
+        '--tilt-x',
+        inside ? `${(0.5 - (pointer.y - r.top) / r.height) * 5}deg` : '0deg',
+      );
+      el.style.setProperty(
+        '--tilt-y',
+        inside ? `${((pointer.x - r.left) / r.width - 0.5) * 7}deg` : '0deg',
+      );
+    };
     const move = (e) => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const el = document.querySelector('.hero-media');
-        if (!el) return;
-        const r = el.getBoundingClientRect();
-        const inside =
-          e.clientX >= r.left &&
-          e.clientX <= r.right &&
-          e.clientY >= r.top &&
-          e.clientY <= r.bottom;
-        el.style.setProperty(
-          '--tilt-x',
-          inside ? `${(0.5 - (e.clientY - r.top) / r.height) * 5}deg` : '0deg',
-        );
-        el.style.setProperty(
-          '--tilt-y',
-          inside ? `${((e.clientX - r.left) / r.width - 0.5) * 7}deg` : '0deg',
-        );
-      });
+      pointer = { x: e.clientX, y: e.clientY };
+      if (!cancelFrame) {
+        const cancel = subscribeMotionFrame(() => {
+          cancel();
+          renderTilt();
+        });
+        cancelFrame = cancel;
+      }
     };
     window.addEventListener('pointermove', move, { passive: true });
     return () => {
       window.removeEventListener('pointermove', move);
-      cancelAnimationFrame(frame);
+      cancelFrame?.();
       const el = document.querySelector('.hero-media');
       el?.style.setProperty('--tilt-x', '0deg');
       el?.style.setProperty('--tilt-y', '0deg');

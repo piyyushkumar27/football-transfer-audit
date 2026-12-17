@@ -14,6 +14,7 @@ import {
   AnimatedNumber,
   PlayerFlipCard,
   useMotionPreferences,
+  motionDuration,
   EffectsModeProvider,
 } from './Motion';
 import HeroVisual from './HeroVisual';
@@ -49,6 +50,7 @@ import {
   watchlistCSV,
 } from './analytics';
 import './vibrant-tokens.css';
+import './motion-tokens.css';
 import './style.css';
 import './wow.css';
 import './editorial.css';
@@ -331,7 +333,9 @@ function App() {
               initial={reduced ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: reduced ? 0 : -6 }}
-              transition={{ duration: reduced ? 0 : 0.16 }}
+              transition={{
+                duration: reduced ? 0 : motionDuration('--motion-duration-fast', 0.16),
+              }}
             >
               {tab === 'methodology' ? (
                 <Methodology data={data} />

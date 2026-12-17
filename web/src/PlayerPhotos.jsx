@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { useMotionPreferences } from './Motion';
+import { useMotionPreferences, useSharedInterval } from './Motion';
 const Portraits = createContext({});
 export function PortraitProvider({ children }) {
   const [photos, setPhotos] = useState({});
@@ -63,11 +63,11 @@ export function PhotoDeck() {
     document.addEventListener('visibilitychange', f);
     return () => document.removeEventListener('visibilitychange', f);
   }, []);
-  useEffect(() => {
-    if (reduced || compact || hovered || !visible || hidden) return;
-    const t = setInterval(() => setActive((i) => (i + 1) % 3), 3600);
-    return () => clearInterval(t);
-  }, [reduced, compact, hovered, visible, hidden]);
+  useSharedInterval(
+    () => setActive((i) => (i + 1) % 3),
+    3600,
+    !reduced && !compact && !hovered && visible && !hidden,
+  );
   return (
     <div
       ref={ref}

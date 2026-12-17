@@ -24,7 +24,7 @@
     "768px Twin finder has no page-level horizontal overflow",
     "768px January lab has no page-level horizontal overflow",
     "768px Method has no page-level horizontal overflow",
-    "No uncaught browser JavaScript errors"
+    "No uncaught browser JavaScript errors: []"
   ],
   "page_errors": []
 }
