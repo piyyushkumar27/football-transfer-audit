@@ -1,0 +1,135 @@
+{
+  "baseline_commit": "b5d74bd",
+  "capture_date_local": "2026-12-17",
+  "source": "production build served by Vite preview; Chromium headless, DPR 1",
+  "screenshots": [
+    {
+      "file": "hero-desktop.png",
+      "bytes": 304170,
+      "sha256": "39675e52665a61f3606335c36c9ca5732e5dfcd054f9bf5a3ef45e62725eefde"
+    },
+    {
+      "file": "matchday-desktop.png",
+      "bytes": 280844,
+      "sha256": "2b2b17d0c335390c41455249e87702c4ddcb44672ed57a08c8e8b6174365b9ca"
+    },
+    {
+      "file": "methodology-desktop.png",
+      "bytes": 417294,
+      "sha256": "23088ede55baa3be3d9e4438a0d8528e0e2c9b9a06de1b36efc7e6670a07fbcd"
+    },
+    {
+      "file": "overview-desktop.png",
+      "bytes": 545878,
+      "sha256": "d2f306bab0ebe97cb27b14fc63c886f5a01fe46764a06b637e8fd5e80c66ac9f"
+    },
+    {
+      "file": "overview-mobile-390.png",
+      "bytes": 358870,
+      "sha256": "6de543ac85d59d8033d8f62d6e260f67a7d89be7a36b10ffbad7aa733b64c978"
+    },
+    {
+      "file": "value-gaps-desktop.png",
+      "bytes": 173550,
+      "sha256": "0038a2021f4b464d85c78ec805f14a7854672b484ad08233306754f437df06d0"
+    }
+  ],
+  "bundles": [
+    {
+      "file": "Charts-B3miQuxw.js",
+      "type": "js",
+      "bytes": 492363,
+      "gzip_bytes": 139210
+    },
+    {
+      "file": "CinemaScene-D3352ZO3.js",
+      "type": "js",
+      "bytes": 2269,
+      "gzip_bytes": 1059
+    },
+    {
+      "file": "FootballScene-DNRil69_.js",
+      "type": "js",
+      "bytes": 6904,
+      "gzip_bytes": 2577
+    },
+    {
+      "file": "GalaxyScene-DfVm-sfD.js",
+      "type": "js",
+      "bytes": 18282,
+      "gzip_bytes": 5983
+    },
+    {
+      "file": "Stars-DXGzFkRi.js",
+      "type": "js",
+      "bytes": 2202,
+      "gzip_bytes": 1126
+    },
+    {
+      "file": "Wow-lATBTIgn.js",
+      "type": "js",
+      "bytes": 31197,
+      "gzip_bytes": 11460
+    },
+    {
+      "file": "footballGeometry-IUi6_eRo.js",
+      "type": "js",
+      "bytes": 1593,
+      "gzip_bytes": 824
+    },
+    {
+      "file": "index-6W5QLp2g.css",
+      "type": "css",
+      "bytes": 120462,
+      "gzip_bytes": 23410
+    },
+    {
+      "file": "index-ti7PXeS1.js",
+      "type": "js",
+      "bytes": 486798,
+      "gzip_bytes": 158696
+    },
+    {
+      "file": "react-three-fiber.esm-FZLKlspw.js",
+      "type": "js",
+      "bytes": 929945,
+      "gzip_bytes": 246712
+    },
+    {
+      "file": "with-selector-BlxiD5mr.js",
+      "type": "js",
+      "bytes": 2351,
+      "gzip_bytes": 1028
+    }
+  ],
+  "responsive_measurements": [
+    {
+      "width": 320,
+      "scroll_width": 320,
+      "viewport_width": 320,
+      "has_horizontal_overflow": false
+    },
+    {
+      "width": 390,
+      "scroll_width": 390,
+      "viewport_width": 390,
+      "has_horizontal_overflow": false
+    },
+    {
+      "width": 768,
+      "scroll_width": 768,
+      "viewport_width": 768,
+      "has_horizontal_overflow": false
+    },
+    {
+      "width": 1440,
+      "scroll_width": 1440,
+      "viewport_width": 1440,
+      "has_horizontal_overflow": false
+    }
+  ],
+  "controls": {
+    "visible_effects_control": "FX MODE\nFull\nReduced\nOff\nFull includes optional animation. Reduced removes continuous effects. Off removes decorative effects.",
+    "motion_icon_toggle_count": 1
+  }
+}

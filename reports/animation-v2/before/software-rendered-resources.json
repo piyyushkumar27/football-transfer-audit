@@ -1,0 +1,104 @@
+{
+  "environment": "Playwright Python 1.63.0 / Chromium 153.0.8010.12; software WebGL/SwiftShader; Vite production preview at 1440x1000",
+  "baseline_commit": "b5d74bd",
+  "modes": {
+    "full": {
+      "entries": [
+        {
+          "file": "index-ti7PXeS1.js",
+          "decoded_bytes": 486798,
+          "transfer_bytes": 159618
+        },
+        {
+          "file": "Charts-B3miQuxw.js",
+          "decoded_bytes": 492363,
+          "transfer_bytes": 140177
+        },
+        {
+          "file": "with-selector-BlxiD5mr.js",
+          "decoded_bytes": 2351,
+          "transfer_bytes": 1330
+        },
+        {
+          "file": "FootballScene-DNRil69_.js",
+          "decoded_bytes": 6904,
+          "transfer_bytes": 2908
+        },
+        {
+          "file": "react-three-fiber.esm-FZLKlspw.js",
+          "decoded_bytes": 929945,
+          "transfer_bytes": 249505
+        },
+        {
+          "file": "footballGeometry-IUi6_eRo.js",
+          "decoded_bytes": 1593,
+          "transfer_bytes": 1123
+        },
+        {
+          "file": "Stars-DXGzFkRi.js",
+          "decoded_bytes": 2202,
+          "transfer_bytes": 1427
+        }
+      ],
+      "decoded_js_bytes": 1922156,
+      "transfer_js_bytes": 556088,
+      "navigation": {
+        "dom_content_loaded_ms": 72,
+        "load_ms": 73
+      },
+      "three_runtime_requested": true
+    },
+    "reduced": {
+      "entries": [
+        {
+          "file": "index-ti7PXeS1.js",
+          "decoded_bytes": 486798,
+          "transfer_bytes": 159618
+        },
+        {
+          "file": "Charts-B3miQuxw.js",
+          "decoded_bytes": 492363,
+          "transfer_bytes": 140177
+        },
+        {
+          "file": "with-selector-BlxiD5mr.js",
+          "decoded_bytes": 2351,
+          "transfer_bytes": 1330
+        }
+      ],
+      "decoded_js_bytes": 981512,
+      "transfer_js_bytes": 301125,
+      "navigation": {
+        "dom_content_loaded_ms": 70.4,
+        "load_ms": 71.5
+      },
+      "three_runtime_requested": false
+    },
+    "off": {
+      "entries": [
+        {
+          "file": "index-ti7PXeS1.js",
+          "decoded_bytes": 486798,
+          "transfer_bytes": 159618
+        },
+        {
+          "file": "Charts-B3miQuxw.js",
+          "decoded_bytes": 492363,
+          "transfer_bytes": 140177
+        },
+        {
+          "file": "with-selector-BlxiD5mr.js",
+          "decoded_bytes": 2351,
+          "transfer_bytes": 1330
+        }
+      ],
+      "decoded_js_bytes": 981512,
+      "transfer_js_bytes": 301125,
+      "navigation": {
+        "dom_content_loaded_ms": 73.6,
+        "load_ms": 73.6
+      },
+      "three_runtime_requested": false
+    }
+  }
+}
