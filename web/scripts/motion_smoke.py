@@ -29,8 +29,12 @@ with sync_playwright() as p:
     expect(page.get_by_role('button', name=re.compile('Pause|Resume|3D off|Enable 3D'))).to_have_count(0)
     check('Hero has no pause/resume or 3D-mode button clutter')
     canvas = page.locator('.hero-visual canvas')
+    expect(page.locator('.three-host')).to_have_attribute('aria-hidden', 'true')
     page.wait_for_timeout(150)
     before = hashlib.sha256(canvas.screenshot()).hexdigest()
+    page.wait_for_timeout(350)
+    after_drift = hashlib.sha256(canvas.screenshot()).hexdigest()
+    check('Decorative orbit, particle stream and camera drift animate in Full mode', before != after_drift)
     box = canvas.bounding_box(); x = box['x'] + box['width'] / 2; y = box['y'] + box['height'] * .48
     page.mouse.move(x, y); page.mouse.down(); page.mouse.move(x + 70, y + 15, steps=8); page.mouse.up(); page.wait_for_timeout(120)
     after_drag = hashlib.sha256(canvas.screenshot()).hexdigest()

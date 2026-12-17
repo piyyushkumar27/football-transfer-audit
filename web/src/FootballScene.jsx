@@ -1,9 +1,9 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Stars } from '@react-three/drei';
 import Ground from './Ground';
 import * as THREE from 'three';
 import { footballPanels, curvedPanel } from './footballGeometry';
+import './showpiece-scene.css';
 function Ball({ policy, command }) {
   const group = useRef(),
     drag = useRef(null),
@@ -71,10 +71,13 @@ function Ball({ policy, command }) {
     }
     if (policy.float) {
       group.current.position.y = 0.25 + Math.sin(clock.elapsedTime * 0.8) * 0.13;
+      group.current.scale.setScalar(1 + Math.sin(clock.elapsedTime * 1.4) * 0.008);
       if (!drag.current) {
         offset.current[1] += Math.min(delta, 0.05) * 0.12;
         group.current.rotation.y = offset.current[1];
       }
+    } else {
+      group.current.scale.setScalar(1);
     }
   });
   const release = (e) => {
@@ -119,6 +122,90 @@ function Ball({ policy, command }) {
     </group>
   );
 }
+function OrbitingBalls({ policy }) {
+  const ring = useRef(null);
+  useFrame(({ clock }, delta) => {
+    if (!ring.current || !policy.float) return;
+    ring.current.rotation.y = clock.elapsedTime * 0.18;
+    ring.current.rotation.x = 0.92 + Math.sin(clock.elapsedTime * 0.28) * 0.05;
+  });
+  return (
+    <group ref={ring} position={[0, 0.25, 0]}>
+      <mesh>
+        <torusGeometry args={[2.05, 0.012, 6, 96]} />
+        <meshBasicMaterial color="#2448ed" transparent opacity={0.32} />
+      </mesh>
+      {Array.from({ length: 7 }, (_, index) => {
+        const angle = (index / 7) * Math.PI * 2;
+        return (
+          <mesh key={index} position={[Math.cos(angle) * 2.05, Math.sin(angle) * 2.05, 0]}>
+            <sphereGeometry args={[0.115, 16, 12]} />
+            <meshStandardMaterial
+              color={index % 3 === 0 ? '#2448ed' : '#eef0f3'}
+              emissive={index % 3 === 0 ? '#1737bd' : '#000000'}
+              emissiveIntensity={0.45}
+              roughness={0.42}
+              metalness={0.08}
+            />
+          </mesh>
+        );
+      })}
+    </group>
+  );
+}
+function ParticleStream({ policy }) {
+  const points = useRef(null);
+  const count = 84;
+  const geometry = useMemo(() => {
+    const next = new THREE.BufferGeometry();
+    const positions = new Float32Array(count * 3);
+    next.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    next.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 4.5);
+    return next;
+  }, []);
+  useEffect(() => () => geometry.dispose(), [geometry]);
+  useFrame(({ clock }) => {
+    if (!points.current || !policy.float) return;
+    const positions = geometry.attributes.position.array;
+    for (let i = 0; i < count; i++) {
+      const progress = (i / count + clock.elapsedTime * 0.16) % 1;
+      const radius = 4.1 - progress * 2.1;
+      const angle = i * 2.399963 + progress * 2.4;
+      positions[i * 3] = Math.cos(angle) * radius;
+      positions[i * 3 + 1] = 0.25 + Math.sin(angle) * radius * 0.48;
+      positions[i * 3 + 2] = Math.sin(angle) * radius * 0.72;
+    }
+    geometry.attributes.position.needsUpdate = true;
+  });
+  return (
+    <points ref={points} geometry={geometry}>
+      <pointsMaterial
+        color="#6d86ed"
+        size={0.045}
+        sizeAttenuation
+        transparent
+        opacity={0.62}
+      />
+    </points>
+  );
+}
+function CameraDrift({ policy }) {
+  const pointer = useThree((state) => state.pointer);
+  const camera = useThree((state) => state.camera);
+  const target = useMemo(() => new THREE.Vector3(), []);
+  useFrame(({ clock }, delta) => {
+    if (!policy.float) return;
+    const t = clock.elapsedTime;
+    target.set(
+      Math.sin(t * 0.22) * 0.16 + pointer.x * 0.22,
+      3.2 + Math.cos(t * 0.19) * 0.08 + pointer.y * 0.12,
+      8.5,
+    );
+    camera.position.lerp(target, Math.min(1, delta * 1.2));
+    camera.lookAt(pointer.x * 0.08, 0.18 + pointer.y * 0.04, 0);
+  });
+  return null;
+}
 function Stage({ policy, command, onReady, onLost }) {
   const { gl } = useThree();
   useEffect(() => {
@@ -136,11 +223,11 @@ function Stage({ policy, command, onReady, onLost }) {
       <ambientLight intensity={1.3} />
       <directionalLight position={[3, 5, 4]} intensity={3.3} color="#eef6df" />
       <pointLight position={[-3, 0.6, -2]} intensity={12} color="#abc9ec" />
+      <CameraDrift policy={policy} />
       <Ball policy={policy} command={command} />
+      <OrbitingBalls policy={policy} />
+      <ParticleStream policy={policy} />
       <Ground compact={policy.segments === 24} />
-      {policy.segments !== 24 && (
-        <Stars radius={30} depth={10} count={100} factor={1} fade speed={0} />
-      )}
     </>
   );
 }

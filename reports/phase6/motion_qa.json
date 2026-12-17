@@ -4,6 +4,7 @@
   "checks_passed": [
     "Automatic desktop WebGL hero renders while visible",
     "Hero has no pause/resume or 3D-mode button clutter",
+    "Decorative orbit, particle stream and camera drift animate in Full mode",
     "Pointer drag remains a usable hero interaction",
     "Motion Off stops the hero renderer and retains its static fallback",
     "Hidden document stops continuous rendering and resumes when visible",
