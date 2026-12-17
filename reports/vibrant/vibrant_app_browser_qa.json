@@ -1,0 +1,30 @@
+{
+  "checks": [
+    "320px The audit renders without page overflow",
+    "390px The audit renders without page overflow",
+    "768px The audit renders without page overflow",
+    "1440px The audit renders without page overflow",
+    "320px Value gaps renders without page overflow",
+    "390px Value gaps renders without page overflow",
+    "768px Value gaps renders without page overflow",
+    "1440px Value gaps renders without page overflow",
+    "320px Twin finder renders without page overflow",
+    "390px Twin finder renders without page overflow",
+    "768px Twin finder renders without page overflow",
+    "1440px Twin finder renders without page overflow",
+    "320px January lab renders without page overflow",
+    "390px January lab renders without page overflow",
+    "768px January lab renders without page overflow",
+    "1440px January lab renders without page overflow",
+    "320px Matchday renders without page overflow",
+    "Disabled Matchday action remains visible at full opacity",
+    "390px Matchday renders without page overflow",
+    "768px Matchday renders without page overflow",
+    "1440px Matchday renders without page overflow",
+    "320px Method renders without page overflow",
+    "390px Method renders without page overflow",
+    "768px Method renders without page overflow",
+    "1440px Method renders without page overflow"
+  ],
+  "page_errors": []
+}

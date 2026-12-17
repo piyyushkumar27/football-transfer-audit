@@ -51,9 +51,9 @@
     },
     {
       "label": "Cobalt report secondary text",
-      "foreground": "#dce3ff",
+      "foreground": "#e8ecff",
       "background": "#2448ed",
-      "ratio": 5.109,
+      "ratio": 5.542,
       "minimum": 4.5
     },
     {
@@ -82,6 +82,62 @@
       "foreground": "#131d37",
       "background": "#fffdf4",
       "ratio": 16.374,
+      "minimum": 4.5
+    },
+    {
+      "label": "KPI value on pale-blue card",
+      "foreground": "#2448ed",
+      "background": "#e6eaff",
+      "ratio": 5.451,
+      "minimum": 4.5
+    },
+    {
+      "label": "Footer link on dark footer",
+      "foreground": "#ffdf3d",
+      "background": "#131d37",
+      "ratio": 12.613,
+      "minimum": 4.5
+    },
+    {
+      "label": "Hot-pink movement index",
+      "foreground": "#131d37",
+      "background": "#ed3f8e",
+      "ratio": 4.531,
+      "minimum": 4.5
+    },
+    {
+      "label": "Positive gap score on cobalt",
+      "foreground": "#fffdf4",
+      "background": "#2448ed",
+      "ratio": 6.391,
+      "minimum": 4.5
+    },
+    {
+      "label": "Negative gap score on orange",
+      "foreground": "#131d37",
+      "background": "#f04f24",
+      "ratio": 4.647,
+      "minimum": 4.5
+    },
+    {
+      "label": "Matchday headline on cobalt",
+      "foreground": "#fffdf4",
+      "background": "#2448ed",
+      "ratio": 6.391,
+      "minimum": 4.5
+    },
+    {
+      "label": "Matchday yellow headline accent",
+      "foreground": "#ffdf3d",
+      "background": "#2448ed",
+      "ratio": 4.923,
+      "minimum": 4.5
+    },
+    {
+      "label": "Board action on orange",
+      "foreground": "#29334d",
+      "background": "#dce1f4",
+      "ratio": 9.624,
       "minimum": 4.5
     },
     {

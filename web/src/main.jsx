@@ -48,6 +48,7 @@ import './editorial.css';
 import './street.css';
 import './vibrant-findings.css';
 import './vibrant-methodology.css';
+import './vibrant-app.css';
 import StreetEnergy from './StreetEnergy';
 const Matchday = lazy(() => import('./Wow'));
 const Cinema = lazy(() => import('./Wow').then((m) => ({ default: m.Cinema })));
@@ -895,7 +896,7 @@ function Overview({ data, onTab, onMethod, onCinema, cinemaTrigger, cinemaOpen }
               <div className="chart-legend">
                 <span>
                   <i />
-                  Fees
+                  Recorded spend (fees)
                 </span>
                 <span>
                   <i />

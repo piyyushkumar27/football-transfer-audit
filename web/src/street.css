@@ -104,7 +104,7 @@ header nav button.active > span {
   flex-shrink: 0;
   border: 1px solid var(--v-ink);
   border-left-width: 2px;
-  background: var(--v-orange);
+  background: var(--v-electric-yellow);
   color: var(--v-ink);
   font-size: 9px;
   letter-spacing: 1px;
@@ -235,7 +235,8 @@ header nav button.active > span {
   color: var(--v-ink);
 }
 .hero-media .scene-controls button:hover {
-  background: var(--v-orange);
+  background: var(--v-electric-yellow);
+  color: var(--v-ink);
   transform: translateY(-2px);
 }
 .street-sticker {

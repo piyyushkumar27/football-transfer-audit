@@ -1,6 +1,10 @@
 {
   "base_url": "http://127.0.0.1:5173",
   "checks_passed": [
+    "Non-verdict headline appears in the hero",
+    "Page title and description use evidence-first framing",
+    "Key findings preserve audited fee counts, spend leader and held-out MAE",
+    "Methodology page documents scope, fee states, model split and limitations",
     "Desktop overview and two charts render",
     "Season/club filters update; non-participating club has explicit empty state",
     "Deal search, directions, unscored states and dated input details work",
@@ -13,12 +17,13 @@
     "390px Value gaps has no page-level horizontal overflow",
     "390px Twin finder has no page-level horizontal overflow",
     "390px January lab has no page-level horizontal overflow",
+    "390px Method has no page-level horizontal overflow",
     "768px overview has no page-level horizontal overflow",
     "768px Value gaps has no page-level horizontal overflow",
     "768px Twin finder has no page-level horizontal overflow",
     "768px January lab has no page-level horizontal overflow",
+    "768px Method has no page-level horizontal overflow",
     "No uncaught browser JavaScript errors"
   ],
-  "page_errors": [],
-  "server_mode": "Vite production preview (npm run build + npm run preview)"
+  "page_errors": []
 }

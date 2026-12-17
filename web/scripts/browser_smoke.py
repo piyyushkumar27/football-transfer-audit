@@ -22,6 +22,9 @@ with sync_playwright() as p:
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto(BASE);expect(page.locator('.kpi')).to_have_count(4)
     expect(page.locator('.recharts-surface')).to_have_count(2)
+    expect(page.locator('.chart-legend span')).to_have_count(2)
+    expect(page.locator('.chart-legend').get_by_text('Recorded spend (fees)')).to_be_visible()
+    assert page.locator('.chart-legend span + span i').evaluate('(e)=>getComputedStyle(e).borderTopStyle')=='dashed'
     title=' '.join(page.locator('.hero-question').inner_text().split())
     check('Non-verdict headline appears in the hero',title=='Where did Premier League transfer money go, and what did it buy?')
     check('Page title and description use evidence-first framing', 'Where did Premier League transfer money go?' in page.title() and 'Spending is not proof of waste.' in page.locator('meta[name="description"]').get_attribute('content'))

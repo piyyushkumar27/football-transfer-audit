@@ -20,7 +20,7 @@ import { money, shortClub, seasonLabel } from './analytics';
 import { useMotionPreferences } from './Motion';
 const tip = {
   background: 'var(--v-paper)',
-  border: '1px solid #d4d0c6',
+  border: '2px solid var(--v-ink)',
   borderRadius: 8,
   color: 'var(--v-ink)',
   fontSize: 12,
@@ -40,7 +40,7 @@ export function SpendChart({ rows, selected }) {
   const chartRef = useRef(null),
     seen = useInView(chartRef, { once: true, amount: 0.15 });
   const narrow = useNarrow();
-  const tick = { fill: '#66727b', fontSize: 10 };
+  const tick = { fill: 'var(--v-body-ink)', fontSize: 10 };
   return (
     <div
       className="chart"
@@ -110,15 +110,13 @@ export function SpendChart({ rows, selected }) {
             animationDuration={compact ? 350 : 800}
             animationEasing="ease-out"
           >
-            {rows.slice(0, 7).map((r, i) => (
+            {rows.slice(0, 7).map((r) => (
               <Cell
                 key={r.club_id}
                 fill={
                   String(r.club_id) === String(selected)
                     ? 'var(--v-orange)'
-                    : i === 0
-                      ? '#304f66'
-                      : '#7990a0'
+                    : 'var(--v-cobalt)'
                 }
               />
             ))}
@@ -149,14 +147,14 @@ export function TrendChart({ rows }) {
           <XAxis
             dataKey="season"
             tickFormatter={(n) => String(n).slice(2)}
-            tick={{ fill: '#66727b', fontSize: 11 }}
+            tick={{ fill: 'var(--v-body-ink)', fontSize: 11 }}
             axisLine={false}
             tickLine={false}
           />
           <YAxis
             yAxisId="spend"
             tickFormatter={(n) => money(n, 0)}
-            tick={{ fill: '#66727b', fontSize: 10 }}
+            tick={{ fill: 'var(--v-body-ink)', fontSize: 10 }}
             axisLine={false}
             tickLine={false}
             width={52}
@@ -165,7 +163,7 @@ export function TrendChart({ rows }) {
             yAxisId="points"
             orientation="right"
             domain={[0, 114]}
-            tick={{ fill: '#66727b', fontSize: 10 }}
+            tick={{ fill: 'var(--v-body-ink)', fontSize: 10 }}
             axisLine={false}
             tickLine={false}
             width={28}
@@ -179,7 +177,7 @@ export function TrendChart({ rows }) {
             yAxisId="spend"
             dataKey="known_recorded_spend_eur"
             name="Recorded fees"
-            fill="#b6c2c8"
+            fill="var(--v-cobalt)"
             radius={[3, 3, 0, 0]}
             isAnimationActive={!reduced && seen}
             animationDuration={compact ? 350 : 800}
@@ -191,7 +189,8 @@ export function TrendChart({ rows }) {
             name="On-pitch points"
             stroke="var(--v-orange)"
             strokeWidth={2}
-            dot={false}
+            strokeDasharray="6 3"
+            dot={{ r: 3, fill: 'var(--v-orange)', stroke: 'var(--v-ink)', strokeWidth: 1 }}
             isAnimationActive={!reduced && seen}
             animationDuration={compact ? 350 : 800}
             animationEasing="ease-out"
@@ -217,36 +216,52 @@ export function TwinRadar({ player, twin }) {
     return { stat: label, player: (100 * player[key]) / max, twin: (100 * twin[key]) / max };
   });
   return (
-    <div
-      className="radar"
-      ref={chartRef}
-      role="img"
-      aria-label="Pair-normalized per-90 radar. Exact rates in the adjacent table. Not the cosine calculation."
-    >
-      <ResponsiveContainer width="100%" height="100%">
-        <RadarChart key={String(seen)} data={data}>
-          <PolarGrid stroke="#d2d1c8" />
-          <PolarAngleAxis dataKey="stat" tick={{ fill: '#66727b', fontSize: 11 }} />
-          <Radar
-            dataKey="player"
-            stroke="var(--v-orange)"
-            fill="var(--v-orange)"
-            fillOpacity={0.15}
-            isAnimationActive={!reduced && seen}
-            animationDuration={compact ? 350 : 800}
-            animationEasing="ease-out"
-          />
-          <Radar
-            dataKey="twin"
-            stroke="#6a91ad"
-            fill="#6a91ad"
-            fillOpacity={0.08}
-            isAnimationActive={!reduced && seen}
-            animationDuration={compact ? 350 : 800}
-            animationEasing="ease-out"
-          />
-        </RadarChart>
-      </ResponsiveContainer>
+    <div className="radar-figure">
+      <div
+        className="radar"
+        ref={chartRef}
+        role="img"
+        aria-label="Pair-normalized per-90 radar. Exact rates in the adjacent table. Not the cosine calculation."
+      >
+        <ResponsiveContainer width="100%" height="100%">
+          <RadarChart key={String(seen)} data={data}>
+            <PolarGrid stroke="#9aa8e2" strokeDasharray="3 4" />
+            <PolarAngleAxis
+              dataKey="stat"
+              tick={{ fill: 'var(--v-body-ink)', fontSize: 11 }}
+            />
+            <Radar
+              dataKey="player"
+              stroke="var(--v-orange)"
+              fill="var(--v-orange)"
+              fillOpacity={0.15}
+              isAnimationActive={!reduced && seen}
+              animationDuration={compact ? 350 : 800}
+              animationEasing="ease-out"
+            />
+            <Radar
+              dataKey="twin"
+              stroke="var(--v-cobalt)"
+              strokeDasharray="6 3"
+              fill="var(--v-cobalt)"
+              fillOpacity={0.08}
+              isAnimationActive={!reduced && seen}
+              animationDuration={compact ? 350 : 800}
+              animationEasing="ease-out"
+            />
+          </RadarChart>
+        </ResponsiveContainer>
+      </div>
+      <div className="radar-series-key" aria-label="Chart series">
+        <span>
+          <i className="series-solid" />
+          {player.player_name}
+        </span>
+        <span>
+          <i className="series-dashed" />
+          {twin.player_name}
+        </span>
+      </div>
     </div>
   );
 }
