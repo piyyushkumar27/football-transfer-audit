@@ -105,5 +105,5 @@ with sync_playwright() as p:
     check('No-WebGL browser retains the static hero and core audit')
     browser.close()
 check('No uncaught JavaScript exceptions in motion/fallback flows',not errors)
-(ROOT/'reports/phase6/motion_qa.json').write_text(json.dumps({'base_url':BASE,'renderer':'Chromium software WebGL; no real-device FPS benchmark','checks_passed':checks,'page_errors':errors},indent=2))
+Path(os.environ.get('QA_REPORT',str(ROOT/'reports/phase6/motion_qa.json'))).write_text(json.dumps({'base_url':BASE,'renderer':'Chromium software WebGL; no real-device FPS benchmark','checks_passed':checks,'page_errors':errors},indent=2))
 print(json.dumps({'passed':len(checks),'errors':errors},indent=2))

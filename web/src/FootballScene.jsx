@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Grid } from '@react-three/drei';
+import { Grid, Stars } from '@react-three/drei';
 import * as THREE from 'three';
 import { footballPanels, curvedPanel } from './footballGeometry';
 function Ball({ policy, command }) {
@@ -100,6 +100,44 @@ function Ball({ policy, command }) {
     </group>
   );
 }
+function StadiumRig({ compact }) {
+  return (
+    <group>
+      {!compact && <Stars radius={20} depth={8} count={180} factor={1.3} fade speed={0} />}
+      {[0, 1, 2].map((i) => (
+        <mesh key={i} rotation={[Math.PI / 2, 0, 0]} position={[0, -1.3 + i * 0.18, -0.8]}>
+          <torusGeometry args={[3.3 + i * 0.35, 0.065, 6, 64]} />
+          <meshStandardMaterial color="#233323" metalness={0.4} roughness={0.8} />
+        </mesh>
+      ))}
+      {[-1, 1].map((side) => (
+        <group key={side} position={[side * 3, 0, -2.2]}>
+          <mesh position={[0, 0.1, 0]}>
+            <cylinderGeometry args={[0.025, 0.06, 3.1, 6]} />
+            <meshStandardMaterial color="#4a5a42" />
+          </mesh>
+          <mesh position={[0, 1.7, 0]} rotation={[0.35, -side * 0.35, 0]}>
+            <boxGeometry args={[0.8, 0.2, 0.1]} />
+            <meshBasicMaterial color="#ecffd2" />
+          </mesh>
+          {!compact && (
+            <mesh position={[-side * 0.65, 0.1, 0.15]} rotation={[0, 0, -side * 0.4]}>
+              <coneGeometry args={[1.2, 3.4, 24, 1, true]} />
+              <meshBasicMaterial
+                color="#d6ffb0"
+                transparent
+                opacity={0.035}
+                depthWrite={false}
+                blending={THREE.AdditiveBlending}
+                side={THREE.DoubleSide}
+              />
+            </mesh>
+          )}
+        </group>
+      ))}
+    </group>
+  );
+}
 function Stage({ policy, command, onReady, onLost }) {
   const { gl } = useThree();
   useEffect(() => {
@@ -117,6 +155,7 @@ function Stage({ policy, command, onReady, onLost }) {
       <ambientLight intensity={1.3} />
       <directionalLight position={[3, 5, 4]} intensity={3.3} color="#eef6df" />
       <pointLight position={[-3, 0.6, -2]} intensity={12} color="#aaff3c" />
+      <StadiumRig compact={policy.segments === 24} />
       <Ball policy={policy} command={command} />
       <group position={[0, -1.35, 0]}>
         <mesh rotation={[-Math.PI / 2, 0, 0]}>

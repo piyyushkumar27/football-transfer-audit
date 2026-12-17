@@ -39,7 +39,7 @@ class SceneBoundary extends Component {
     return this.state.failed ? null : this.props.children;
   }
 }
-export default function HeroVisual({ StaticPitch }) {
+export default function HeroVisual({ StaticPitch, suspended = false }) {
   const ref = useRef(null),
     inView = useInView(ref, { margin: '100px' }),
     { reduced, compact } = useMotionPreferences();
@@ -77,7 +77,7 @@ export default function HeroVisual({ StaticPitch }) {
     compact,
     enabled,
     paused,
-    visible: inView && visible,
+    visible: inView && visible && !suspended,
   });
   const active = mounted && policy.canvas && !unavailable;
   useEffect(() => {

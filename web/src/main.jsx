@@ -1,4 +1,12 @@
-import React, { useState, useEffect, useMemo, lazy, Suspense } from 'react';
+import React, {
+  useState,
+  useEffect,
+  useMemo,
+  useCallback,
+  useRef,
+  lazy,
+  Suspense,
+} from 'react';
 import { createRoot } from 'react-dom/client';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { Reveal, AnimatedNumber, PlayerFlipCard, useMotionPreferences } from './Motion';
@@ -33,6 +41,9 @@ import {
   watchlistCSV,
 } from './analytics';
 import './style.css';
+import './wow.css';
+const Matchday = lazy(() => import('./Wow'));
+const Cinema = lazy(() => import('./Wow').then((m) => ({ default: m.Cinema })));
 const SpendChart = lazy(() => import('./Charts').then((m) => ({ default: m.SpendChart })));
 const TrendChart = lazy(() => import('./Charts').then((m) => ({ default: m.TrendChart })));
 const TwinRadar = lazy(() => import('./Charts').then((m) => ({ default: m.TwinRadar })));
@@ -41,6 +52,7 @@ const tabs = [
   ['deals', 'Value gaps'],
   ['twins', 'Twin finder'],
   ['january', 'January lab'],
+  ['matchday', 'Matchday'],
 ];
 function Select({ label, value, onChange, children }) {
   return (
@@ -159,10 +171,18 @@ function App() {
   const { reduced } = useMotionPreferences();
   const [data, setData] = useState(null),
     [error, setError] = useState(''),
-    [tab, setTab] = useState('overview'),
+    [tab, setTab] = useState(() =>
+      new URLSearchParams(location.search).has('director') ? 'matchday' : 'overview',
+    ),
     [mobile, setMobile] = useState(false),
     [method, setMethod] = useState(false),
-    [saved, setSaved] = useState([]);
+    [saved, setSaved] = useState([]),
+    [cinema, setCinema] = useState(false);
+  const cinemaTrigger = useRef(null);
+  const closeCinema = useCallback(() => {
+    setCinema(false);
+    setTimeout(() => cinemaTrigger.current?.focus({ preventScroll: true }), 0);
+  }, []);
   useEffect(() => {
     fetch('/data/audit.json')
       .then((r) => {
@@ -234,6 +254,19 @@ function App() {
           </button>
         </div>
       </header>
+      {cinema && (
+        <Suspense
+          fallback={
+            <div className="cinema" role="dialog" aria-label="Loading intro">
+              <button className="cinema-skip" onClick={closeCinema}>
+                Skip intro
+              </button>
+            </div>
+          }
+        >
+          <Cinema onClose={closeCinema} />
+        </Suspense>
+      )}
       <main id="main">
         {error ? (
           <div className="empty">
@@ -257,11 +290,21 @@ function App() {
               transition={{ duration: reduced ? 0 : 0.16 }}
             >
               {tab === 'overview' ? (
-                <Overview data={data} onTab={changeTab} />
+                <Overview
+                  data={data}
+                  onTab={changeTab}
+                  onCinema={() => setCinema(true)}
+                  cinemaTrigger={cinemaTrigger}
+                  cinemaOpen={cinema}
+                />
               ) : tab === 'deals' ? (
                 <Deals data={data} />
               ) : tab === 'twins' ? (
                 <Twins />
+              ) : tab === 'matchday' ? (
+                <Suspense fallback={<ChartLoading />}>
+                  <Matchday data={data} />
+                </Suspense>
               ) : (
                 <January data={data} saved={saved} setSaved={setSaved} />
               )}
@@ -341,7 +384,7 @@ function App() {
     </>
   );
 }
-function Overview({ data, onTab }) {
+function Overview({ data, onTab, onCinema, cinemaTrigger, cinemaOpen }) {
   const [season, setSeason] = useState('all'),
     [club, setClub] = useState('631'),
     [detail, setDetail] = useState(false),
@@ -385,6 +428,9 @@ function Overview({ data, onTab }) {
               Explore value gaps <ArrowUpRight size={16} />
             </button>
           </div>
+          <button className="cinema-launch" ref={cinemaTrigger} onClick={onCinema}>
+            <span>▶</span>Play the matchday intro · skippable
+          </button>
           <div className="hero-meta">
             <span>
               <ShieldCheck size={14} />
@@ -394,8 +440,18 @@ function Overview({ data, onTab }) {
             <span>14 seasons</span>
           </div>
         </div>
-        <HeroVisual StaticPitch={StaticPitch} />
+        <HeroVisual StaticPitch={StaticPitch} suspended={cinemaOpen} />
       </section>
+      <div className="matchday-teaser">
+        <b>€100M.</b>
+        <div>
+          <h3>THE BOARD HAS BACKED YOU. NOW DELIVER.</h3>
+          <p>Three players. Your proposed fees. One model-based verdict.</p>
+        </div>
+        <button onClick={() => onTab('matchday')}>
+          Take the director’s seat <ArrowUpRight size={16} />
+        </button>
+      </div>
       <div className="ticker">
         <span>
           <i /> THE QUESTION

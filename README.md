@@ -5,9 +5,9 @@ Question: which Premier League club used its transfer budget least effectively?
 No answer is claimed yet. Spending is not the same as waste.
 
 ## Status
-Phases 1–6 complete: pandas cleaning, DuckDB analysis, chronological valuation ML,
-pre-transfer-information value gaps, cosine twins, React dashboard, 3D and animation.
-Wow features and deployment are deliberately not started.
+Phases 1–7 complete: data audit, SQL, ML, recruitment tools, React dashboard, 3D/motion
+and the interactive Matchday edition.
+Phase 8 final README and public deployment are not started.
 
 ## Laptop setup
 Install Python 3.11/3.12 and Git. Unzip this project and open a terminal in its folder.
@@ -27,6 +27,7 @@ python src/analyze.py
 python src/train.py
 python src/recruitment.py
 python src/export_dashboard.py
+python src/export_wow.py
 python -m unittest discover -s tests -v
 ```
 The delivered workspace already contains compressed raw data and processed files;
@@ -300,4 +301,53 @@ python web/scripts/motion_smoke.py
 ```
 Screenshots are generated under ignored `web/test-results/`. The portable Phase 6 ZIP
 includes frontend source, static data and the lockfile; dependencies/build output
-are regenerated with npm ci / npm run build. No Phase 7 wow feature is implemented yet.
+are regenerated with npm ci / npm run build. Phase 7 adds the Matchday experiences below.
+
+## Phase 7: Matchday / stadium edition
+Open **Matchday** in the header, or the €100M challenge banner on the audit page.
+The stadium hero now has tiers, floodlight towers, stylized beams, stars and a local
+licensed display font. The original data and model outputs are unchanged.
+
+### Experiences
+- **The director:** EUR 100m, three real historical profiles, editable proposed fees,
+  budget checking, five declared heuristic grades, PNG result card and restoreable
+  share URL. Hypothetical offers are not asking prices; club acceptance is NOT modelled.
+- **Sign Piyush:** a flipping analyst card, disabled contact placeholders, unfilled
+  numerical skills, confetti and HERE WE GO! headline. Add your actual contact details
+  in `web/src/portfolio.js`. With no email configured, no addressed draft is opened.
+- **Player battle:** dated per-90 cards and morphing radar, not overall ability ratings.
+- **Time machine:** season slider and recorded-fee race with historical memberships.
+- **Transfer galaxy:** opt-in 3D planets and directed comets; selectable 2D map and
+  exact route ledger remain usable on mobile/no-WebGL/reduced-motion paths.
+- **The story:** three actual findings, with a CSS-3D documentary-style pitch camera.
+- **Money under review:** decorative rain and above-model fee gaps—not proven waste.
+
+Use **Play the matchday intro** on the audit page for the optional cinematic. It can
+always be skipped (or dismissed with Escape); mobile/no-WebGL uses a lite treatment,
+reduced motion is static. Initial access to the audit is never gated by the intro.
+
+### Data/logic
+`src/export_wow.py` publishes a reconciled calendar-2025 route map: 384 movements,
+33 grouped routes, EUR 4,036,500,000 in known fees. Ten major destination clubs have
+individual nodes; all other clubs are grouped. No invented transfer routes.
+
+`web/src/wow-logic.js` contains pure tested game math, share validation, race ranking
+and gap sums. Share URLs contain only selected player IDs and proposed fees. PNGs
+are drawn locally, not uploaded. Model grades are NOT trained sporting-success
+predictions. Lower offers mechanically improve a grade without establishing that
+any club would accept them. This is an educational valuation sandbox, not a realistic
+negotiation simulator or current recruitment advice.
+
+### Validation
+23 Python tests, 19 Node tests and 71 browser checks passed (17 core + 22 motion +
+32 wow flows). Production build and formatting check passed. This is not a full
+accessibility/security audit or a real-device graphics performance benchmark.
+
+```bash
+python src/export_wow.py
+# Production server running separately on 5173
+python web/scripts/wow_smoke.py
+```
+Detailed scope and limitations: `reports/phase7/phase7_delivery.md`. The font's SIL
+Open Font License is in `web/public/fonts/OFL.txt`; no runtime third-party font request.
+Public deployment and final portfolio README polishing remain Phase 8.
