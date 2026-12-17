@@ -1,0 +1,15 @@
+:root {
+  /* Street-football core */
+  --v-cobalt: #2448ed;
+  --v-orange: #f04f24;
+  --v-offwhite: #f3f1e7;
+  --v-paper: #fffdf4;
+  --v-ink: #131d37;
+  /* Supporting accent fills; text uses approved dark/bright pairings only. */
+  --v-electric-yellow: #ffdf3d;
+  --v-hot-pink: #ed3f8e;
+  --v-mint: #30c9a0;
+  /* Supporting surfaces and body-text tone. */
+  --v-pale-blue: #e6eaff;
+  --v-body-ink: #29334d;
+}

@@ -1,39 +1,39 @@
 /* TOUCHLINE / street-football visual system. */
 :root {
-  --lime: #f65a28;
+  --lime: var(--v-orange);
   --line: #c9c9c1;
-  --panel: #fffdf4;
+  --panel: var(--v-paper);
   --muted: #5c6171;
-  --warm: #ef5024;
-  color: #131d37;
-  background: #f3f1e7;
+  --warm: var(--v-orange);
+  color: var(--v-ink);
+  background: var(--v-offwhite);
 }
 html {
   scroll-padding-top: 110px;
 }
 body {
-  background: #f3f1e7;
-  color: #131d37;
+  background: var(--v-offwhite);
+  color: var(--v-ink);
 }
 ::selection {
-  background: #ff632e;
-  color: #fff;
+  background: var(--v-orange);
+  color: var(--v-ink);
 }
 header {
   height: 78px;
-  background: #f3f1e7f5;
-  border-bottom: 2px solid #131d37;
+  background: color-mix(in srgb, var(--v-offwhite) 96%, transparent);
+  border-bottom: 2px solid var(--v-ink);
   backdrop-filter: blur(16px);
 }
 .brand-mark {
-  background: #2448ed;
-  color: #fff;
-  border: 1px solid #131d37;
-  box-shadow: 3px 3px 0 #131d37;
+  background: var(--v-cobalt);
+  color: var(--v-paper);
+  border: 1px solid var(--v-ink);
+  box-shadow: 3px 3px 0 var(--v-ink);
   transform: rotate(-5deg);
 }
 .brand-mark > span {
-  color: #ff936d;
+  color: var(--v-electric-yellow);
 }
 .brand strong {
   font-family: Stadium, Impact, sans-serif;
@@ -41,19 +41,20 @@ header {
   letter-spacing: 0.6px;
 }
 .about-button {
-  background: #ff632e;
-  color: #131d37;
-  border: 1px solid #131d37;
-  box-shadow: 3px 3px 0 #131d37;
+  background: var(--v-orange);
+  color: var(--v-ink);
+  border: 1px solid var(--v-ink);
+  box-shadow: 3px 3px 0 var(--v-ink);
 }
 header nav button.active {
-  color: #2448ed;
+  color: var(--v-cobalt);
 }
 header nav button.active > span {
-  background: #2448ed;
+  background: var(--v-cobalt);
 }
 .status-dot {
-  background: #f65a28;
+  background: var(--v-orange);
+  border: 1px solid var(--v-ink);
 }
 .street-progress {
   position: fixed;
@@ -61,16 +62,16 @@ header nav button.active > span {
   left: 0;
   right: 0;
   height: 4px;
-  background: #ff632e;
+  background: var(--v-orange);
   transform-origin: left;
   z-index: 150;
   pointer-events: none;
 }
 .street-ticker {
   display: flex;
-  background: #2448ed;
-  color: #fff;
-  border-bottom: 2px solid #131d37;
+  background: var(--v-cobalt);
+  color: var(--v-paper);
+  border-bottom: 2px solid var(--v-ink);
   overflow: hidden;
   min-height: 40px;
 }
@@ -96,15 +97,15 @@ header nav button.active > span {
   padding-right: 32px;
 }
 .street-ticker-track b {
-  color: #ff9167;
+  color: var(--v-electric-yellow);
   padding: 0 24px;
 }
 .street-motion-toggle {
   flex-shrink: 0;
-  border: 0;
-  border-left: 2px solid #131d37;
-  background: #ff632e;
-  color: #131d37;
+  border: 1px solid var(--v-ink);
+  border-left-width: 2px;
+  background: var(--v-orange);
+  color: var(--v-ink);
   font-size: 9px;
   letter-spacing: 1px;
   font-weight: 800;
@@ -122,7 +123,7 @@ header nav button.active > span {
   position: relative;
 }
 .hero .eyebrow {
-  color: #2448ed;
+  color: var(--v-cobalt);
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 1.1px;
@@ -143,7 +144,7 @@ header nav button.active > span {
 .hero-question > em {
   font-style: normal;
   font-weight: 800;
-  color: #2448ed;
+  color: var(--v-cobalt);
   white-space: nowrap;
   position: relative;
   display: inline-block;
@@ -152,7 +153,7 @@ header nav button.active > span {
 .hero h1 > em:after {
   content: '';
   height: 13%;
-  background: #ff632e;
+  background: var(--v-orange);
   position: absolute;
   bottom: 0;
   left: -2%;
@@ -170,11 +171,11 @@ header nav button.active > span {
 }
 .hero-actions .primary,
 .primary {
-  background: #2448ed;
-  border: 1px solid #131d37;
+  background: var(--v-cobalt);
+  border: 1px solid var(--v-ink);
   border-radius: 0;
-  color: #fff;
-  box-shadow: 4px 4px 0 #131d37;
+  color: var(--v-paper);
+  box-shadow: 4px 4px 0 var(--v-ink);
   font-weight: 700;
   transition:
     transform 0.2s,
@@ -182,28 +183,28 @@ header nav button.active > span {
     background 0.2s;
 }
 .primary:hover {
-  background: #f65a28;
-  color: #131d37;
-  border-color: #131d37;
+  background: var(--v-orange);
+  color: var(--v-ink);
+  border-color: var(--v-ink);
   transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 #131d37;
+  box-shadow: 6px 6px 0 var(--v-ink);
 }
 .primary:active {
   transform: translate(3px, 3px);
-  box-shadow: 0 0 0 #131d37;
+  box-shadow: 0 0 0 var(--v-ink);
 }
 .hero-actions .text-link {
-  color: #2448ed;
-  border-bottom: 2px solid #2448ed;
+  color: var(--v-cobalt);
+  border-bottom: 2px solid var(--v-cobalt);
 }
 .cinema-launch {
   color: #414965;
 }
 .cinema-launch > span {
-  background: #ff632e;
-  color: #131d37;
-  border: 1px solid #131d37;
-  box-shadow: 2px 2px 0 #131d37;
+  background: var(--v-orange);
+  color: var(--v-ink);
+  border: 1px solid var(--v-ink);
+  box-shadow: 2px 2px 0 var(--v-ink);
   transition: transform 0.2s;
 }
 .cinema-launch:hover > span {
@@ -218,8 +219,8 @@ header nav button.active > span {
   transition: transform 0.35s ease-out;
 }
 .hero-media .pitch-art {
-  border: 2px solid #131d37;
-  box-shadow: 10px 10px 0 #2448ed;
+  border: 2px solid var(--v-ink);
+  box-shadow: 10px 10px 0 var(--v-cobalt);
   background: #152449;
 }
 .hero-media .pitch-top {
@@ -229,12 +230,12 @@ header nav button.active > span {
   color: #e0e5ff;
 }
 .hero-media .scene-controls button {
-  background: #fffdf4;
-  border: 1px solid #131d37;
-  color: #131d37;
+  background: var(--v-paper);
+  border: 1px solid var(--v-ink);
+  color: var(--v-ink);
 }
 .hero-media .scene-controls button:hover {
-  background: #ff632e;
+  background: var(--v-orange);
   transform: translateY(-2px);
 }
 .street-sticker {
@@ -242,8 +243,8 @@ header nav button.active > span {
   top: -35px;
   right: 12px;
   z-index: 5;
-  background: #ff632e;
-  color: #131d37;
+  background: var(--v-orange);
+  color: var(--v-ink);
   font:
     800 25px/0.9 Stadium,
     Impact,
@@ -254,10 +255,12 @@ header nav button.active > span {
   height: 112px;
   display: grid;
   place-content: center;
-  border: 2px solid #131d37;
+  border: 2px solid var(--v-ink);
+  outline: 3px solid var(--v-paper);
+  outline-offset: 2px;
   border-radius: 50%;
   transform: rotate(13deg);
-  box-shadow: 4px 4px 0 #131d37;
+  box-shadow: 4px 4px 0 var(--v-ink);
   animation: sticker-sway 6s ease-in-out infinite;
 }
 .street-orbit {
@@ -265,71 +268,71 @@ header nav button.active > span {
   left: -18px;
   bottom: 80px;
   z-index: 3;
-  color: #ff632e;
+  color: var(--v-orange);
   font:
     100px/1 Arial,
     sans-serif;
-  -webkit-text-stroke: 1px #131d37;
+  -webkit-text-stroke: 1px var(--v-ink);
   animation: street-spin 24s linear infinite;
   pointer-events: none;
 }
 .hero-player-card {
-  border: 2px solid #131d37;
-  background: #fffdf4;
-  box-shadow: 5px 6px 0 #131d37;
+  border: 2px solid var(--v-ink);
+  background: var(--v-paper);
+  box-shadow: 5px 6px 0 var(--v-ink);
   border-radius: 0;
 }
 .photo-file {
-  color: #2448ed;
+  color: var(--v-cobalt);
 }
 .photo-file > i {
-  background: #ff632e;
-  color: #131d37;
+  background: var(--v-orange);
+  color: var(--v-ink);
   padding: 2px 5px;
 }
 .photo-player-name b {
   font-family: Stadium, Impact, sans-serif;
-  color: #2448ed;
+  color: var(--v-cobalt);
   font-size: 36px;
   letter-spacing: 0;
 }
 .photo-card-footer {
-  background: #ff632e;
-  color: #131d37 !important;
+  background: var(--v-orange);
+  color: var(--v-ink) !important;
   padding: 5px 2px;
   letter-spacing: 0.5px;
 }
 .photo-deck-controls button {
-  border: 1px solid #131d37;
-  background: #fffdf4;
-  color: #131d37;
-  box-shadow: 2px 2px 0 #131d37;
+  border: 1px solid var(--v-ink);
+  background: var(--v-paper);
+  color: var(--v-ink);
+  box-shadow: 2px 2px 0 var(--v-ink);
 }
 .photo-deck-controls button:hover {
-  background: #ff632e;
+  background: var(--v-orange);
 }
 .matchday-teaser {
-  background: #ff632e;
-  border: 2px solid #131d37;
-  box-shadow: 5px 5px 0 #131d37;
+  background: var(--v-orange);
+  border: 2px solid var(--v-ink);
+  box-shadow: 5px 5px 0 var(--v-ink);
   padding: 20px 24px;
   transform: rotate(-0.6deg);
   margin-bottom: 36px;
 }
 .matchday-teaser > b {
   font-family: Stadium, Impact, sans-serif;
-  color: #131d37;
+  color: var(--v-ink);
   font-style: normal;
   font-size: 54px;
   line-height: 1;
 }
 .matchday-teaser h3 {
-  color: #131d37;
+  color: var(--v-ink);
   font-size: 14px;
 }
 .matchday-teaser p,
 .matchday-teaser button {
-  color: #131d37;
+  color: var(--v-ink);
 }
 .matchday-teaser button {
   font-weight: 800;
@@ -345,13 +348,13 @@ header nav button.active > span {
 }
 .section-intro .eyebrow,
 .page-title .eyebrow {
-  color: #2448ed;
+  color: var(--v-cobalt);
 }
 .question-strip {
-  border-color: #131d37;
+  border-color: var(--v-ink);
 }
 .question-strip > span {
-  color: #2448ed;
+  color: var(--v-cobalt);
 }
 .panel,
 .deal-card,
@@ -367,20 +370,20 @@ header nav button.active > span {
   border-radius: 0;
 }
 .panel {
-  background: #fffdf5;
+  background: var(--v-paper);
 }
 .panel:hover {
-  border-color: #2448ed;
+  border-color: var(--v-cobalt);
 }
 .panel-head h3 {
-  color: #131d37;
+  color: var(--v-ink);
 }
 .stat-card {
-  background: #e6eaff;
+  background: var(--v-pale-blue);
   border-color: #b5bde7;
 }
 .stat-card strong {
-  color: #2448ed;
+  color: var(--v-cobalt);
 }
 .stat-label,
 .stat-caption {
@@ -390,82 +393,82 @@ header nav button.active > span {
   gap: 8px;
 }
 .spotlight {
-  background: #2448ed !important;
-  color: #fff;
-  border: 2px solid #131d37;
-  box-shadow: 5px 5px 0 #131d37;
+  background: var(--v-cobalt) !important;
+  color: var(--v-paper);
+  border: 2px solid var(--v-ink);
+  box-shadow: 5px 5px 0 var(--v-ink);
 }
 .spotlight h3,
 .spotlight strong,
 .spotlight .eyebrow,
 .spotlight .panel-head h3 {
-  color: #fff;
+  color: var(--v-paper);
 }
 .analyst-take {
-  background: #ff632e !important;
-  border: 2px solid #131d37;
-  color: #131d37;
+  background: var(--v-orange) !important;
+  border: 2px solid var(--v-ink);
+  color: var(--v-ink);
 }
 .analyst-take h3,
 .analyst-take h3 em {
-  color: #131d37;
+  color: var(--v-ink);
 }
 .analyst-take p {
-  color: #382d31;
+  color: var(--v-ink);
 }
 .analyst-take a {
-  color: #131d37;
+  color: var(--v-ink);
 }
 .table-panel {
-  border-top: 4px solid #2448ed;
+  border-top: 4px solid var(--v-cobalt);
 }
 table tbody tr:hover {
-  background: #e6eaff;
+  background: var(--v-pale-blue);
 }
 thead th {
   color: #596283;
 }
 .rank {
-  color: #2448ed;
+  color: var(--v-cobalt);
 }
 .source-note {
-  background: #e6eaff;
+  background: var(--v-pale-blue);
   border-color: #b5bde7;
   color: #424c6e;
 }
 .segmented button.active,
 .experience-nav button.active {
-  background: #2448ed;
-  color: #fff;
+  background: var(--v-cobalt);
+  color: var(--v-paper);
 }
 .experience-nav {
-  border-color: #131d37;
+  border-color: var(--v-ink);
 }
 .experience-nav button {
   border-radius: 0;
 }
 .experience-nav button:hover {
-  border-color: #2448ed;
+  border-color: var(--v-cobalt);
 }
 .tag {
-  color: #2448ed;
+  color: var(--v-cobalt);
   border-color: #9ba9ef;
 }
 .save-button.saved {
-  background: #2448ed;
-  color: #fff;
+  background: var(--v-cobalt);
+  color: var(--v-paper);
 }
 .filters,
 .search {
   background: #e8ebfb;
 }
 .search:focus-within {
-  border-color: #2448ed;
-  box-shadow: 3px 3px 0 #2448ed;
+  border-color: var(--v-cobalt);
+  box-shadow: 3px 3px 0 var(--v-cobalt);
 }
 .twin-match.chosen {
-  border-color: #2448ed;
-  background: #e6eaff;
+  border-color: var(--v-cobalt);
+  background: var(--v-pale-blue);
 }
 .director-heading h1,
 .wow-heading h1 {
@@ -473,7 +476,7 @@ thead th {
 }
 .draft-player:hover,
 .deal-card:hover {
-  box-shadow: 4px 4px 0 #2448ed;
+  box-shadow: 4px 4px 0 var(--v-cobalt);
   transform: translateY(-3px);
 }
 .draft-player,
@@ -483,10 +486,10 @@ thead th {
     box-shadow 0.22s;
 }
 .photo-credit a {
-  color: #2448ed;
+  color: var(--v-cobalt);
 }
 footer {
-  border-top: 2px solid #131d37;
+  border-top: 2px solid var(--v-ink);
 }
 @keyframes street-marquee {
   to {
@@ -594,7 +597,7 @@ footer {
   }
   .matchday-teaser {
     padding: 17px 14px;
-    box-shadow: 3px 3px 0 #131d37;
+    box-shadow: 3px 3px 0 var(--v-ink);
   }
   .matchday-teaser > b {
     font-size: 40px;
@@ -603,10 +606,10 @@ footer {
     font-size: 42px;
   }
   .hero-media .pitch-art {
-    box-shadow: 5px 5px 0 #2448ed;
+    box-shadow: 5px 5px 0 var(--v-cobalt);
   }
   .hero-player-card {
-    box-shadow: 3px 4px 0 #131d37;
+    box-shadow: 3px 4px 0 var(--v-ink);
   }
   .hero-question > em {
     white-space: nowrap;
@@ -640,12 +643,12 @@ footer {
   letter-spacing: 0.2px;
 }
 .kpis {
-  background: #e6eaff;
+  background: var(--v-pale-blue);
   border: 1px solid #a3afe8;
 }
 .kpi > strong,
 .kpi:first-child > strong {
-  color: #2448ed;
+  color: var(--v-cobalt);
   font-weight: 700;
 }
 .kpi > div > span,
@@ -653,15 +656,15 @@ footer {
   color: #535e7c;
 }
 .club-card {
-  background: #2448ed !important;
-  border: 2px solid #131d37;
-  box-shadow: 5px 5px 0 #131d37;
+  background: var(--v-cobalt) !important;
+  border: 2px solid var(--v-ink);
+  box-shadow: 5px 5px 0 var(--v-ink);
 }
 .club-card .panel-head h3,
 .club-card .club-identity h3,
 .club-card .club-big,
 .club-card .club-stats strong {
-  color: #fff;
+  color: var(--v-paper);
 }
 .club-card .eyebrow,
 .club-card .small-muted,
@@ -672,22 +675,22 @@ footer {
 }
 .club-card select {
   background: #1836bb;
-  color: #fff;
+  color: var(--v-paper);
   border-color: #7188ff;
 }
 .club-card .corner-icon {
-  color: #ff936d;
+  color: var(--v-electric-yellow);
 }
 .coverage-track {
   background: #1734af;
 }
 .coverage-track > span {
-  background: #ff632e;
+  background: var(--v-electric-yellow);
 }
 .finding-card {
-  background: #ff632e;
-  border: 2px solid #131d37;
-  color: #131d37;
+  background: var(--v-orange);
+  border: 2px solid var(--v-ink);
+  color: var(--v-ink);
 }
 .finding-card h3 {
   font-family: Stadium, Impact, sans-serif;
@@ -697,20 +700,20 @@ footer {
   line-height: 0.95;
 }
 .finding-card h3 > span {
-  color: #fffdf4;
+  color: var(--v-paper);
 }
 .finding-card p,
 .finding-card button,
 .finding-card .eyebrow {
-  color: #242237;
+  color: var(--v-ink);
 }
 .finding-card:after {
-  color: #131d371a;
+  color: color-mix(in srgb, var(--v-ink) 10%, transparent);
 }
 .hero-player-card .player-photo {
   flex: 1;
   min-height: 0;
-  background: #e6eaff;
+  background: var(--v-pale-blue);
 }
 .hero-player-card .player-photo img {
   object-fit: contain;
@@ -741,15 +744,15 @@ footer {
   letter-spacing: 0.3px;
 }
 .tag.green {
-  background: #e6eaff;
-  color: #2448ed;
+  background: var(--v-pale-blue);
+  color: var(--v-cobalt);
   border-color: #a3afe8;
 }
 .chart-legend span + span i {
-  background: #f65a28;
+  background: var(--v-orange);
 }
 .section-head .eyebrow {
-  color: #2448ed;
+  color: var(--v-cobalt);
 }
 @media (max-width: 768px) {
   .section-head h2 {
@@ -762,7 +765,7 @@ footer {
     font-size: 25px;
   }
   .club-card {
-    box-shadow: 3px 3px 0 #131d37;
+    box-shadow: 3px 3px 0 var(--v-ink);
   }
 }
 header {
@@ -775,8 +778,8 @@ header {
   }
   header nav {
     top: 100%;
-    background: #f3f1e7;
-    border-bottom: 2px solid #131d37;
-    box-shadow: 0 5px 0 #2448ed;
+    background: var(--v-offwhite);
+    border-bottom: 2px solid var(--v-ink);
+    box-shadow: 0 5px 0 var(--v-cobalt);
   }
 }

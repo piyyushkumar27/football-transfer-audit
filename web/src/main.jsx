@@ -41,6 +41,7 @@ import {
   januaryCandidates,
   watchlistCSV,
 } from './analytics';
+import './vibrant-tokens.css';
 import './style.css';
 import './wow.css';
 import './editorial.css';

@@ -1,0 +1,152 @@
+{
+  "checks": [
+    {
+      "label": "Body text on site surface",
+      "foreground": "#131d37",
+      "background": "#f3f1e7",
+      "ratio": 14.736,
+      "minimum": 4.5
+    },
+    {
+      "label": "Hero body copy",
+      "foreground": "#424b61",
+      "background": "#f3f1e7",
+      "ratio": 7.694,
+      "minimum": 4.5
+    },
+    {
+      "label": "Primary button label",
+      "foreground": "#fffdf4",
+      "background": "#2448ed",
+      "ratio": 6.391,
+      "minimum": 4.5
+    },
+    {
+      "label": "Ticker text",
+      "foreground": "#fffdf4",
+      "background": "#2448ed",
+      "ratio": 6.391,
+      "minimum": 4.5
+    },
+    {
+      "label": "Ticker yellow accent",
+      "foreground": "#ffdf3d",
+      "background": "#2448ed",
+      "ratio": 4.923,
+      "minimum": 4.5
+    },
+    {
+      "label": "Motion toggle label",
+      "foreground": "#131d37",
+      "background": "#eee9d9",
+      "ratio": 13.74,
+      "minimum": 4.5
+    },
+    {
+      "label": "Cobalt report heading",
+      "foreground": "#fffdf4",
+      "background": "#2448ed",
+      "ratio": 6.391,
+      "minimum": 4.5
+    },
+    {
+      "label": "Cobalt report secondary text",
+      "foreground": "#dce3ff",
+      "background": "#2448ed",
+      "ratio": 5.109,
+      "minimum": 4.5
+    },
+    {
+      "label": "Orange key-finding body",
+      "foreground": "#131d37",
+      "background": "#f04f24",
+      "ratio": 4.647,
+      "minimum": 4.5
+    },
+    {
+      "label": "Cobalt key-finding body",
+      "foreground": "#fffdf4",
+      "background": "#2448ed",
+      "ratio": 6.391,
+      "minimum": 4.5
+    },
+    {
+      "label": "Yellow key-finding body",
+      "foreground": "#131d37",
+      "background": "#ffdf3d",
+      "ratio": 12.613,
+      "minimum": 4.5
+    },
+    {
+      "label": "Key finding link label",
+      "foreground": "#131d37",
+      "background": "#fffdf4",
+      "ratio": 16.374,
+      "minimum": 4.5
+    },
+    {
+      "label": "Methodology paragraph on site surface",
+      "foreground": "#29334d",
+      "background": "#f3f1e7",
+      "ratio": 11.073,
+      "minimum": 4.5
+    },
+    {
+      "label": "Method jump link label",
+      "foreground": "#131d37",
+      "background": "#ffdf3d",
+      "ratio": 12.613,
+      "minimum": 4.5
+    },
+    {
+      "label": "Zero-fee explanation",
+      "foreground": "#29334d",
+      "background": "#e6eaff",
+      "ratio": 10.494,
+      "minimum": 4.5
+    },
+    {
+      "label": "Unknown-fee explanation",
+      "foreground": "#29334d",
+      "background": "#ffdf3d",
+      "ratio": 9.477,
+      "minimum": 4.5
+    },
+    {
+      "label": "Positive-fee explanation",
+      "foreground": "#131d37",
+      "background": "#f04f24",
+      "ratio": 4.647,
+      "minimum": 4.5
+    },
+    {
+      "label": "Model card explanation",
+      "foreground": "#29334d",
+      "background": "#e6eaff",
+      "ratio": 10.494,
+      "minimum": 4.5
+    },
+    {
+      "label": "Cobalt model card explanation",
+      "foreground": "#fffdf4",
+      "background": "#2448ed",
+      "ratio": 6.391,
+      "minimum": 4.5
+    },
+    {
+      "label": "Off-white limitation text",
+      "foreground": "#29334d",
+      "background": "#fffdf4",
+      "ratio": 12.304,
+      "minimum": 4.5
+    },
+    {
+      "label": "Cobalt bottomline text",
+      "foreground": "#fffdf4",
+      "background": "#2448ed",
+      "ratio": 6.391,
+      "minimum": 4.5
+    }
+  ],
+  "failures": []
+}

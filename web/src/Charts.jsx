@@ -19,10 +19,10 @@ import {
 import { money, shortClub, seasonLabel } from './analytics';
 import { useMotionPreferences } from './Motion';
 const tip = {
-  background: '#fffdf4',
+  background: 'var(--v-paper)',
   border: '1px solid #d4d0c6',
   borderRadius: 8,
-  color: '#131d37',
+  color: 'var(--v-ink)',
   fontSize: 12,
 };
 function useNarrow() {
@@ -115,7 +115,7 @@ export function SpendChart({ rows, selected }) {
                 key={r.club_id}
                 fill={
                   String(r.club_id) === String(selected)
-                    ? '#f65a28'
+                    ? 'var(--v-orange)'
                     : i === 0
                       ? '#304f66'
                       : '#7990a0'
@@ -189,7 +189,7 @@ export function TrendChart({ rows }) {
             yAxisId="points"
             dataKey="on_pitch_points"
             name="On-pitch points"
-            stroke="#f65a28"
+            stroke="var(--v-orange)"
             strokeWidth={2}
             dot={false}
             isAnimationActive={!reduced && seen}
@@ -229,8 +229,8 @@ export function TwinRadar({ player, twin }) {
           <PolarAngleAxis dataKey="stat" tick={{ fill: '#66727b', fontSize: 11 }} />
           <Radar
             dataKey="player"
-            stroke="#f65a28"
-            fill="#f65a28"
+            stroke="var(--v-orange)"
+            fill="var(--v-orange)"
             fillOpacity={0.15}
             isAnimationActive={!reduced && seen}
             animationDuration={compact ? 350 : 800}
