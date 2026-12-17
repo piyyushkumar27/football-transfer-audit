@@ -19,6 +19,9 @@
     "Small-screen hero uses the static fallback and skips the 3D module",
     "Mobile player portrait next/previous controls remain available",
     "Mobile Motion control policy has no horizontal overflow",
+    "low-memory automatically uses the static hero without asking the user or fetching its scene",
+    "low-core automatically uses the static hero without asking the user or fetching its scene",
+    "data-saver automatically uses the static hero without asking the user or fetching its scene",
     "No-WebGL browser retains the static hero and core audit",
     "No uncaught JavaScript exceptions in motion/fallback flows"
   ],

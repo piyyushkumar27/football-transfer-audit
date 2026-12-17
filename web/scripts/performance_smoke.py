@@ -21,6 +21,7 @@ def resources(page):
     }''')
 def initial(browser,mode):
     context=browser.new_context(viewport={'width':1440,'height':1000},reduced_motion='reduce' if mode=='reduced' else 'no-preference')
+    context.add_init_script("Object.defineProperty(navigator,'deviceMemory',{configurable:true,value:8});Object.defineProperty(navigator,'hardwareConcurrency',{configurable:true,value:8})")
     set_mode(context,mode)
     page=context.new_page();page.goto(BASE,wait_until='networkidle')
     expect(page.locator('html')).to_have_attribute('data-effects-mode',mode)
@@ -36,6 +37,7 @@ def initial(browser,mode):
     context.close()
 def scene(browser,kind):
     context=browser.new_context(viewport={'width':1440,'height':1000})
+    context.add_init_script("Object.defineProperty(navigator,'deviceMemory',{configurable:true,value:8});Object.defineProperty(navigator,'hardwareConcurrency',{configurable:true,value:8})")
     set_mode(context,'full')
     page=context.new_page();page.goto(BASE,wait_until='networkidle')
     page.get_by_role('button',name='Matchday',exact=True).click()
@@ -65,5 +67,5 @@ with sync_playwright() as p:
     scene(browser,'Cinema')
     browser.close()
 OUT.parent.mkdir(parents=True,exist_ok=True)
-OUT.write_text(json.dumps({'environment':'Playwright Chromium, software WebGL/SwiftShader, local Vite preview','base_url':BASE,'results':results},indent=2)+'\n')
+OUT.write_text(json.dumps({'environment':'Playwright Chromium + software WebGL/SwiftShader; desktop device-memory/core hints are overridden to 8/8 so Full can be compared consistently','device_profile_override':{'deviceMemory_gb':8,'hardwareConcurrency':8,'effectiveType':'4g','saveData':False},'base_url':BASE,'results':results},indent=2)+'\n')
 print(json.dumps({mode:results[mode]['initial']['transfer_js_bytes'] for mode in ['full','reduced','off']} | {'galaxy_module_bytes':results['galaxy']['scene_module_bytes'],'cinema_module_bytes':results['cinema']['scene_module_bytes']},indent=2))

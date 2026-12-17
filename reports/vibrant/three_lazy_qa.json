@@ -8,14 +8,14 @@
     {
       "scene": "Galaxy",
       "requested_scene_modules": [
-        "GalaxyScene-yO18ZFWt.js"
+        "GalaxyScene-CSUfN3g9.js"
       ],
       "other_scene_modules_requested": []
     },
     {
       "scene": "Cinema",
       "requested_scene_modules": [
-        "CinemaScene-D5U6gEhq.js"
+        "CinemaScene-DmIptzR8.js"
       ],
       "other_scene_modules_requested": []
     }

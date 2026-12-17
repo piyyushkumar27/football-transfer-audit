@@ -20,6 +20,7 @@ def watch(page):
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True, args=['--enable-unsafe-swiftshader'])
     context = browser.new_context(viewport={'width': 1440, 'height': 1000}, reduced_motion='no-preference')
+    context.add_init_script("Object.defineProperty(navigator,'deviceMemory',{configurable:true,value:8});Object.defineProperty(navigator,'hardwareConcurrency',{configurable:true,value:8})")
     page = context.new_page(); watch(page); page.goto(BASE)
     expect(page.locator('.hero-visual')).to_have_attribute('data-3d', 'ready', timeout=30000)
     expect(page.locator('.hero-visual')).to_have_attribute('data-render-loop', 'always')
@@ -92,9 +93,26 @@ with sync_playwright() as p:
     check('Small-screen hero uses the static fallback and skips the 3D module', not any('FootballScene-' in url for url in requests))
     check('Mobile player portrait next/previous controls remain available', page.get_by_role('button', name='Next player photo').count() == 1 and page.get_by_role('button', name='Previous player photo').count() == 1)
     check('Mobile Motion control policy has no horizontal overflow', page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
-    context.close(); browser.close()
+    context.close()
+    constrained_profiles = [
+        ('low-memory', "Object.defineProperty(navigator,'deviceMemory',{configurable:true,value:2});Object.defineProperty(navigator,'hardwareConcurrency',{configurable:true,value:8})"),
+        ('low-core', "Object.defineProperty(navigator,'deviceMemory',{configurable:true,value:8});Object.defineProperty(navigator,'hardwareConcurrency',{configurable:true,value:2})"),
+        ('data-saver', "Object.defineProperty(navigator,'deviceMemory',{configurable:true,value:8});Object.defineProperty(navigator,'hardwareConcurrency',{configurable:true,value:8});Object.defineProperty(navigator,'connection',{configurable:true,value:{saveData:true,effectiveType:'4g',addEventListener(){},removeEventListener(){}}})"),
+    ]
+    for name, script in constrained_profiles:
+        constrained = browser.new_context(viewport={'width':1440,'height':1000}, reduced_motion='no-preference')
+        constrained.add_init_script(script)
+        page = constrained.new_page(); watch(page); requests = []; page.on('request', lambda request: requests.append(request.url)); page.goto(BASE)
+        expect(page.locator('.scene-caption')).to_contain_text('AUTO-REDUCED')
+        expect(page.locator('.hero-visual canvas')).to_have_count(0)
+        expect(page.locator('.scene-controls button')).to_have_count(0)
+        check(f'{name} automatically uses the static hero without asking the user or fetching its scene', not any('FootballScene-' in url for url in requests))
+        constrained.close()
+    browser.close()
     browser = p.chromium.launch(headless=True, args=['--disable-webgl'])
-    page = browser.new_page(viewport={'width': 1440, 'height': 1000}); watch(page); page.goto(BASE)
+    context = browser.new_context(viewport={'width': 1440, 'height': 1000})
+    context.add_init_script("Object.defineProperty(navigator,'deviceMemory',{configurable:true,value:8});Object.defineProperty(navigator,'hardwareConcurrency',{configurable:true,value:8})")
+    page = context.new_page(); watch(page); page.goto(BASE)
     expect(page.locator('.scene-caption')).to_contain_text('WEBGL UNAVAILABLE')
     expect(page.locator('.kpi')).to_have_count(4)
     check('No-WebGL browser retains the static hero and core audit')

@@ -10,6 +10,7 @@ def experience(page,name):page.locator('.experience-nav').get_by_role('button',n
 with sync_playwright() as p:
  b=p.chromium.launch(headless=True,args=['--enable-unsafe-swiftshader'])
  c=b.new_context(viewport={'width':1440,'height':1000},permissions=['clipboard-read','clipboard-write'],accept_downloads=True)
+ c.add_init_script("Object.defineProperty(navigator,'deviceMemory',{configurable:true,value:8});Object.defineProperty(navigator,'hardwareConcurrency',{configurable:true,value:8})")
  q=c.new_page();q.on('pageerror',lambda e:errors.append(str(e)));q.goto(BASE)
  q.get_by_role('button',name='Matchday',exact=True).click();expect(q.locator('.director-board')).to_be_visible()
  for i in range(3):q.locator('.draft-player:not([disabled])').first.click()
@@ -49,6 +50,6 @@ with sync_playwright() as p:
   check(f'{width}px reduced-motion views skip the shared 3D engine',not any(any(chunk in u for chunk in ['footballGeometry-','FootballScene-','GalaxyScene-','CinemaScene-']) for u in requests))
   c.close()
  b.close()
- b=p.chromium.launch(headless=True,args=['--disable-webgl']);q=b.new_page();q.on('pageerror',lambda e:errors.append(str(e)));q.goto(BASE);q.get_by_role('button',name='Matchday',exact=True).click();experience(q,'Transfer galaxy');expect(q.locator('.galaxy-viewport')).to_have_attribute('data-galaxy','2d');q.get_by_role('button',name='Enter 3D galaxy').click();expect(q.locator('.wow-hint').filter(has_text='WebGL unavailable')).to_be_visible();expect(q.locator('.galaxy-viewport canvas')).to_have_count(0);check('No-WebGL galaxy degrades to the exact route map and table');b.close()
+ b=p.chromium.launch(headless=True,args=['--disable-webgl']);c=b.new_context();c.add_init_script("Object.defineProperty(navigator,'deviceMemory',{configurable:true,value:8});Object.defineProperty(navigator,'hardwareConcurrency',{configurable:true,value:8})");q=c.new_page();q.on('pageerror',lambda e:errors.append(str(e)));q.goto(BASE);q.get_by_role('button',name='Matchday',exact=True).click();experience(q,'Transfer galaxy');expect(q.locator('.galaxy-viewport')).to_have_attribute('data-galaxy','2d');q.get_by_role('button',name='Enter 3D galaxy').click();expect(q.locator('.wow-hint').filter(has_text='WebGL unavailable')).to_be_visible();expect(q.locator('.galaxy-viewport canvas')).to_have_count(0);check('No-WebGL galaxy degrades to the exact route map and table');b.close()
 check('No uncaught exceptions in wow-feature flows',not errors)
 Path(os.environ.get('QA_REPORT',str(ROOT/'reports/phase7/wow_qa.json'))).write_text(json.dumps({'checks_passed':checks,'errors':errors,'base_url':BASE},indent=2));print(json.dumps({'passed':len(checks),'errors':errors},indent=2))

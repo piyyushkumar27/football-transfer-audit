@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { effectiveEffectsMode } from './effects-policy';
 import { subscribeMotionFrame } from './motion-runtime';
+import { deviceConstraints } from './motion-policy';
 import {
   motion,
   useInView,
@@ -57,6 +58,37 @@ export function useMedia(query) {
   }, [query]);
   return v;
 }
+function readDeviceProfile() {
+  const connection =
+    navigator.connection ?? navigator.mozConnection ?? navigator.webkitConnection;
+  return deviceConstraints({
+    width: window.innerWidth,
+    deviceMemory: navigator.deviceMemory,
+    hardwareConcurrency: navigator.hardwareConcurrency,
+    saveData: connection?.saveData,
+    effectiveType: connection?.effectiveType,
+  });
+}
+export function useDeviceProfile() {
+  const [profile, setProfile] = useState(readDeviceProfile);
+  useEffect(() => {
+    const connection =
+      navigator.connection ?? navigator.mozConnection ?? navigator.webkitConnection;
+    const update = () => {
+      const next = readDeviceProfile();
+      setProfile((current) =>
+        Object.keys(next).every((key) => next[key] === current[key]) ? current : next,
+      );
+    };
+    window.addEventListener('resize', update, { passive: true });
+    connection?.addEventListener?.('change', update);
+    return () => {
+      window.removeEventListener('resize', update);
+      connection?.removeEventListener?.('change', update);
+    };
+  }, []);
+  return profile;
+}
 const EffectsModeContext = createContext({
   selectedMode: 'full',
   systemReduced: null,
@@ -102,9 +134,12 @@ export function useMotionPreferences() {
   const effects = useContext(EffectsModeContext);
   const systemReduced = effects.systemReduced ?? setting ?? media;
   const effectsMode = effectiveEffectsMode(effects.selectedMode, systemReduced);
+  const deviceProfile = useDeviceProfile();
   return {
     reduced: effectsMode !== 'full',
-    compact: useMedia('(max-width: 768px)'),
+    compact: deviceProfile.compact,
+    lowPower: deviceProfile.lowPower,
+    deviceProfile,
     effectsMode,
     systemReduced,
     setEffectsMode: effects.setMode,

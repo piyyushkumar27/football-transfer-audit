@@ -7,7 +7,9 @@ BASE=os.environ.get('BASE_URL','http://127.0.0.1:5173')
 OUT=ROOT/'reports/vibrant/three_lazy_qa.json'
 checks=[];rows=[]
 def run_scene(browser, kind):
-    page=browser.new_page(viewport={'width':1440,'height':1000})
+    context=browser.new_context(viewport={'width':1440,'height':1000})
+    context.add_init_script("Object.defineProperty(navigator,'deviceMemory',{configurable:true,value:8});Object.defineProperty(navigator,'hardwareConcurrency',{configurable:true,value:8})")
+    page=context.new_page()
     requests=[]
     page.on('request',lambda request: requests.append(request.url))
     page.goto(BASE,wait_until='networkidle')
@@ -28,7 +30,7 @@ def run_scene(browser, kind):
     assert not other_urls,f'{kind} activation also requested {other}'
     rows.append({'scene':kind,'requested_scene_modules':[Path(url.split('?')[0]).name for url in own_urls],'other_scene_modules_requested':other_urls})
     checks.append(f'{kind} loads its own scene module without fetching {other}')
-    page.close()
+    page.close();context.close()
 with sync_playwright() as p:
     browser=p.chromium.launch(args=['--enable-unsafe-swiftshader'])
     run_scene(browser,'Galaxy')

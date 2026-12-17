@@ -31,7 +31,7 @@ export default function HeroVisual({ StaticPitch, suspended = false }) {
   const ref = useRef(null),
     inView = useInView(ref, { margin: '100px' }),
     { reduced, compact } = useMotionPreferences();
-  const enabled = window.innerWidth > 768;
+  const enabled = window.innerWidth > 768 && !compact;
   const [ready, setReady] = useState(false),
     [mounted, setMounted] = useState(false),
     [visible, setVisible] = useState(!document.hidden),
@@ -93,11 +93,13 @@ export default function HeroVisual({ StaticPitch, suspended = false }) {
             ? 'REDUCED MOTION · STATIC VIEW'
             : unavailable
               ? 'STATIC VIEW · WEBGL UNAVAILABLE'
-              : active
-                ? compact
-                  ? 'DRAG TO ROTATE · LITE 3D'
-                  : 'DRAG TO ROTATE THE BALL'
-                : 'STATIC VIEW · 3D IS OPTIONAL'}
+              : compact
+                ? 'AUTO-REDUCED · STATIC VIEW'
+                : active
+                  ? compact
+                    ? 'DRAG TO ROTATE · LITE 3D'
+                    : 'DRAG TO ROTATE THE BALL'
+                  : 'STATIC VIEW · 3D IS OPTIONAL'}
         </span>
       </div>
     </div>

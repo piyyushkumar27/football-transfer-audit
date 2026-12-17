@@ -8,7 +8,9 @@ checks = []
 errors = []
 with sync_playwright() as p:
     browser = p.chromium.launch(args=['--enable-unsafe-swiftshader'])
-    page = browser.new_page(viewport={'width': 1440, 'height': 1000})
+    desktop = browser.new_context(viewport={'width': 1440, 'height': 1000})
+    desktop.add_init_script("Object.defineProperty(navigator,'deviceMemory',{configurable:true,value:8});Object.defineProperty(navigator,'hardwareConcurrency',{configurable:true,value:8})")
+    page = desktop.new_page()
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.goto('http://127.0.0.1:5173')
     expect(page.locator('.hero-visual')).to_have_attribute('data-3d', 'ready')

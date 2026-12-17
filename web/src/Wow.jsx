@@ -740,12 +740,12 @@ function Battle() {
 }
 function TimeMachine({ data }) {
   const [season, setSeason] = useState(2012);
-  const { reduced } = useMotionPreferences();
+  const { reduced, compact } = useMotionPreferences();
   const [ref, visible] = useVisible();
   useSharedInterval(
     () => setSeason((s) => (s >= 2025 ? 2012 : s + 1)),
     1400,
-    !reduced && visible,
+    !reduced && !compact && visible,
   );
   const rows = seasonRace(data.clubSeasons, season);
   return (
@@ -801,8 +801,8 @@ function TimeMachine({ data }) {
       <Hint>
         Rankings use each season’s PL club set and known fees. Club values can be missing;
         unknown fees are not imputed. The race auto-cycles only while visible and pauses in a
-        hidden document; Motion Off or reduced motion leaves the season slider in manual
-        control.
+        hidden document; Motion Off, reduced motion or a constrained device leaves the season
+        slider in manual control.
       </Hint>
     </section>
   );

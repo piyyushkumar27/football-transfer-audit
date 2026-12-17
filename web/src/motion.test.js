@@ -1,7 +1,37 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { graphicsPolicy } from './motion-policy.js';
+import { deviceConstraints, graphicsPolicy } from './motion-policy.js';
 import { footballPanels, curvedPanel } from './footballGeometry.js';
+test('small screens, constrained memory/cores and data saver auto-select reduced complexity', () => {
+  for (const profile of [
+    deviceConstraints({ width: 390, deviceMemory: 8, hardwareConcurrency: 8 }),
+    deviceConstraints({ width: 1440, deviceMemory: 2, hardwareConcurrency: 8 }),
+    deviceConstraints({ width: 1440, deviceMemory: 8, hardwareConcurrency: 2 }),
+    deviceConstraints({
+      width: 1440,
+      deviceMemory: 8,
+      hardwareConcurrency: 8,
+      saveData: true,
+    }),
+    deviceConstraints({
+      width: 1440,
+      deviceMemory: 8,
+      hardwareConcurrency: 8,
+      effectiveType: '2g',
+    }),
+  ]) {
+    assert.equal(profile.compact, true);
+    assert.equal(profile.lowPower, true);
+  }
+  const unconstrained = deviceConstraints({
+    width: 1440,
+    deviceMemory: 8,
+    hardwareConcurrency: 8,
+    effectiveType: '4g',
+  });
+  assert.equal(unconstrained.compact, false);
+  assert.equal(unconstrained.lowPower, false);
+});
 test('reduced motion never enables the canvas or continuous frames', () => {
   const p = graphicsPolicy({ reduced: true });
   assert.equal(p.canvas, false);
