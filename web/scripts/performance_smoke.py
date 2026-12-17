@@ -7,10 +7,8 @@ OUT=ROOT/'reports/vibrant/performance_browser.json'
 BASE='http://127.0.0.1:5173'
 results={}
 def set_mode(context,mode):
-    if mode=='off':
-        context.add_init_script("localStorage.setItem('motion-off', 'true')")
-    elif mode=='full':
-        context.add_init_script("localStorage.setItem('motion-off', 'false')")
+    context.add_init_script(f"localStorage.setItem('effects-mode', '{mode}')")
+    context.add_init_script(f"localStorage.setItem('motion-off', '{str(mode == 'off').lower()}')")
 def resources(page):
     return page.evaluate('''() => {
       const nav=performance.getEntriesByType('navigation')[0];

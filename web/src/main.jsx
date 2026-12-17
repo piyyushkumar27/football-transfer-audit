@@ -39,7 +39,6 @@ import {
   ExternalLink,
   Check,
   Target,
-  Waves,
 } from 'lucide-react';
 import {
   money,
@@ -189,26 +188,34 @@ function SectionHead({ eyebrow, title, children }) {
     </div>
   );
 }
-function MotionToggle() {
-  const { effectsMode, setEffectsMode, systemReduced } = useMotionPreferences();
-  const off = effectsMode !== 'full';
-  const label = systemReduced
-    ? 'Motion off because reduced motion is enabled in system settings'
-    : off
-      ? 'Motion off. Activate to turn motion on.'
-      : 'Motion on. Activate to turn motion off.';
+function EffectsControl() {
+  const { effectsMode, setEffectsMode, systemReduced, deviceProfile } = useMotionPreferences();
+  const modes = ['full', 'reduced', 'off'];
+  const defaultLabel = systemReduced
+    ? 'Off by system reduced-motion preference'
+    : deviceProfile.lowPower
+      ? 'Reduced for this device profile'
+      : 'Full on this capable desktop';
   return (
-    <button
-      type="button"
-      className="motion-toggle"
-      aria-label={label}
-      aria-pressed={off}
-      title={label}
-      disabled={systemReduced}
-      onClick={() => setEffectsMode(off ? 'full' : 'off')}
+    <div
+      className="effects-control"
+      role="group"
+      aria-label="Effects mode"
+      title={defaultLabel}
     >
-      <Waves size={16} aria-hidden="true" />
-    </button>
+      <span className="effects-control-label">Effects:</span>
+      {modes.map((mode) => (
+        <button
+          key={mode}
+          type="button"
+          aria-label={`Effects: ${mode[0].toUpperCase()}${mode.slice(1)}`}
+          aria-pressed={effectsMode === mode}
+          onClick={() => setEffectsMode(mode)}
+        >
+          {mode[0].toUpperCase() + mode.slice(1)}
+        </button>
+      ))}
+    </div>
   );
 }
 function App() {
@@ -443,7 +450,7 @@ function App() {
         <button onClick={() => changeTab('methodology')}>
           Sources & methodology <ArrowUpRight size={13} />
         </button>
-        <MotionToggle />
+        <EffectsControl />
         <p className="photo-credit">
           Player portraits are illustrative source images, not historical match evidence.{' '}
           <a href="/data/portraits.json" target="_blank" rel="noreferrer">

@@ -32,7 +32,7 @@ with sync_playwright() as p:
       ('Primary button label','.primary','.primary',4.5),
       ('Ticker text','.street-ticker-track > span','.street-ticker',4.5),
       ('Ticker yellow accent','.street-ticker-track b','.street-ticker',4.5),
-      ('Footer Motion icon label','footer .motion-toggle','footer .motion-toggle',4.5),
+      ('Selected effects-mode label','.effects-control button[aria-pressed="true"]','.effects-control button[aria-pressed="true"]',4.5),
       ('Cobalt report heading','.club-card .club-identity h3','.club-card',4.5),
       ('Cobalt report secondary text','.club-card .club-identity p','.club-card',4.5),
       ('Orange key-finding body','.finding-tile.orange-tile p','.finding-tile.orange-tile',4.5),

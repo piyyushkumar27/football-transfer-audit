@@ -19,14 +19,16 @@ def check(name,condition=True):
 with sync_playwright() as p:
     browser=p.chromium.launch(headless=True)
     context=browser.new_context(viewport={'width':1440,'height':1000},accept_downloads=True)
+    context.add_init_script("Object.defineProperty(navigator,'deviceMemory',{configurable:true,value:8});Object.defineProperty(navigator,'hardwareConcurrency',{configurable:true,value:8})")
     page=context.new_page();errors=[]
     page.on('pageerror',lambda e:errors.append(getattr(e,'stack',str(e))))
     page.goto(BASE);expect(page.locator('.kpi')).to_have_count(4)
     expect(page.locator('.recharts-surface')).to_have_count(2)
-    expect(page.get_by_role('button',name='Motion on. Activate to turn motion off.')).to_have_count(1)
-    expect(page.locator('.street-effects-control')).to_have_count(0)
-    expect(page.get_by_role('button',name=re.compile('Pause|Resume|Effects mode|FX MODE',re.I))).to_have_count(0)
-    check('Single unobtrusive Motion toggle is present; pause/resume and effects-mode clutter are absent')
+    expect(page.get_by_role('group', name='Effects mode')).to_be_visible()
+    expect(page.get_by_role('button', name=re.compile('^Effects: (Full|Reduced|Off)$'))).to_have_count(3)
+    expect(page.get_by_role('button', name='Effects: Full')).to_have_attribute('aria-pressed', 'true')
+    expect(page.get_by_role('button', name=re.compile('Pause|Resume', re.I))).to_have_count(0)
+    check('Global Full/Reduced/Off effects control is visible and keyboard-operable; scene pause clutter is absent')
     expect(page.locator('.chart-legend span')).to_have_count(2)
     expect(page.locator('.chart-legend').get_by_text('Recorded spend (fees)')).to_be_visible()
     assert page.locator('.chart-legend span + span i').evaluate('(e)=>getComputedStyle(e).borderTopStyle')=='dashed'

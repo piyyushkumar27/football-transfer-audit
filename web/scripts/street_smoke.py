@@ -15,12 +15,12 @@ with sync_playwright() as p:
     page.goto('http://127.0.0.1:5173')
     expect(page.locator('.hero-visual')).to_have_attribute('data-3d', 'ready')
     expect(page.locator('.hero-player-card img')).to_have_count(3)
-    page.get_by_role('button', name='Motion on. Activate to turn motion off.').click()
+    page.get_by_role('button', name='Effects: Off').click()
     expect(page.locator('html')).to_have_attribute('data-street-motion', 'off')
     expect(page.locator('html')).to_have_attribute('data-motion', 'off')
     assert page.locator('.street-ticker-track').evaluate("e=>getComputedStyle(e).animationName") == 'none'
     checks.append('Motion Off stops ticker and all decorative continuous animations')
-    page.get_by_role('button', name='Motion off. Activate to turn motion on.').click()
+    page.get_by_role('button', name='Effects: Full').click()
     expect(page.locator('html')).to_have_attribute('data-street-motion', 'on')
     assert page.locator('.street-ticker-track').evaluate("e=>getComputedStyle(e).animationName") != 'none'
     checks.append('Motion toggle restores automatic motion')
@@ -44,7 +44,7 @@ with sync_playwright() as p:
         context = browser.new_context(viewport={'width': width, 'height': 844}, reduced_motion='reduce')
         reduced = context.new_page(); reduced.on('pageerror', lambda error: errors.append(str(error)))
         reduced.goto('http://127.0.0.1:5173')
-        expect(reduced.locator('footer .motion-toggle')).to_be_disabled()
+        expect(reduced.get_by_role('button', name='Effects: Off')).to_have_attribute('aria-pressed', 'true')
         assert reduced.locator('.street-ticker-track').evaluate("e=>getComputedStyle(e).animationName") == 'none'
         checks.append(f'{width}px reduced motion disables ticker loop')
         assert reduced.evaluate('document.documentElement.scrollWidth<=innerWidth')

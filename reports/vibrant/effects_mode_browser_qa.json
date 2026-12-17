@@ -1,14 +1,19 @@
 {
   "checks": [
-    "One footer Motion icon is accessible; pause/resume and Full/Reduced/Off controls are absent",
-    "Keyboard activation turns motion Off, applies a static scene and persists the preference",
-    "Motion Off keeps value-gap details interactive with no flip tween",
-    "Motion Off persists after reload",
-    "320px Motion Off view has no horizontal overflow",
-    "390px Motion Off view has no horizontal overflow",
-    "768px Motion Off view has no horizontal overflow",
-    "1440px Motion Off view has no horizontal overflow",
-    "System reduced-motion keeps one labeled Off toggle disabled and renders a static view"
+    "Capable desktop defaults to visible Full/Reduced/Off controls with Full selected",
+    "Keyboard activation selects Reduced, keeps a static pose and pauses continuous decorative motion",
+    "Reduced preference persists across reload",
+    "Off persists and leaves model-input details keyboard-operable",
+    "Off preference persists after reload",
+    "320px effects control has no horizontal overflow",
+    "390px effects control has no horizontal overflow",
+    "768px effects control has no horizontal overflow",
+    "1440px effects control has no horizontal overflow",
+    "small screen defaults to Reduced",
+    "low memory defaults to Reduced",
+    "low core defaults to Reduced",
+    "data saver defaults to Reduced",
+    "prefers-reduced-motion defaults to Off"
   ],
   "page_errors": []
 }

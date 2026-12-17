@@ -30,7 +30,7 @@ class SceneBoundary extends Component {
 export default function HeroVisual({ StaticPitch, suspended = false }) {
   const ref = useRef(null),
     inView = useInView(ref, { margin: '100px' }),
-    { reduced, compact } = useMotionPreferences();
+    { reduced, compact, systemReduced, effectsMode } = useMotionPreferences();
   const enabled = window.innerWidth > 768 && !compact;
   const [ready, setReady] = useState(false),
     [mounted, setMounted] = useState(false),
@@ -89,17 +89,19 @@ export default function HeroVisual({ StaticPitch, suspended = false }) {
       />
       <div className="scene-controls">
         <span className="scene-caption">
-          {reduced
+          {systemReduced
             ? 'REDUCED MOTION · STATIC VIEW'
-            : unavailable
-              ? 'STATIC VIEW · WEBGL UNAVAILABLE'
+            : effectsMode === 'off'
+              ? 'EFFECTS OFF · STATIC VIEW'
               : compact
                 ? 'AUTO-REDUCED · STATIC VIEW'
-                : active
-                  ? compact
-                    ? 'DRAG TO ROTATE · LITE 3D'
-                    : 'DRAG TO ROTATE THE BALL'
-                  : 'STATIC VIEW · 3D IS OPTIONAL'}
+                : reduced
+                  ? 'REDUCED · STATIC VIEW'
+                  : unavailable
+                    ? 'STATIC VIEW · WEBGL UNAVAILABLE'
+                    : active
+                      ? 'DRAG TO ROTATE THE BALL'
+                      : 'STATIC VIEW · 3D IS OPTIONAL'}
         </span>
       </div>
     </div>

@@ -1,5 +1,9 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
-import { effectiveEffectsMode } from './effects-policy';
+import {
+  defaultEffectsMode,
+  effectiveEffectsMode,
+  normalizeEffectsMode,
+} from './effects-policy';
 import { subscribeMotionFrame } from './motion-runtime';
 import { deviceConstraints } from './motion-policy';
 import {
@@ -94,26 +98,35 @@ const EffectsModeContext = createContext({
   systemReduced: null,
   setMode: () => {},
 });
-function readSavedMotionOff() {
+function readSavedEffectsMode() {
   try {
-    const saved = window.localStorage.getItem('motion-off');
-    if (saved === 'true' || saved === 'false') return saved === 'true';
-    // Preserve an earlier explicit Off choice; old Full/Reduced choices default to auto.
-    return window.localStorage.getItem('effects-mode') === 'off';
+    const saved = window.localStorage.getItem('effects-mode');
+    if (['full', 'reduced', 'off'].includes(saved)) return saved;
+    const legacy = window.localStorage.getItem('motion-off');
+    if (legacy === 'true') return 'off';
+    if (legacy === 'false') return 'full';
   } catch {
-    return false;
+    // A browser without storage still gets the adaptive session default.
   }
+  return null;
 }
 export function EffectsModeProvider({ children }) {
   const systemReduced = useMedia('(prefers-reduced-motion: reduce)');
-  const [motionOff, setMotionOff] = useState(readSavedMotionOff);
-  const selectedMode = motionOff ? 'off' : 'full';
+  const deviceProfile = useDeviceProfile();
+  const [preference, setPreference] = useState(readSavedEffectsMode);
+  const selectedMode =
+    preference ??
+    defaultEffectsMode({
+      systemReduced,
+      lowPower: deviceProfile.lowPower,
+    });
   const mode = effectiveEffectsMode(selectedMode, systemReduced);
   const setMode = (value) => {
-    const nextOff = value === true || value === 'off';
-    setMotionOff(nextOff);
+    const next = normalizeEffectsMode(value);
+    setPreference(next);
     try {
-      window.localStorage.setItem('motion-off', String(nextOff));
+      window.localStorage.setItem('effects-mode', next);
+      window.localStorage.setItem('motion-off', String(next === 'off'));
     } catch {
       // The preference still applies for this session when storage is unavailable.
     }

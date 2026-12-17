@@ -58,7 +58,7 @@ a,
 button,
 .primary,
 .about-button,
-.motion-toggle,
+.effects-control button,
 .sign-piyush,
 .empty button {
   transition:
@@ -361,36 +361,63 @@ footer button:hover,
 footer a:hover {
   color: #1d3dcf !important;
 }
-footer .motion-toggle {
-  display: grid;
-  place-items: center;
-  flex: 0 0 36px;
-  width: 36px;
-  height: 36px;
-  padding: 0;
+.effects-control {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 4px;
   border: 1px solid #c8cdd5;
-  border-radius: 50%;
+  border-radius: 999px;
   background: #eef0f3;
-  color: var(--v-ink) !important;
-  text-decoration: none;
-  cursor: pointer;
+  color: #20242b;
+  white-space: nowrap;
+}
+.effects-control-label {
+  padding: 0 5px 0 7px;
+  color: #20242b;
+  font-size: 10px;
+  font-weight: 700;
+}
+.effects-control button {
+  min-height: 30px;
+  padding: 5px 9px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: #454b55 !important;
+  font-size: 10px;
+  font-weight: 600;
   transition:
     color var(--motion-duration-fast) var(--motion-ease-standard),
     background-color var(--motion-duration-fast) var(--motion-ease-standard),
     border-color var(--motion-duration-fast) var(--motion-ease-standard);
 }
-footer .motion-toggle:hover {
-  background: #e5e8ed;
-  color: var(--v-cobalt) !important;
+.effects-control button[aria-pressed='true'] {
+  background: var(--v-cobalt);
+  color: #fff !important;
+}
+.effects-control button:hover {
   border-color: #aab2bd;
+  color: var(--v-cobalt) !important;
 }
-footer .motion-toggle:focus-visible {
+.effects-control button[aria-pressed='true']:hover {
+  color: #fff !important;
+  background: #1d3dcf;
+}
+.effects-control button:focus-visible {
   outline: 3px solid var(--v-cobalt);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
-footer .motion-toggle:disabled {
-  color: #454b55 !important;
-  cursor: not-allowed;
+@media (max-width: 520px) {
+  .effects-control {
+    gap: 2px;
+    padding: 3px;
+  }
+  .effects-control button {
+    padding-inline: 7px;
+  }
 }
 .street-sticker {
   background: #fff;

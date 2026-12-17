@@ -36,10 +36,10 @@
       "minimum": 4.5
     },
     {
-      "label": "Footer Motion icon label",
-      "foreground": "#454b55",
-      "background": "#eef0f3",
-      "ratio": 7.694,
+      "label": "Selected effects-mode label",
+      "foreground": "#ffffff",
+      "background": "#2448ed",
+      "ratio": 6.512,
       "minimum": 4.5
     },
     {

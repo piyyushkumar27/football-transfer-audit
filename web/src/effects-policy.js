@@ -8,6 +8,11 @@ export function normalizeEffectsMode(value, fallback = 'full') {
       : 'full';
 }
 
+export function defaultEffectsMode({ systemReduced = false, lowPower = false } = {}) {
+  if (systemReduced) return 'off';
+  return lowPower ? 'reduced' : 'full';
+}
+
 export function effectiveEffectsMode(selected = 'full', systemReduced = false) {
   const mode = normalizeEffectsMode(selected);
   return systemReduced && mode === 'full' ? 'reduced' : mode;
