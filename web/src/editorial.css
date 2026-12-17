@@ -319,11 +319,6 @@ main {
   padding: 3px 6px;
   color: #3f5360;
 }
-.photo-deck-controls .photo-pause {
-  font-size: 6px;
-  letter-spacing: 0.2px;
-  padding: 7px;
-}
 .portrait-fallback {
   display: grid;
   place-items: center;
@@ -1129,9 +1124,6 @@ select:focus-visible {
   .photo-deck-controls {
     gap: 5px;
   }
-  .photo-pause {
-    display: none;
-  }
   .hero-media .scene-controls {
     padding-right: 115px;
     min-height: 65px;
@@ -1275,9 +1267,6 @@ select:focus-visible {
   }
   .photo-card-footer {
     font-size: 3.7px;
-  }
-  .photo-pause {
-    display: none;
   }
   .matchday-teaser {
     padding: 19px 0;

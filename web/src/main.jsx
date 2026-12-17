@@ -36,6 +36,7 @@ import {
   ExternalLink,
   Check,
   Target,
+  Waves,
 } from 'lucide-react';
 import {
   money,
@@ -181,6 +182,28 @@ function SectionHead({ eyebrow, title, children }) {
       </div>
       {children}
     </div>
+  );
+}
+function MotionToggle() {
+  const { effectsMode, setEffectsMode, systemReduced } = useMotionPreferences();
+  const off = effectsMode !== 'full';
+  const label = systemReduced
+    ? 'Motion off because reduced motion is enabled in system settings'
+    : off
+      ? 'Motion off. Activate to turn motion on.'
+      : 'Motion on. Activate to turn motion off.';
+  return (
+    <button
+      type="button"
+      className="motion-toggle"
+      aria-label={label}
+      aria-pressed={off}
+      title={label}
+      disabled={systemReduced}
+      onClick={() => setEffectsMode(off ? 'full' : 'off')}
+    >
+      <Waves size={16} aria-hidden="true" />
+    </button>
   );
 }
 function App() {
@@ -399,6 +422,7 @@ function App() {
         <button onClick={() => changeTab('methodology')}>
           Sources & methodology <ArrowUpRight size={13} />
         </button>
+        <MotionToggle />
         <p className="photo-credit">
           Player portraits are illustrative source images, not historical match evidence.{' '}
           <a href="/data/portraits.json" target="_blank" rel="noreferrer">

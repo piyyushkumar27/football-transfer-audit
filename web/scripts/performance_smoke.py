@@ -7,7 +7,10 @@ OUT=ROOT/'reports/vibrant/performance_browser.json'
 BASE='http://127.0.0.1:5173'
 results={}
 def set_mode(context,mode):
-    context.add_init_script(f"localStorage.setItem('effects-mode', {json.dumps(mode)})")
+    if mode=='off':
+        context.add_init_script("localStorage.setItem('motion-off', 'true')")
+    elif mode=='full':
+        context.add_init_script("localStorage.setItem('motion-off', 'false')")
 def resources(page):
     return page.evaluate('''() => {
       const nav=performance.getEntriesByType('navigation')[0];
@@ -17,7 +20,7 @@ def resources(page):
       return {entries,decoded_js_bytes:entries.reduce((n,e)=>n+e.decoded_bytes,0),transfer_js_bytes:entries.reduce((n,e)=>n+e.transfer_bytes,0),navigation:{dom_content_loaded_ms:Number(nav.domContentLoadedEventEnd.toFixed(2)),load_ms:Number(nav.loadEventEnd.toFixed(2)),response_ms:Number(nav.responseEnd.toFixed(2))}};
     }''')
 def initial(browser,mode):
-    context=browser.new_context(viewport={'width':1440,'height':1000})
+    context=browser.new_context(viewport={'width':1440,'height':1000},reduced_motion='reduce' if mode=='reduced' else 'no-preference')
     set_mode(context,mode)
     page=context.new_page();page.goto(BASE,wait_until='networkidle')
     expect(page.locator('html')).to_have_attribute('data-effects-mode',mode)

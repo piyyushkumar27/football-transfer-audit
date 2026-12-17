@@ -9,17 +9,7 @@ import React, {
   useState,
 } from 'react';
 import { motion, AnimatePresence, useInView, useScroll, useTransform } from 'framer-motion';
-import {
-  ArrowUpRight,
-  ArrowRight,
-  Check,
-  Download,
-  Share2,
-  X,
-  Play,
-  Pause,
-  RotateCcw,
-} from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Check, Download, Share2, X, RotateCcw } from 'lucide-react';
 import {
   money,
   integer,
@@ -743,15 +733,14 @@ function Battle() {
   );
 }
 function TimeMachine({ data }) {
-  const [season, setSeason] = useState(2012),
-    [play, setPlay] = useState(false);
+  const [season, setSeason] = useState(2012);
   const { reduced } = useMotionPreferences();
   const [ref, visible] = useVisible();
   useEffect(() => {
-    if (!play || reduced || !visible) return;
+    if (reduced || !visible) return;
     const id = setInterval(() => setSeason((s) => (s >= 2025 ? 2012 : s + 1)), 1400);
     return () => clearInterval(id);
-  }, [play, reduced, visible]);
+  }, [reduced, visible]);
   const rows = seasonRace(data.clubSeasons, season);
   return (
     <section ref={ref}>
@@ -772,14 +761,8 @@ function TimeMachine({ data }) {
           min="2012"
           max="2025"
           value={season}
-          onChange={(e) => {
-            setPlay(false);
-            setSeason(+e.target.value);
-          }}
+          onChange={(e) => setSeason(+e.target.value)}
         />
-        <button className="primary" onClick={() => setPlay(!play)} disabled={reduced}>
-          {play ? <Pause size={16} /> : <Play size={16} />} {play ? 'Pause' : 'Play'}
-        </button>
       </div>
       <div className="race-board">
         {rows.slice(0, 10).map((r, i) => (
@@ -807,8 +790,9 @@ function TimeMachine({ data }) {
       </div>
       <Hint>
         Rankings use each season’s PL club set and known fees. Club values can be missing;
-        unknown fees are not imputed. Playback pauses offscreen or in a hidden document.
-        Reduced motion uses manual season selection.
+        unknown fees are not imputed. The race auto-cycles only while visible and pauses in a
+        hidden document; Motion Off or reduced motion leaves the season slider in manual
+        control.
       </Hint>
     </section>
   );
@@ -817,8 +801,7 @@ function Galaxy() {
   const { data, error } = useResource('/data/wow.json');
   const [selected, setSelected] = useState(null),
     [enabled, setEnabled] = useState(false),
-    [failed, setFailed] = useState(false),
-    [paused, setPaused] = useState(false);
+    [failed, setFailed] = useState(false);
   const [ref, visible] = useVisible();
   const { reduced, compact } = useMotionPreferences();
   const lost = useCallback(() => {
@@ -882,11 +865,6 @@ function Galaxy() {
               {enabled ? '3D off' : 'Enter 3D galaxy'}
             </button>
           )}
-          {enabled && (
-            <button className="subtle-button" onClick={() => setPaused(!paused)}>
-              {paused ? 'Resume comets' : 'Pause comets'}
-            </button>
-          )}
         </div>
       </div>
       <div
@@ -901,7 +879,7 @@ function Galaxy() {
                 selected={current}
                 onSelect={setSelected}
                 active={visible}
-                paused={paused}
+                paused={false}
                 onLost={lost}
               />
             </Suspense>

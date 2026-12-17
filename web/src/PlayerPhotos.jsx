@@ -56,7 +56,6 @@ export function PhotoDeck() {
     visible = useInView(ref),
     { reduced, compact } = useMotionPreferences();
   const [active, setActive] = useState(0),
-    [paused, setPaused] = useState(false),
     [hovered, setHovered] = useState(false),
     [hidden, setHidden] = useState(document.hidden);
   useEffect(() => {
@@ -65,10 +64,10 @@ export function PhotoDeck() {
     return () => document.removeEventListener('visibilitychange', f);
   }, []);
   useEffect(() => {
-    if (reduced || compact || paused || hovered || !visible || hidden) return;
+    if (reduced || compact || hovered || !visible || hidden) return;
     const t = setInterval(() => setActive((i) => (i + 1) % 3), 3600);
     return () => clearInterval(t);
-  }, [reduced, compact, paused, hovered, visible, hidden]);
+  }, [reduced, compact, hovered, visible, hidden]);
   return (
     <div
       ref={ref}
@@ -127,13 +126,6 @@ export function PhotoDeck() {
         <span>{String(active + 1).padStart(2, '0')} / 03</span>
         <button aria-label="Next player photo" onClick={() => setActive((i) => (i + 1) % 3)}>
           →
-        </button>
-        <button
-          className="photo-pause"
-          aria-pressed={paused}
-          onClick={() => setPaused(!paused)}
-        >
-          {paused ? 'Play cards' : 'Pause cards'}
         </button>
       </div>
     </div>

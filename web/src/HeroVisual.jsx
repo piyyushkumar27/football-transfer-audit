@@ -31,47 +31,41 @@ export default function HeroVisual({ StaticPitch, suspended = false }) {
   const ref = useRef(null),
     inView = useInView(ref, { margin: '100px' }),
     { reduced, compact } = useMotionPreferences();
-  const [enabled, setEnabled] = useState(() => window.innerWidth > 768),
-    [paused, setPaused] = useState(false),
-    [ready, setReady] = useState(false),
+  const enabled = window.innerWidth > 768;
+  const [ready, setReady] = useState(false),
     [mounted, setMounted] = useState(false),
     [visible, setVisible] = useState(!document.hidden),
-    [unavailable, setUnavailable] = useState(false),
-    [command, setCommand] = useState(null);
+    [unavailable, setUnavailable] = useState(false);
   useEffect(() => {
     const f = () => setVisible(!document.hidden);
     document.addEventListener('visibilitychange', f);
     return () => document.removeEventListener('visibilitychange', f);
   }, []);
   useEffect(() => {
-    if (enabled && !reduced && inView && visible) {
+    if (enabled && !reduced && inView && visible && !unavailable) {
       if (supportsWebGL2()) {
         setMounted(true);
       } else {
         setUnavailable(true);
-        setEnabled(false);
       }
     }
-  }, [enabled, reduced, inView, visible]);
+  }, [enabled, reduced, inView, visible, unavailable]);
   const onReady = useCallback(() => setReady(true), []),
     onLost = useCallback(() => {
       setReady(false);
       setUnavailable(true);
-      setEnabled(false);
       setMounted(false);
     }, []);
   const policy = graphicsPolicy({
     reduced,
     compact,
     enabled,
-    paused,
     visible: inView && visible && !suspended,
   });
   const active = mounted && policy.canvas && !unavailable;
   useEffect(() => {
     if (!active) setReady(false);
   }, [active]);
-  const issue = (type) => setCommand({ type, sequence: Date.now() });
   return (
     <div
       className="hero-visual"
@@ -86,12 +80,7 @@ export default function HeroVisual({ StaticPitch, suspended = false }) {
             <div className={'three-host ' + (ready ? 'ready' : '')} aria-hidden="true">
               <SceneBoundary onLost={onLost}>
                 <Suspense fallback={null}>
-                  <FootballScene
-                    policy={policy}
-                    command={command}
-                    onReady={onReady}
-                    onLost={onLost}
-                  />
+                  <FootballScene policy={policy} onReady={onReady} onLost={onLost} />
                 </Suspense>
               </SceneBoundary>
             </div>
@@ -110,40 +99,6 @@ export default function HeroVisual({ StaticPitch, suspended = false }) {
                   : 'DRAG TO ROTATE THE BALL'
                 : 'STATIC VIEW · 3D IS OPTIONAL'}
         </span>
-        <div>
-          {!reduced && !unavailable && (
-            <button
-              aria-pressed={enabled}
-              onClick={() => {
-                setEnabled(!enabled);
-                if (enabled) setMounted(false);
-              }}
-            >
-              {enabled ? '3D off' : 'Enable 3D'}
-            </button>
-          )}
-          {active && (
-            <>
-              <button aria-label="Rotate football left" onClick={() => issue('left')}>
-                ←
-              </button>
-              <button aria-label="Rotate football right" onClick={() => issue('right')}>
-                →
-              </button>
-              <button aria-label="Reset football rotation" onClick={() => issue('reset')}>
-                Reset
-              </button>
-              <button aria-label="Kick the football" onClick={() => issue('kick')}>
-                Kick off ↗
-              </button>
-              {!compact && (
-                <button aria-pressed={paused} onClick={() => setPaused(!paused)}>
-                  {paused ? 'Resume motion' : 'Pause motion'}
-                </button>
-              )}
-            </>
-          )}
-        </div>
       </div>
     </div>
   );

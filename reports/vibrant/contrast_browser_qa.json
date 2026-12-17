@@ -36,17 +36,10 @@
       "minimum": 4.5
     },
     {
-      "label": "Motion toggle label",
-      "foreground": "#20242b",
-      "background": "#eee9d9",
-      "ratio": 12.822,
-      "minimum": 4.5
-    },
-    {
-      "label": "Effects mode control text",
-      "foreground": "#20242b",
-      "background": "#ffffff",
-      "ratio": 15.571,
+      "label": "Footer Motion icon label",
+      "foreground": "#454b55",
+      "background": "#eef0f3",
+      "ratio": 7.694,
       "minimum": 4.5
     },
     {

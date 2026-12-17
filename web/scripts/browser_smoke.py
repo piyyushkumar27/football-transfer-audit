@@ -3,6 +3,7 @@ Run from project root with Vite running. BASE_URL can point to a production prev
 """
 import json
 import os
+import re
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
@@ -22,6 +23,10 @@ with sync_playwright() as p:
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto(BASE);expect(page.locator('.kpi')).to_have_count(4)
     expect(page.locator('.recharts-surface')).to_have_count(2)
+    expect(page.get_by_role('button',name='Motion on. Activate to turn motion off.')).to_have_count(1)
+    expect(page.locator('.street-effects-control')).to_have_count(0)
+    expect(page.get_by_role('button',name=re.compile('Pause|Resume|Effects mode|FX MODE',re.I))).to_have_count(0)
+    check('Single unobtrusive Motion toggle is present; pause/resume and effects-mode clutter are absent')
     expect(page.locator('.chart-legend span')).to_have_count(2)
     expect(page.locator('.chart-legend').get_by_text('Recorded spend (fees)')).to_be_visible()
     assert page.locator('.chart-legend span + span i').evaluate('(e)=>getComputedStyle(e).borderTopStyle')=='dashed'

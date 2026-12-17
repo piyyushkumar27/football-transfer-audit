@@ -58,7 +58,7 @@ a,
 button,
 .primary,
 .about-button,
-.street-motion-toggle,
+.motion-toggle,
 .sign-piyush,
 .empty button {
   transition:
@@ -90,17 +90,6 @@ button,
   border-color: #b8bec8 !important;
   box-shadow: none !important;
   opacity: 1 !important;
-}
-.street-motion-toggle,
-.street-effects-control {
-  background: #eef0f3;
-  color: var(--v-ink);
-  border-color: #c8cdd5;
-}
-.street-effects-control select {
-  background: #fff;
-  color: var(--v-ink);
-  border-color: #9da5b0;
 }
 header {
   background: rgb(255 255 255 / 96%);
@@ -371,6 +360,37 @@ footer .photo-credit a {
 footer button:hover,
 footer a:hover {
   color: #1d3dcf !important;
+}
+footer .motion-toggle {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #c8cdd5;
+  border-radius: 50%;
+  background: #eef0f3;
+  color: var(--v-ink) !important;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+footer .motion-toggle:hover {
+  background: #e5e8ed;
+  color: var(--v-cobalt) !important;
+  border-color: #aab2bd;
+}
+footer .motion-toggle:focus-visible {
+  outline: 3px solid var(--v-cobalt);
+  outline-offset: 3px;
+}
+footer .motion-toggle:disabled {
+  color: #454b55 !important;
+  cursor: not-allowed;
 }
 .street-sticker {
   background: #fff;

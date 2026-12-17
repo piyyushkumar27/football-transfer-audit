@@ -100,45 +100,6 @@ header nav button.active > span {
   color: var(--v-electric-yellow);
   padding: 0 24px;
 }
-.street-effects-control {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 5px;
-  padding: 0 9px;
-  border-left: 1px solid var(--v-ink);
-  background: var(--v-paper);
-  color: var(--v-ink);
-  font-size: 8px;
-  font-weight: 900;
-  letter-spacing: 0.6px;
-}
-.street-effects-control select {
-  max-width: 80px;
-  height: 27px;
-  padding: 2px 5px;
-  border: 1px solid var(--v-ink);
-  background: var(--v-electric-yellow);
-  color: var(--v-ink);
-  font-size: 10px;
-  font-weight: 800;
-}
-.street-motion-toggle {
-  flex-shrink: 0;
-  border: 1px solid var(--v-ink);
-  border-left-width: 2px;
-  background: var(--v-electric-yellow);
-  color: var(--v-ink);
-  font-size: 9px;
-  letter-spacing: 1px;
-  font-weight: 800;
-  padding: 0 18px;
-  cursor: pointer;
-}
-.street-motion-toggle:disabled {
-  opacity: 1;
-  background: #eee9d9;
-}
 .hero {
   padding-top: 74px;
   padding-bottom: 65px;
@@ -631,25 +592,6 @@ footer {
   }
   .street-ticker-track > span {
     font-size: 16px;
-  }
-  .street-motion-toggle {
-    font-size: 8px;
-    padding: 0 8px;
-  }
-  .street-effects-control {
-    gap: 3px;
-    padding: 0 5px;
-  }
-  .street-effects-control > span:not(.sr-only) {
-    font-size: 0;
-  }
-  .street-effects-control > span:not(.sr-only)::before {
-    content: 'FX';
-    font-size: 8px;
-  }
-  .street-effects-control select {
-    max-width: 74px;
-    font-size: 9px;
   }
   .matchday-teaser {
     padding: 17px 14px;

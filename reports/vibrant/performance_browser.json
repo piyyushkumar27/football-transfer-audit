@@ -6,54 +6,54 @@
       "initial": {
         "entries": [
           {
-            "file": "index-C94dx9k6.js",
-            "decoded_bytes": 486798,
-            "transfer_bytes": 159621,
-            "duration_ms": 36.5
+            "file": "index-B_9iRvmJ.js",
+            "decoded_bytes": 486201,
+            "transfer_bytes": 159352,
+            "duration_ms": 27.6
           },
           {
-            "file": "Charts-C266V9zv.js",
+            "file": "Charts-CNwf3ds6.js",
             "decoded_bytes": 492363,
-            "transfer_bytes": 140179,
-            "duration_ms": 22.3
+            "transfer_bytes": 140178,
+            "duration_ms": 24.6
           },
           {
-            "file": "with-selector-DEXkDWp_.js",
+            "file": "with-selector-CPw5a7mm.js",
             "decoded_bytes": 2351,
-            "transfer_bytes": 1333,
-            "duration_ms": 10
+            "transfer_bytes": 1331,
+            "duration_ms": 12
           },
           {
-            "file": "FootballScene-pSWUmZ-5.js",
+            "file": "FootballScene-D5oWZRoc.js",
             "decoded_bytes": 6904,
             "transfer_bytes": 2911,
-            "duration_ms": 18.7
+            "duration_ms": 3.5
           },
           {
-            "file": "footballGeometry-D-tPpXJU.js",
-            "decoded_bytes": 1593,
-            "transfer_bytes": 1123,
-            "duration_ms": 43.7
-          },
-          {
-            "file": "react-three-fiber.esm-CibK6kyb.js",
+            "file": "react-three-fiber.esm-BeCAM3Ny.js",
             "decoded_bytes": 929945,
             "transfer_bytes": 249506,
-            "duration_ms": 54.7
+            "duration_ms": 34
           },
           {
-            "file": "Stars-BkK8CFRQ.js",
+            "file": "footballGeometry-DcpHL_I-.js",
+            "decoded_bytes": 1593,
+            "transfer_bytes": 1122,
+            "duration_ms": 4.4
+          },
+          {
+            "file": "Stars-xS6STl_P.js",
             "decoded_bytes": 2202,
             "transfer_bytes": 1428,
-            "duration_ms": 44
+            "duration_ms": 18.4
           }
         ],
-        "decoded_js_bytes": 1922156,
-        "transfer_js_bytes": 556101,
+        "decoded_js_bytes": 1921559,
+        "transfer_js_bytes": 555828,
         "navigation": {
-          "dom_content_loaded_ms": 83.5,
-          "load_ms": 83.5,
-          "response_ms": 6
+          "dom_content_loaded_ms": 83,
+          "load_ms": 83,
+          "response_ms": 4.4
         }
       },
       "three_runtime_requested": true
@@ -62,30 +62,30 @@
       "initial": {
         "entries": [
           {
-            "file": "index-C94dx9k6.js",
-            "decoded_bytes": 486798,
-            "transfer_bytes": 159621,
-            "duration_ms": 40.3
+            "file": "index-B_9iRvmJ.js",
+            "decoded_bytes": 486201,
+            "transfer_bytes": 159352,
+            "duration_ms": 29.4
           },
           {
-            "file": "Charts-C266V9zv.js",
+            "file": "Charts-CNwf3ds6.js",
             "decoded_bytes": 492363,
-            "transfer_bytes": 140179,
-            "duration_ms": 15.2
+            "transfer_bytes": 140178,
+            "duration_ms": 24.6
           },
           {
-            "file": "with-selector-DEXkDWp_.js",
+            "file": "with-selector-CPw5a7mm.js",
             "decoded_bytes": 2351,
-            "transfer_bytes": 1333,
-            "duration_ms": 7.2
+            "transfer_bytes": 1331,
+            "duration_ms": 12.3
           }
         ],
-        "decoded_js_bytes": 981512,
-        "transfer_js_bytes": 301133,
+        "decoded_js_bytes": 980915,
+        "transfer_js_bytes": 300861,
         "navigation": {
-          "dom_content_loaded_ms": 101.6,
-          "load_ms": 102.9,
-          "response_ms": 8.3
+          "dom_content_loaded_ms": 90.6,
+          "load_ms": 92.4,
+          "response_ms": 5.1
         }
       },
       "three_runtime_requested": false
@@ -94,30 +94,30 @@
       "initial": {
         "entries": [
           {
-            "file": "index-C94dx9k6.js",
-            "decoded_bytes": 486798,
-            "transfer_bytes": 159621,
-            "duration_ms": 24.3
+            "file": "index-B_9iRvmJ.js",
+            "decoded_bytes": 486201,
+            "transfer_bytes": 159352,
+            "duration_ms": 25.9
           },
           {
-            "file": "Charts-C266V9zv.js",
+            "file": "Charts-CNwf3ds6.js",
             "decoded_bytes": 492363,
-            "transfer_bytes": 140179,
-            "duration_ms": 27.7
+            "transfer_bytes": 140178,
+            "duration_ms": 26.3
           },
           {
-            "file": "with-selector-DEXkDWp_.js",
+            "file": "with-selector-CPw5a7mm.js",
             "decoded_bytes": 2351,
-            "transfer_bytes": 1333,
-            "duration_ms": 23.4
+            "transfer_bytes": 1331,
+            "duration_ms": 7.7
           }
         ],
-        "decoded_js_bytes": 981512,
-        "transfer_js_bytes": 301133,
+        "decoded_js_bytes": 980915,
+        "transfer_js_bytes": 300861,
         "navigation": {
-          "dom_content_loaded_ms": 72,
-          "load_ms": 72,
-          "response_ms": 5.5
+          "dom_content_loaded_ms": 68.9,
+          "load_ms": 68.9,
+          "response_ms": 3.9
         }
       },
       "three_runtime_requested": false
@@ -126,10 +126,10 @@
       "scene_canvas_count": 1,
       "new_js_resources": [
         {
-          "file": "GalaxyScene-BRXa3Pff.js",
+          "file": "GalaxyScene-BdwbgxH7.js",
           "decoded_bytes": 18282,
-          "transfer_bytes": 6313,
-          "duration_ms": 4
+          "transfer_bytes": 6312,
+          "duration_ms": 4.2
         }
       ],
       "scene_module_bytes": 18282
@@ -138,10 +138,10 @@
       "scene_canvas_count": 1,
       "new_js_resources": [
         {
-          "file": "CinemaScene-DTPPoj3X.js",
+          "file": "CinemaScene-BMbTy8BP.js",
           "decoded_bytes": 2269,
-          "transfer_bytes": 1365,
-          "duration_ms": 6.1
+          "transfer_bytes": 1363,
+          "duration_ms": 8.5
         }
       ],
       "scene_module_bytes": 2269

@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
-import { effectiveEffectsMode, normalizeEffectsMode } from './effects-policy';
+import { effectiveEffectsMode } from './effects-policy';
 import {
   motion,
   useInView,
@@ -23,30 +23,34 @@ const EffectsModeContext = createContext({
   systemReduced: null,
   setMode: () => {},
 });
-function readSavedEffectsMode() {
+function readSavedMotionOff() {
   try {
-    return normalizeEffectsMode(window.localStorage.getItem('effects-mode'));
+    const saved = window.localStorage.getItem('motion-off');
+    if (saved === 'true' || saved === 'false') return saved === 'true';
+    // Preserve an earlier explicit Off choice; old Full/Reduced choices default to auto.
+    return window.localStorage.getItem('effects-mode') === 'off';
   } catch {
-    return 'full';
+    return false;
   }
 }
 export function EffectsModeProvider({ children }) {
   const systemReduced = useMedia('(prefers-reduced-motion: reduce)');
-  const [selectedMode, setSelectedMode] = useState(readSavedEffectsMode);
+  const [motionOff, setMotionOff] = useState(readSavedMotionOff);
+  const selectedMode = motionOff ? 'off' : 'full';
   const mode = effectiveEffectsMode(selectedMode, systemReduced);
   const setMode = (value) => {
-    const next = normalizeEffectsMode(value);
-    if (systemReduced && next === 'full') return;
-    setSelectedMode(next);
+    const nextOff = value === true || value === 'off';
+    setMotionOff(nextOff);
+    try {
+      window.localStorage.setItem('motion-off', String(nextOff));
+    } catch {
+      // The preference still applies for this session when storage is unavailable.
+    }
   };
   useEffect(() => {
     document.documentElement.dataset.effectsMode = mode;
-    try {
-      window.localStorage.setItem('effects-mode', selectedMode);
-    } catch {
-      // The mode still works for this session when storage is unavailable.
-    }
-  }, [mode, selectedMode]);
+    document.documentElement.dataset.motion = mode === 'full' ? 'on' : 'off';
+  }, [mode]);
   return (
     <EffectsModeContext.Provider value={{ selectedMode, systemReduced, setMode }}>
       {children}

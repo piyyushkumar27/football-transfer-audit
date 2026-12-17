@@ -1,6 +1,7 @@
 {
   "base_url": "http://127.0.0.1:5173",
   "checks_passed": [
+    "Single unobtrusive Motion toggle is present; pause/resume and effects-mode clutter are absent",
     "Non-verdict headline appears in the hero",
     "Page title and description use evidence-first framing",
     "Key findings preserve audited fee counts, spend leader and held-out MAE",
