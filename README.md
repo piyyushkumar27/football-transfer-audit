@@ -5,8 +5,9 @@ Question: which Premier League club used its transfer budget least effectively?
 No answer is claimed yet. Spending is not the same as waste.
 
 ## Status
-Phases 1–3 complete: pandas cleaning, DuckDB analysis and chronological player-value ML.
-Scoring, twins and the dashboard are deliberately not started.
+Phases 1–4 complete: pandas cleaning, DuckDB analysis, chronological valuation ML,
+pre-transfer-information value gaps and limited-stat cosine twins.
+The React dashboard and visual effects are deliberately not started.
 
 ## Laptop setup
 Install Python 3.11/3.12 and Git. Unzip this project and open a terminal in its folder.
@@ -22,6 +23,9 @@ macOS/Linux: `source .venv/bin/activate` (use `python3` to create the environmen
 python -m pip install -r requirements.txt
 python src/download.py
 python src/clean.py
+python src/analyze.py
+python src/train.py
+python src/recruitment.py
 python -m unittest discover -s tests -v
 ```
 The delivered workspace already contains compressed raw data and processed files;
@@ -152,3 +156,40 @@ historical features do not change. Other tests check date boundaries, actual fea
 chronology, split separation, train-only imputation and MAE recomputation from CSVs.
 Generated Parquet encoding now uses Zstandard compression; round-trip values were
 verified unchanged to reduce workspace storage.
+
+## Phase 4: recruitment value gaps and cosine twins
+```bash
+python src/recruitment.py
+python src/recruitment.py --player-id 418560
+```
+The second command shows five statistical neighbours for Haaland in the actual
+January 2025 pool. It is not a claim that the players have equivalent ability.
+
+### Deal-price audit
+- Scope: calendar-2025 incoming Premier League movements (384 records).
+- 116 eligible value gaps; 200 zero-fee-unclassified, 34 unknown-fee and
+  34 insufficient-observed-minute records excluded from scoring.
+- All player inputs strictly precede the transfer day. The model is frozen from
+  Phase 3 and only used after the end of its 2024 selection period.
+- Formula: `100 * (predicted_value - fee) / max(predicted_value, fee)`.
+- Positive means fee below model value; negative means above. Not proof of a
+  good/bad signing, actual waste, fraud or post-transfer success.
+- The recorded fee is an observed comparison cost, not a model feature and NOT a
+  verified advance asking price. A literal pre-transfer-only decision tool needs
+  a dated quote or user-entered offer instead. This source cannot provide that.
+- No zero-fee 'steal' classification: free/loan/return types are still unknown.
+
+### Twin finder
+Snapshot January 1, 2025, preceding 365 days, 900 observed-minute minimum,
+4,146 players. Goals/assists/yellow cards/red cards per 90 are standardized on that
+snapshot and compared with cosine similarity. Self excluded; ties by player ID.
+This is a limited attacking/disciplinary comparison, not a position-aware or
+comprehensive playing-style twin. Near-1 similarity is not near-identical ability.
+
+Report: `reports/phase4/phase4_findings.md`. Full CSVs include dated model inputs,
+coverage statuses and twin vectors. `data/processed/recruitment.json` is a generated
+framework-independent dashboard payload; it is not a live/current recommendation feed.
+
+Seven Phase 4 tests cover the date guard, exact inference/training feature parity,
+same-day/future exclusion, safe score bounds, scaler dating, cosine/self/tie handling,
+and exported coverage checks. All 20 tests across Phases 1–4 passed.

@@ -1,0 +1,28 @@
+{
+  "scope": "Incoming PL movements in calendar 2025",
+  "model_selection_completed": "2024-12-31",
+  "status_counts": {
+    "zero_fee_unclassified": 200,
+    "eligible_value_gap": 116,
+    "unknown_fee": 34,
+    "insufficient_observed_minutes": 34
+  },
+  "scored_records": 116,
+  "twin_as_of": "2025-01-01",
+  "twin_pool_players": 4146,
+  "example_player": "Erling Haaland",
+  "example_player_id": 418560,
+  "twin_features": [
+    "goals_per90",
+    "assists_per90",
+    "yellow_cards_per90",
+    "red_cards_per90"
+  ],
+  "model_sha256": "d020f07ab249190be4dd927f24df1b567b502719fcaff90761aea1b0f444bf6e",
+  "score_formula": "100 * (predicted_value - fee) / max(predicted_value, fee)",
+  "coverage_rules": {
+    "previous_valuation_max_age_days": 365,
+    "score_min_observed_minutes": 450,
+    "twins_min_observed_minutes": 900
+  }
+}
