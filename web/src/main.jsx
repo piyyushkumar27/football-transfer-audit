@@ -55,6 +55,7 @@ import './street.css';
 import './vibrant-findings.css';
 import './vibrant-methodology.css';
 import './vibrant-app.css';
+import './clean-theme.css';
 import StreetEnergy from './StreetEnergy';
 const Matchday = lazy(() => import('./Wow'));
 const Cinema = lazy(() => import('./Wow').then((m) => ({ default: m.Cinema })));

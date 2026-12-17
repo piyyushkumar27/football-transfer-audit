@@ -47,8 +47,8 @@ def main():
     OUT.parent.mkdir(parents=True,exist_ok=True);OUT.write_text(json.dumps(out,indent=2)+'\n')
     print(json.dumps({'tokens':len(tokens),'matrix_pairings':len(matrix),
                       'approved_checked':len(approved),'failures':len(failures),
-                      'orange_on_cobalt':round(ratio(tokens['--v-orange'],tokens['--v-cobalt']),3),
-                      'orange_on_offwhite':round(ratio(tokens['--v-orange'],tokens['--v-offwhite']),3),
-                      'orange_on_paper':round(ratio(tokens['--v-orange'],tokens['--v-paper']),3)},indent=2))
+                      'cobalt_on_offwhite':round(ratio(tokens['--v-cobalt'],tokens['--v-offwhite']),3),
+                      'cobalt_on_paper':round(ratio(tokens['--v-cobalt'],tokens['--v-paper']),3),
+                      'paper_on_cobalt':round(ratio(tokens['--v-paper'],tokens['--v-cobalt']),3)},indent=2))
     if failures:raise SystemExit(1)
 if __name__=='__main__':main()

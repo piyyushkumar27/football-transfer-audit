@@ -2,212 +2,212 @@
   "checks": [
     {
       "label": "Body text on site surface",
-      "foreground": "#131d37",
-      "background": "#f3f1e7",
-      "ratio": 14.736,
+      "foreground": "#20242b",
+      "background": "#f5f6f8",
+      "ratio": 14.4,
       "minimum": 4.5
     },
     {
       "label": "Hero body copy",
-      "foreground": "#424b61",
-      "background": "#f3f1e7",
-      "ratio": 7.694,
+      "foreground": "#5c636e",
+      "background": "#f5f6f8",
+      "ratio": 5.605,
       "minimum": 4.5
     },
     {
       "label": "Primary button label",
-      "foreground": "#fffdf4",
+      "foreground": "#ffffff",
       "background": "#2448ed",
-      "ratio": 6.391,
+      "ratio": 6.512,
       "minimum": 4.5
     },
     {
       "label": "Ticker text",
-      "foreground": "#fffdf4",
+      "foreground": "#ffffff",
       "background": "#2448ed",
-      "ratio": 6.391,
+      "ratio": 6.512,
       "minimum": 4.5
     },
     {
       "label": "Ticker yellow accent",
-      "foreground": "#ffdf3d",
+      "foreground": "#e5e8ed",
       "background": "#2448ed",
-      "ratio": 4.923,
+      "ratio": 5.302,
       "minimum": 4.5
     },
     {
       "label": "Motion toggle label",
-      "foreground": "#131d37",
+      "foreground": "#20242b",
       "background": "#eee9d9",
-      "ratio": 13.74,
+      "ratio": 12.822,
       "minimum": 4.5
     },
     {
       "label": "Effects mode control text",
-      "foreground": "#131d37",
-      "background": "#ffdf3d",
-      "ratio": 12.613,
+      "foreground": "#20242b",
+      "background": "#ffffff",
+      "ratio": 15.571,
       "minimum": 4.5
     },
     {
       "label": "Cobalt report heading",
-      "foreground": "#fffdf4",
-      "background": "#2448ed",
-      "ratio": 6.391,
+      "foreground": "#20242b",
+      "background": "#f0f2f5",
+      "ratio": 13.884,
       "minimum": 4.5
     },
     {
       "label": "Cobalt report secondary text",
-      "foreground": "#e8ecff",
-      "background": "#2448ed",
-      "ratio": 5.542,
+      "foreground": "#20242b",
+      "background": "#f0f2f5",
+      "ratio": 13.884,
       "minimum": 4.5
     },
     {
       "label": "Orange key-finding body",
-      "foreground": "#131d37",
-      "background": "#f04f24",
-      "ratio": 4.647,
+      "foreground": "#20242b",
+      "background": "#f0f2f5",
+      "ratio": 13.884,
       "minimum": 4.5
     },
     {
       "label": "Cobalt key-finding body",
-      "foreground": "#fffdf4",
+      "foreground": "#ffffff",
       "background": "#2448ed",
-      "ratio": 6.391,
+      "ratio": 6.512,
       "minimum": 4.5
     },
     {
       "label": "Yellow key-finding body",
-      "foreground": "#131d37",
-      "background": "#ffdf3d",
-      "ratio": 12.613,
+      "foreground": "#20242b",
+      "background": "#f0f2f5",
+      "ratio": 13.884,
       "minimum": 4.5
     },
     {
       "label": "Key finding link label",
-      "foreground": "#131d37",
-      "background": "#fffdf4",
-      "ratio": 16.374,
+      "foreground": "#20242b",
+      "background": "#ffffff",
+      "ratio": 15.571,
       "minimum": 4.5
     },
     {
       "label": "KPI value on pale-blue card",
       "foreground": "#2448ed",
-      "background": "#e6eaff",
-      "ratio": 5.451,
+      "background": "#eef1f5",
+      "ratio": 5.748,
       "minimum": 4.5
     },
     {
       "label": "Footer link on dark footer",
-      "foreground": "#ffdf3d",
-      "background": "#131d37",
-      "ratio": 12.613,
+      "foreground": "#2448ed",
+      "background": "#f0f2f5",
+      "ratio": 5.806,
       "minimum": 4.5
     },
     {
       "label": "Hot-pink movement index",
-      "foreground": "#131d37",
-      "background": "#ed3f8e",
-      "ratio": 4.531,
+      "foreground": "#20242b",
+      "background": "#d4d9e0",
+      "ratio": 10.975,
       "minimum": 4.5
     },
     {
       "label": "Positive gap score on cobalt",
-      "foreground": "#fffdf4",
+      "foreground": "#ffffff",
       "background": "#2448ed",
-      "ratio": 6.391,
+      "ratio": 6.512,
       "minimum": 4.5
     },
     {
       "label": "Negative gap score on orange",
-      "foreground": "#131d37",
-      "background": "#f04f24",
-      "ratio": 4.647,
+      "foreground": "#2448ed",
+      "background": "#e5e8ed",
+      "ratio": 5.302,
       "minimum": 4.5
     },
     {
       "label": "Matchday headline on cobalt",
-      "foreground": "#fffdf4",
-      "background": "#2448ed",
-      "ratio": 6.391,
+      "foreground": "#20242b",
+      "background": "#f0f2f5",
+      "ratio": 13.884,
       "minimum": 4.5
     },
     {
       "label": "Matchday yellow headline accent",
-      "foreground": "#ffdf3d",
-      "background": "#2448ed",
-      "ratio": 4.923,
+      "foreground": "#2448ed",
+      "background": "#f0f2f5",
+      "ratio": 5.806,
       "minimum": 4.5
     },
     {
       "label": "Board action on orange",
-      "foreground": "#29334d",
-      "background": "#dce1f4",
-      "ratio": 9.624,
+      "foreground": "#454b55",
+      "background": "#e3e6eb",
+      "ratio": 7.021,
       "minimum": 4.5
     },
     {
       "label": "Methodology paragraph on site surface",
-      "foreground": "#29334d",
-      "background": "#f3f1e7",
-      "ratio": 11.073,
+      "foreground": "#454b55",
+      "background": "#f5f6f8",
+      "ratio": 8.123,
       "minimum": 4.5
     },
     {
       "label": "Method jump link label",
-      "foreground": "#131d37",
-      "background": "#ffdf3d",
-      "ratio": 12.613,
+      "foreground": "#2448ed",
+      "background": "#e5e8ed",
+      "ratio": 5.302,
       "minimum": 4.5
     },
     {
       "label": "Zero-fee explanation",
-      "foreground": "#29334d",
-      "background": "#e6eaff",
-      "ratio": 10.494,
+      "foreground": "#454b55",
+      "background": "#eef1f5",
+      "ratio": 7.754,
       "minimum": 4.5
     },
     {
       "label": "Unknown-fee explanation",
-      "foreground": "#29334d",
-      "background": "#ffdf3d",
-      "ratio": 9.477,
+      "foreground": "#454b55",
+      "background": "#e5e8ed",
+      "ratio": 7.152,
       "minimum": 4.5
     },
     {
       "label": "Positive-fee explanation",
-      "foreground": "#131d37",
-      "background": "#f04f24",
-      "ratio": 4.647,
+      "foreground": "#ffffff",
+      "background": "#2448ed",
+      "ratio": 6.512,
       "minimum": 4.5
     },
     {
       "label": "Model card explanation",
-      "foreground": "#29334d",
-      "background": "#e6eaff",
-      "ratio": 10.494,
+      "foreground": "#454b55",
+      "background": "#eef1f5",
+      "ratio": 7.754,
       "minimum": 4.5
     },
     {
       "label": "Cobalt model card explanation",
-      "foreground": "#fffdf4",
+      "foreground": "#ffffff",
       "background": "#2448ed",
-      "ratio": 6.391,
+      "ratio": 6.512,
       "minimum": 4.5
     },
     {
       "label": "Off-white limitation text",
-      "foreground": "#29334d",
-      "background": "#fffdf4",
-      "ratio": 12.304,
+      "foreground": "#454b55",
+      "background": "#ffffff",
+      "ratio": 8.784,
       "minimum": 4.5
     },
     {
       "label": "Cobalt bottomline text",
-      "foreground": "#fffdf4",
+      "foreground": "#ffffff",
       "background": "#2448ed",
-      "ratio": 6.391,
+      "ratio": 6.512,
       "minimum": 4.5
     }
   ],

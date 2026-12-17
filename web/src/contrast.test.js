@@ -25,7 +25,7 @@ function contrast(foreground, background) {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
-test('all vibrant tokens and every ordered pair are parseable', () => {
+test('all clean-theme tokens and every ordered pair are parseable', () => {
   assert.equal(Object.keys(tokens).length, 10);
   assert.equal(Object.keys(tokens).length ** 2, 100);
   for (const foreground of Object.values(tokens)) {

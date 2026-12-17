@@ -3,7 +3,7 @@
   --lime: var(--v-orange);
   --warm: var(--v-orange);
   --muted: var(--v-body-ink);
-  --line: #aab3d0;
+  --line: #d1d5dc;
   --panel: var(--v-paper);
 }
 body {
@@ -78,8 +78,8 @@ button:disabled {
     background 0.18s;
 }
 .primary:hover {
-  background: var(--v-orange);
-  color: var(--v-ink);
+  background: var(--v-cobalt);
+  color: var(--v-paper);
   border-color: var(--v-ink);
 }
 .subtle-button,
@@ -497,7 +497,7 @@ thead th {
 .gap-score.warm {
   display: inline-block;
   padding: 8px 11px;
-  background: var(--v-orange);
+  background: var(--v-electric-yellow);
   color: var(--v-ink);
   border: 1px solid var(--v-ink);
   box-shadow: 3px 3px 0 var(--v-ink);
