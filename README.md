@@ -5,8 +5,8 @@ Question: which Premier League club used its transfer budget least effectively?
 No answer is claimed yet. Spending is not the same as waste.
 
 ## Status
-Phase 1 complete: public data download, pandas cleaning, quality report and tests.
-SQL, ML and the dashboard are deliberately not started.
+Phases 1–2 complete: public data download, pandas cleaning, quality audit, DuckDB SQL analysis and tests.
+ML and the dashboard are deliberately not started.
 
 ## Laptop setup
 Install Python 3.11/3.12 and Git. Unzip this project and open a terminal in its folder.
@@ -81,3 +81,41 @@ git commit -m "Phase 1: audit and clean Transfermarkt data with pandas"
 ```
 Raw/processed data and credentials are ignored. Source: Kaggle davidcariboo/player-scores;
 Kaggle metadata lists CC0. Retain provenance and acknowledge Transfermarkt as original source.
+
+## Phase 2: DuckDB SQL
+```bash
+python src/analyze.py
+python -m unittest discover -s tests -v
+```
+Read `reports/phase2/phase2_findings.md`. All analytical queries live in
+`sql/phase2.sql`. The runner builds in-memory views over Parquet and exports nine
+result CSVs; rerun to recreate the database state. No separate database server needed.
+
+### SQL concepts, simply
+- `LEFT JOIN` keeps a club-season even if no transfer record matches it.
+- `GROUP BY` rolls movement records up into club-season totals.
+- Conditional aggregates count unknown/zero/positive fees separately.
+- `UNION ALL` turns each match into a home-club and an away-club record.
+- `CASE` turns a result into 3, 1 or 0 on-pitch points.
+- `LEAD` finds the next recorded movement so minutes are not credited after departure.
+- `NULLIF` avoids division by zero without inventing an efficiency score.
+- `DENSE_RANK` gives tied values the same rank.
+
+### Best/worst signing limitation
+We report *playing-time efficiency* among recorded fees >= EUR 5m with a complete
+365-day follow-up inside observed PL coverage. This is not a model of quality,
+financial return, or literal waste. No final 'worst club' winner is declared.
+The follow-up also stops at the next recorded player movement. No fees are imputed.
+
+Phase 2 tests reconcile spending, missing-fee counts, point totals, join cardinality,
+ranking eligibility and division by zero. A synthetic fixture tests inclusive start,
+exclusive end, buying-club filtering and PL-only filtering of appearances.
+
+### Additional source-quality finding in Phase 2
+Pépé's August 2019 transfer exists, but his subsequent first-year Arsenal appearance
+rows are absent while later rows exist. Zero observed minutes therefore cannot
+safely be interpreted as zero actual minutes. `zero_minute_review.csv` retains these
+cases without a worst-signing rank. The efficiency ranking additionally requires
+positive observed minutes and no next movement shortening the window. This is a
+restricted exploratory comparison and excludes some genuine unsuccessful signings.
+It cannot be advertised as a definitive best/worst-signing leaderboard.

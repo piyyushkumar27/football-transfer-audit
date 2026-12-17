@@ -1,0 +1,10 @@
+{
+  "pooled_correlation": 0.31887159844798585,
+  "candidate_records": 3551,
+  "proxy_eligible_records": 720,
+  "zero_minute_review_records": 71,
+  "source_cutoff": "2026-09-05",
+  "outcome_cutoff": "2026-05-24",
+  "top_spender": "Chelsea FC",
+  "top_recorded_spend_eur": 2879550000.0
+}
