@@ -1,0 +1,6 @@
+model,validation_mae_eur
+linear_regression,483195.84733698633
+gradient_boosting_leaves15_l21,448199.39709447493
+gradient_boosting_leaves15_l210,448770.0729607798
+gradient_boosting_leaves31_l21,437142.1677039114
+gradient_boosting_leaves31_l210,445206.70605160703

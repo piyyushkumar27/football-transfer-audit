@@ -114,9 +114,9 @@ def main(cutoff=None):
         'matches_by_season':pg.groupby('season').size().to_dict(),
         'clubs_by_season':membership.groupby('season').size().to_dict()}
     for name, df in tables.items():
-        df.to_parquet(out/f'{name}.parquet', index=False)
-    membership.to_parquet(out/'pl_club_seasons.parquet', index=False)
-    t[t.eligible_pl_record].to_parquet(out/'pl_transfers.parquet', index=False)
+        df.to_parquet(out/f'{name}.parquet', index=False, compression='zstd', compression_level=9)
+    membership.to_parquet(out/'pl_club_seasons.parquet', index=False, compression='zstd', compression_level=9)
+    t[t.eligible_pl_record].to_parquet(out/'pl_transfers.parquet', index=False, compression='zstd', compression_level=9)
     (ROOT/'reports/data_quality.json').write_text(json.dumps(report, indent=2))
     lines = ['# Phase 1 — Data quality audit', '',
         f"Source: Kaggle davidcariboo/player-scores, version {report['source_version']}.",

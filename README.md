@@ -5,8 +5,8 @@ Question: which Premier League club used its transfer budget least effectively?
 No answer is claimed yet. Spending is not the same as waste.
 
 ## Status
-Phases 1–2 complete: public data download, pandas cleaning, quality audit, DuckDB SQL analysis and tests.
-ML and the dashboard are deliberately not started.
+Phases 1–3 complete: pandas cleaning, DuckDB analysis and chronological player-value ML.
+Scoring, twins and the dashboard are deliberately not started.
 
 ## Laptop setup
 Install Python 3.11/3.12 and Git. Unzip this project and open a terminal in its folder.
@@ -119,3 +119,36 @@ cases without a worst-signing rank. The efficiency ranking additionally requires
 positive observed minutes and no next movement shortening the window. This is a
 restricted exploratory comparison and excludes some genuine unsuccessful signings.
 It cannot be advertised as a definitive best/worst-signing leaderboard.
+
+## Phase 3: player-value machine learning
+```bash
+python src/train.py
+python -m unittest discover -s tests -v
+```
+Run from the project root after cleaning. On a laptop with many CPU cores, optionally
+set `OMP_NUM_THREADS=2` to keep gradient boosting's resource usage modest.
+
+- Target: Transfermarkt estimated market value, not fee, across available leagues.
+- Train: 2013–2023; validation: 2024; untouched evaluation period: 2025.
+- Features: strict earlier valuation, days since valuation, age, and strictly earlier
+  365-day minutes/goals/assists/cards. No current club/value/highest value/latest position.
+- Linear regression uses a log target, imputation and scaling; gradient boosting uses
+  absolute-error loss on EUR with four validation-only hyperparameter combinations.
+- Test EUR MAE: last-value baseline 537,817; linear regression 525,474;
+  gradient boosting 489,436. The model was selected on validation, not test.
+- Same players may span splits. Prior observations within the test year are permitted
+  for later dates: rolling nowcasting, not an all-at-once future-year forecast.
+- 54.9% of test rows lack preceding-year appearance records. Missing coverage is not inactivity.
+- Read `reports/phase3/phase3_findings.md` for full results and limitations.
+
+`data/processed/ml_features.parquet` and `models/value_model.joblib` are generated.
+The portable Phase 3 ZIP includes the fitted artifact but excludes large raw/processed
+data. Run download/clean/train to regenerate all outputs. Only load model artifacts
+from trusted sources; joblib uses Python pickle serialization.
+
+### Tests added in Phase 3
+A controlled fixture changes same-day/future values and appearances and confirms
+historical features do not change. Other tests check date boundaries, actual feature
+chronology, split separation, train-only imputation and MAE recomputation from CSVs.
+Generated Parquet encoding now uses Zstandard compression; round-trip values were
+verified unchanged to reduce workspace storage.

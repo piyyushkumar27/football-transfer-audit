@@ -8,3 +8,6 @@ data/processed/*
 .env
 kaggle.json
 *.zip
+
+# Generated fitted models (recreate with src/train.py)
+models/*
