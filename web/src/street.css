@@ -1,0 +1,779 @@
+/* TOUCHLINE / street-football visual system. */
+:root {
+  --lime: #f65a28;
+  --line: #c9c9c1;
+  --panel: #fffdf4;
+  --muted: #5c6171;
+  --warm: #ef5024;
+  color: #131d37;
+  background: #f3f1e7;
+}
+html {
+  scroll-padding-top: 110px;
+}
+body {
+  background: #f3f1e7;
+  color: #131d37;
+}
+::selection {
+  background: #ff632e;
+  color: #fff;
+}
+header {
+  height: 78px;
+  background: #f3f1e7f5;
+  border-bottom: 2px solid #131d37;
+  backdrop-filter: blur(16px);
+}
+.brand-mark {
+  background: #2448ed;
+  color: #fff;
+  border: 1px solid #131d37;
+  box-shadow: 3px 3px 0 #131d37;
+  transform: rotate(-5deg);
+}
+.brand-mark > span {
+  color: #ff936d;
+}
+.brand strong {
+  font-family: Stadium, Impact, sans-serif;
+  font-size: 24px;
+  letter-spacing: 0.6px;
+}
+.about-button {
+  background: #ff632e;
+  color: #131d37;
+  border: 1px solid #131d37;
+  box-shadow: 3px 3px 0 #131d37;
+}
+header nav button.active {
+  color: #2448ed;
+}
+header nav button.active > span {
+  background: #2448ed;
+}
+.status-dot {
+  background: #f65a28;
+}
+.street-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #ff632e;
+  transform-origin: left;
+  z-index: 150;
+  pointer-events: none;
+}
+.street-ticker {
+  display: flex;
+  background: #2448ed;
+  color: #fff;
+  border-bottom: 2px solid #131d37;
+  overflow: hidden;
+  min-height: 40px;
+}
+.street-ticker-window {
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+.street-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: street-marquee 28s linear infinite;
+  will-change: transform;
+}
+.street-ticker-track > span {
+  flex: none;
+  white-space: nowrap;
+  font-family: Stadium, Impact, sans-serif;
+  font-size: 20px;
+  letter-spacing: 1.7px;
+  padding-right: 32px;
+}
+.street-ticker-track b {
+  color: #ff9167;
+  padding: 0 24px;
+}
+.street-motion-toggle {
+  flex-shrink: 0;
+  border: 0;
+  border-left: 2px solid #131d37;
+  background: #ff632e;
+  color: #131d37;
+  font-size: 9px;
+  letter-spacing: 1px;
+  font-weight: 800;
+  padding: 0 18px;
+  cursor: pointer;
+}
+.street-motion-toggle:disabled {
+  opacity: 1;
+  background: #eee9d9;
+}
+.hero {
+  padding-top: 74px;
+  padding-bottom: 65px;
+  gap: 36px;
+  position: relative;
+}
+.hero .eyebrow {
+  color: #2448ed;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+}
+.hero h1 {
+  font-family: Stadium, Impact, 'Arial Narrow', sans-serif;
+  font-weight: 800;
+  font-size: clamp(82px, 8.5vw, 130px);
+  line-height: 0.86;
+  letter-spacing: -2px;
+  margin: 26px 0 30px;
+  transform: rotate(-2deg);
+  animation: street-head-in 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero h1 > em {
+  font-style: normal;
+  font-weight: 800;
+  color: #2448ed;
+  white-space: nowrap;
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+}
+.hero h1 > em:after {
+  content: '';
+  height: 13%;
+  background: #ff632e;
+  position: absolute;
+  bottom: 0;
+  left: -2%;
+  right: -2%;
+  transform: rotate(-2deg);
+  z-index: -1;
+}
+.hero-copy > p {
+  color: #424b61;
+  font-size: 13px;
+  line-height: 1.85;
+}
+.hero-meta {
+  color: #575e70;
+}
+.hero-actions .primary,
+.primary {
+  background: #2448ed;
+  border: 1px solid #131d37;
+  border-radius: 0;
+  color: #fff;
+  box-shadow: 4px 4px 0 #131d37;
+  font-weight: 700;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    background 0.2s;
+}
+.primary:hover {
+  background: #f65a28;
+  color: #131d37;
+  border-color: #131d37;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #131d37;
+}
+.primary:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 #131d37;
+}
+.hero-actions .text-link {
+  color: #2448ed;
+  border-bottom: 2px solid #2448ed;
+}
+.cinema-launch {
+  color: #414965;
+}
+.cinema-launch > span {
+  background: #ff632e;
+  color: #131d37;
+  border: 1px solid #131d37;
+  box-shadow: 2px 2px 0 #131d37;
+  transition: transform 0.2s;
+}
+.cinema-launch:hover > span {
+  transform: rotate(15deg) scale(1.15);
+}
+.hero-media {
+  perspective: 1400px;
+  isolation: isolate;
+}
+.hero-media .hero-visual {
+  transform: rotate(2deg) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.35s ease-out;
+}
+.hero-media .pitch-art {
+  border: 2px solid #131d37;
+  box-shadow: 10px 10px 0 #2448ed;
+  background: #152449;
+}
+.hero-media .pitch-top {
+  color: #a7baff;
+}
+.hero-media .pitch-bottom {
+  color: #e0e5ff;
+}
+.hero-media .scene-controls button {
+  background: #fffdf4;
+  border: 1px solid #131d37;
+  color: #131d37;
+}
+.hero-media .scene-controls button:hover {
+  background: #ff632e;
+  transform: translateY(-2px);
+}
+.street-sticker {
+  position: absolute;
+  top: -35px;
+  right: 12px;
+  z-index: 5;
+  background: #ff632e;
+  color: #131d37;
+  font:
+    800 25px/0.9 Stadium,
+    Impact,
+    sans-serif;
+  text-align: center;
+  letter-spacing: 0.5px;
+  width: 112px;
+  height: 112px;
+  display: grid;
+  place-content: center;
+  border: 2px solid #131d37;
+  border-radius: 50%;
+  transform: rotate(13deg);
+  box-shadow: 4px 4px 0 #131d37;
+  animation: sticker-sway 6s ease-in-out infinite;
+}
+.street-orbit {
+  position: absolute;
+  left: -18px;
+  bottom: 80px;
+  z-index: 3;
+  color: #ff632e;
+  font:
+    100px/1 Arial,
+    sans-serif;
+  -webkit-text-stroke: 1px #131d37;
+  animation: street-spin 24s linear infinite;
+  pointer-events: none;
+}
+.hero-player-card {
+  border: 2px solid #131d37;
+  background: #fffdf4;
+  box-shadow: 5px 6px 0 #131d37;
+  border-radius: 0;
+}
+.photo-file {
+  color: #2448ed;
+}
+.photo-file > i {
+  background: #ff632e;
+  color: #131d37;
+  padding: 2px 5px;
+}
+.photo-player-name b {
+  font-family: Stadium, Impact, sans-serif;
+  color: #2448ed;
+  font-size: 36px;
+  letter-spacing: 0;
+}
+.photo-card-footer {
+  background: #ff632e;
+  color: #131d37 !important;
+  padding: 5px 2px;
+  letter-spacing: 0.5px;
+}
+.photo-deck-controls button {
+  border: 1px solid #131d37;
+  background: #fffdf4;
+  color: #131d37;
+  box-shadow: 2px 2px 0 #131d37;
+}
+.photo-deck-controls button:hover {
+  background: #ff632e;
+}
+.matchday-teaser {
+  background: #ff632e;
+  border: 2px solid #131d37;
+  box-shadow: 5px 5px 0 #131d37;
+  padding: 20px 24px;
+  transform: rotate(-0.6deg);
+  margin-bottom: 36px;
+}
+.matchday-teaser > b {
+  font-family: Stadium, Impact, sans-serif;
+  color: #131d37;
+  font-style: normal;
+  font-size: 54px;
+  line-height: 1;
+}
+.matchday-teaser h3 {
+  color: #131d37;
+  font-size: 14px;
+}
+.matchday-teaser p,
+.matchday-teaser button {
+  color: #131d37;
+}
+.matchday-teaser button {
+  font-weight: 800;
+}
+.section-intro h2,
+.page-title h1,
+.analyst-take h3 {
+  font-family: Stadium, Impact, sans-serif;
+  letter-spacing: 0;
+}
+.section-intro h2 {
+  font-size: 52px;
+}
+.section-intro .eyebrow,
+.page-title .eyebrow {
+  color: #2448ed;
+}
+.question-strip {
+  border-color: #131d37;
+}
+.question-strip > span {
+  color: #2448ed;
+}
+.panel,
+.deal-card,
+.filters,
+.player-picker,
+.twin-match,
+.battle-card,
+.director-board,
+.squad-slot,
+.draft-player,
+.analyst-card {
+  border-color: #bbbebf;
+  border-radius: 0;
+}
+.panel {
+  background: #fffdf5;
+}
+.panel:hover {
+  border-color: #2448ed;
+}
+.panel-head h3 {
+  color: #131d37;
+}
+.stat-card {
+  background: #e6eaff;
+  border-color: #b5bde7;
+}
+.stat-card strong {
+  color: #2448ed;
+}
+.stat-label,
+.stat-caption {
+  color: #515c7c;
+}
+.stats-grid {
+  gap: 8px;
+}
+.spotlight {
+  background: #2448ed !important;
+  color: #fff;
+  border: 2px solid #131d37;
+  box-shadow: 5px 5px 0 #131d37;
+}
+.spotlight h3,
+.spotlight strong,
+.spotlight .eyebrow,
+.spotlight .panel-head h3 {
+  color: #fff;
+}
+.analyst-take {
+  background: #ff632e !important;
+  border: 2px solid #131d37;
+  color: #131d37;
+}
+.analyst-take h3,
+.analyst-take h3 em {
+  color: #131d37;
+}
+.analyst-take p {
+  color: #382d31;
+}
+.analyst-take a {
+  color: #131d37;
+}
+.table-panel {
+  border-top: 4px solid #2448ed;
+}
+table tbody tr:hover {
+  background: #e6eaff;
+}
+thead th {
+  color: #596283;
+}
+.rank {
+  color: #2448ed;
+}
+.source-note {
+  background: #e6eaff;
+  border-color: #b5bde7;
+  color: #424c6e;
+}
+.segmented button.active,
+.experience-nav button.active {
+  background: #2448ed;
+  color: #fff;
+}
+.experience-nav {
+  border-color: #131d37;
+}
+.experience-nav button {
+  border-radius: 0;
+}
+.experience-nav button:hover {
+  border-color: #2448ed;
+}
+.tag {
+  color: #2448ed;
+  border-color: #9ba9ef;
+}
+.save-button.saved {
+  background: #2448ed;
+  color: #fff;
+}
+.filters,
+.search {
+  background: #e8ebfb;
+}
+.search:focus-within {
+  border-color: #2448ed;
+  box-shadow: 3px 3px 0 #2448ed;
+}
+.twin-match.chosen {
+  border-color: #2448ed;
+  background: #e6eaff;
+}
+.director-heading h1,
+.wow-heading h1 {
+  font-family: Stadium, Impact, sans-serif;
+}
+.draft-player:hover,
+.deal-card:hover {
+  box-shadow: 4px 4px 0 #2448ed;
+  transform: translateY(-3px);
+}
+.draft-player,
+.deal-card {
+  transition:
+    transform 0.22s,
+    box-shadow 0.22s;
+}
+.photo-credit a {
+  color: #2448ed;
+}
+footer {
+  border-top: 2px solid #131d37;
+}
+@keyframes street-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes street-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes sticker-sway {
+  0%,
+  100% {
+    transform: rotate(13deg) translateY(0);
+  }
+  50% {
+    transform: rotate(4deg) translateY(-9px);
+  }
+}
+@keyframes street-head-in {
+  from {
+    opacity: 0;
+    transform: translateY(35px) rotate(-5deg);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-2deg);
+    clip-path: inset(0);
+  }
+}
+[data-street-motion='off'] .street-ticker-track,
+[data-street-motion='off'] .street-sticker,
+[data-street-motion='off'] .street-orbit {
+  animation-play-state: paused;
+}
+[data-street-motion='off'] .hero h1 {
+  animation: none;
+}
+[data-street-motion='off'] .hero-media .hero-visual {
+  transition: none;
+  transform: rotate(2deg);
+}
+@media (min-width: 769px) {
+  .hero-player-card:hover .player-photo img {
+    filter: saturate(1.15) contrast(1.04);
+  }
+}
+@media (max-width: 1000px) {
+  .hero {
+    gap: 24px;
+  }
+  .hero h1 {
+    font-size: clamp(70px, 9vw, 100px);
+  }
+  .street-sticker {
+    width: 85px;
+    height: 85px;
+    font-size: 21px;
+    right: 0;
+    top: -25px;
+  }
+  .street-orbit {
+    font-size: 70px;
+    left: -8px;
+  }
+  .matchday-teaser h3 {
+    font-size: 12px;
+  }
+}
+@media (max-width: 768px) {
+  header {
+    height: 70px;
+  }
+  .hero {
+    padding-top: 48px;
+    gap: 45px;
+  }
+  .hero h1 {
+    font-size: clamp(80px, 15vw, 114px);
+    letter-spacing: -1px;
+  }
+  .hero-media {
+    margin-top: 10px;
+  }
+  .street-sticker {
+    right: 10px;
+    top: -23px;
+  }
+  .street-orbit {
+    bottom: 60px;
+    font-size: 70px;
+    left: -4px;
+  }
+  .street-ticker {
+    min-height: 34px;
+  }
+  .street-ticker-track > span {
+    font-size: 16px;
+  }
+  .street-motion-toggle {
+    font-size: 8px;
+    padding: 0 10px;
+  }
+  .matchday-teaser {
+    padding: 17px 14px;
+    box-shadow: 3px 3px 0 #131d37;
+  }
+  .matchday-teaser > b {
+    font-size: 40px;
+  }
+  .section-intro h2 {
+    font-size: 42px;
+  }
+  .hero-media .pitch-art {
+    box-shadow: 5px 5px 0 #2448ed;
+  }
+  .hero-player-card {
+    box-shadow: 3px 4px 0 #131d37;
+  }
+  .hero h1 > em {
+    white-space: nowrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .street-ticker-track,
+  .street-sticker,
+  .street-orbit,
+  .hero h1 {
+    animation: none !important;
+  }
+  .hero-media .hero-visual {
+    transform: rotate(2deg) !important;
+    transition: none;
+  }
+  .primary,
+  .draft-player,
+  .deal-card {
+    transition: none;
+  }
+  .street-ticker-track {
+    will-change: auto;
+  }
+}
+/* Audit panels share the same visual language, including mobile overrides. */
+.section-head h2 {
+  font-family: Stadium, Impact, sans-serif;
+  font-weight: 800;
+  font-size: 52px;
+  letter-spacing: 0.2px;
+}
+.kpis {
+  background: #e6eaff;
+  border: 1px solid #a3afe8;
+}
+.kpi > strong,
+.kpi:first-child > strong {
+  color: #2448ed;
+  font-weight: 700;
+}
+.kpi > div > span,
+.kpi p {
+  color: #535e7c;
+}
+.club-card {
+  background: #2448ed !important;
+  border: 2px solid #131d37;
+  box-shadow: 5px 5px 0 #131d37;
+}
+.club-card .panel-head h3,
+.club-card .club-identity h3,
+.club-card .club-big,
+.club-card .club-stats strong {
+  color: #fff;
+}
+.club-card .eyebrow,
+.club-card .small-muted,
+.club-card .club-identity p,
+.club-card .club-stats span,
+.club-card .club-big > span {
+  color: #dce3ff;
+}
+.club-card select {
+  background: #1836bb;
+  color: #fff;
+  border-color: #7188ff;
+}
+.club-card .corner-icon {
+  color: #ff936d;
+}
+.coverage-track {
+  background: #1734af;
+}
+.coverage-track > span {
+  background: #ff632e;
+}
+.finding-card {
+  background: #ff632e;
+  border: 2px solid #131d37;
+  color: #131d37;
+}
+.finding-card h3 {
+  font-family: Stadium, Impact, sans-serif;
+  font-weight: 800;
+  font-size: 40px;
+  letter-spacing: 0.1px;
+  line-height: 0.95;
+}
+.finding-card h3 > span {
+  color: #fffdf4;
+}
+.finding-card p,
+.finding-card button,
+.finding-card .eyebrow {
+  color: #242237;
+}
+.finding-card:after {
+  color: #131d371a;
+}
+.hero-player-card .player-photo {
+  flex: 1;
+  min-height: 0;
+  background: #e6eaff;
+}
+.hero-player-card .player-photo img {
+  object-fit: contain;
+  object-position: center bottom;
+  filter: saturate(0.9);
+}
+.photo-player-name {
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+.photo-card-footer,
+.photo-file {
+  flex-shrink: 0;
+}
+.photo-player-name > b {
+  font-family: Stadium, Impact, sans-serif;
+  font-size: 32px;
+  line-height: 0.95;
+}
+.hero-player-card .photo-card-footer {
+  margin-top: 5px;
+}
+.battle-card h3,
+.deal-card h3,
+.scout-card h3 {
+  font-family: Stadium, Impact, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+.tag.green {
+  background: #e6eaff;
+  color: #2448ed;
+  border-color: #a3afe8;
+}
+.chart-legend span + span i {
+  background: #f65a28;
+}
+.section-head .eyebrow {
+  color: #2448ed;
+}
+@media (max-width: 768px) {
+  .section-head h2 {
+    font-size: 40px;
+  }
+  .finding-card h3 {
+    font-size: 38px;
+  }
+  .hero-player-card .photo-player-name > b {
+    font-size: 25px;
+  }
+  .club-card {
+    box-shadow: 3px 3px 0 #131d37;
+  }
+}
+header {
+  position: relative;
+  z-index: 60;
+}
+@media (max-width: 800px) {
+  header {
+    height: 70px;
+  }
+  header nav {
+    top: 100%;
+    background: #f3f1e7;
+    border-bottom: 2px solid #131d37;
+    box-shadow: 0 5px 0 #2448ed;
+  }
+}

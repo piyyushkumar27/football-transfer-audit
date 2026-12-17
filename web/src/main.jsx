@@ -44,6 +44,8 @@ import {
 import './style.css';
 import './wow.css';
 import './editorial.css';
+import './street.css';
+import StreetEnergy from './StreetEnergy';
 const Matchday = lazy(() => import('./Wow'));
 const Cinema = lazy(() => import('./Wow').then((m) => ({ default: m.Cinema })));
 const SpendChart = lazy(() => import('./Charts').then((m) => ({ default: m.SpendChart })));
@@ -269,6 +271,7 @@ function App() {
           <Cinema onClose={closeCinema} />
         </Suspense>
       )}
+      <StreetEnergy />
       <main id="main">
         {error ? (
           <div className="empty">
@@ -414,12 +417,12 @@ function Overview({ data, onTab, onCinema, cinemaTrigger, cinemaOpen }) {
         <div className="hero-copy">
           <span className="eyebrow">
             <span className="status-dot" />
-            THE TRANSFER REVIEW / A PROJECT BY PIYUSH
+            THE TRANSFER AUDIT / NO HYPE. JUST FOOTBALL.
           </span>
           <h1>
-            The price of
+            BIG MONEY.
             <br />
-            <em>a promise.</em>
+            <em>BIG GAME?</em>
           </h1>
           <p>
             A fee is a fact. Value is an argument.
@@ -447,6 +450,13 @@ function Overview({ data, onTab, onCinema, cinemaTrigger, cinemaOpen }) {
           </div>
         </div>
         <div className="hero-media">
+          <span className="street-sticker" aria-hidden="true">
+            FEES ≠<br />
+            FINISHES ↗
+          </span>
+          <span className="street-orbit" aria-hidden="true">
+            ✳
+          </span>
           <HeroVisual StaticPitch={StaticPitch} suspended={cinemaOpen} />
           <PhotoDeck />
         </div>
