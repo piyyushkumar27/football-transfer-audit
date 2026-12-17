@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
+import { useInView } from 'framer-motion';
 import {
   ResponsiveContainer,
   ComposedChart,
@@ -16,6 +17,7 @@ import {
   PolarAngleAxis,
 } from 'recharts';
 import { money, shortClub, seasonLabel } from './analytics';
+import { useMotionPreferences } from './Motion';
 const tip = {
   background: '#191e19',
   border: '1px solid #394238',
@@ -34,16 +36,21 @@ function useNarrow() {
   return n;
 }
 export function SpendChart({ rows, selected }) {
+  const { reduced, compact } = useMotionPreferences();
+  const chartRef = useRef(null),
+    seen = useInView(chartRef, { once: true, amount: 0.15 });
   const narrow = useNarrow();
   const tick = { fill: '#a0a89f', fontSize: 10 };
   return (
     <div
       className="chart"
+      ref={chartRef}
       role="img"
       aria-label="Bar chart comparing known incoming transfer fees. Exact values appear in the club ranking table below."
     >
       <ResponsiveContainer width="100%" height="100%">
         <BarChart
+          key={String(seen)}
           layout={narrow ? 'vertical' : 'horizontal'}
           data={rows.slice(0, 7).map((r) => ({ ...r, label: shortClub(r.club_name) }))}
           margin={{ top: 18, right: 10, left: 0, bottom: 10 }}
@@ -99,7 +106,9 @@ export function SpendChart({ rows, selected }) {
             dataKey="spend"
             radius={narrow ? [0, 3, 3, 0] : [4, 4, 0, 0]}
             maxBarSize={narrow ? 18 : 46}
-            isAnimationActive={false}
+            isAnimationActive={!reduced && seen}
+            animationDuration={compact ? 350 : 800}
+            animationEasing="ease-out"
           >
             {rows.slice(0, 7).map((r, i) => (
               <Cell
@@ -120,14 +129,19 @@ export function SpendChart({ rows, selected }) {
   );
 }
 export function TrendChart({ rows }) {
+  const { reduced, compact } = useMotionPreferences();
+  const chartRef = useRef(null),
+    seen = useInView(chartRef, { once: true, amount: 0.15 });
   return (
     <div
       className="chart"
+      ref={chartRef}
       role="img"
       aria-label="Annual spending bars and on-pitch points line for the selected club. Exact values in the season table."
     >
       <ResponsiveContainer width="100%" height="100%">
         <ComposedChart
+          key={String(seen)}
           data={[...rows].sort((a, b) => a.season - b.season)}
           margin={{ top: 15, right: 0, left: 0, bottom: 10 }}
         >
@@ -167,7 +181,9 @@ export function TrendChart({ rows }) {
             name="Recorded fees"
             fill="#394c2a"
             radius={[3, 3, 0, 0]}
-            isAnimationActive={false}
+            isAnimationActive={!reduced && seen}
+            animationDuration={compact ? 350 : 800}
+            animationEasing="ease-out"
           />
           <Line
             yAxisId="points"
@@ -176,7 +192,9 @@ export function TrendChart({ rows }) {
             stroke="#b8ff36"
             strokeWidth={2}
             dot={false}
-            isAnimationActive={false}
+            isAnimationActive={!reduced && seen}
+            animationDuration={compact ? 350 : 800}
+            animationEasing="ease-out"
           />
         </ComposedChart>
       </ResponsiveContainer>
@@ -184,6 +202,9 @@ export function TrendChart({ rows }) {
   );
 }
 export function TwinRadar({ player, twin }) {
+  const { reduced, compact } = useMotionPreferences();
+  const chartRef = useRef(null),
+    seen = useInView(chartRef, { once: true, amount: 0.15 });
   const fields = [
     ['goals_per90', 'Goals'],
     ['assists_per90', 'Assists'],
@@ -198,11 +219,12 @@ export function TwinRadar({ player, twin }) {
   return (
     <div
       className="radar"
+      ref={chartRef}
       role="img"
       aria-label="Pair-normalized per-90 radar. Exact rates in the adjacent table. Not the cosine calculation."
     >
       <ResponsiveContainer width="100%" height="100%">
-        <RadarChart data={data}>
+        <RadarChart key={String(seen)} data={data}>
           <PolarGrid stroke="#35402f" />
           <PolarAngleAxis dataKey="stat" tick={{ fill: '#9ea995', fontSize: 11 }} />
           <Radar
@@ -210,14 +232,18 @@ export function TwinRadar({ player, twin }) {
             stroke="#b8ff36"
             fill="#b8ff36"
             fillOpacity={0.15}
-            isAnimationActive={false}
+            isAnimationActive={!reduced && seen}
+            animationDuration={compact ? 350 : 800}
+            animationEasing="ease-out"
           />
           <Radar
             dataKey="twin"
             stroke="#b9c8ff"
             fill="#b9c8ff"
             fillOpacity={0.08}
-            isAnimationActive={false}
+            isAnimationActive={!reduced && seen}
+            animationDuration={compact ? 350 : 800}
+            animationEasing="ease-out"
           />
         </RadarChart>
       </ResponsiveContainer>

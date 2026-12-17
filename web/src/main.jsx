@@ -1,5 +1,8 @@
 import React, { useState, useEffect, useMemo, lazy, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import { Reveal, AnimatedNumber, PlayerFlipCard, useMotionPreferences } from './Motion';
+import HeroVisual from './HeroVisual';
 import {
   ArrowUpRight,
   ArrowRight,
@@ -7,14 +10,12 @@ import {
   Activity,
   Search,
   ChevronDown,
-  ArrowLeft,
   ShieldCheck,
   ScanLine,
   Users,
   SlidersHorizontal,
   Info,
   Download,
-  BarChart3,
   Menu,
   X,
   ExternalLink,
@@ -81,14 +82,14 @@ function SearchBox({
     </label>
   );
 }
-function Pitch() {
+function StaticPitch({ scene, ready = false }) {
   return (
-    <div className="pitch-art" aria-hidden="true">
+    <div className="pitch-art" data-ready={ready}>
       <div className="pitch-top">
         <span>RECRUITMENT INTELLIGENCE</span>
         <ScanLine size={18} />
       </div>
-      <svg viewBox="0 0 500 330">
+      <svg viewBox="0 0 500 330" aria-hidden="true">
         <defs>
           <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
             <path d="M40 0H0V40" fill="none" stroke="#293522" strokeWidth=".5" />
@@ -126,6 +127,7 @@ function Pitch() {
           <circle r="55" fill="none" stroke="#b8ff36" strokeDasharray="2 7" />
         </g>
       </svg>
+      {scene}
       <div className="pitch-bottom">
         <span>
           <i /> SIGNAL, NOT SPECULATION.
@@ -154,6 +156,7 @@ function SectionHead({ eyebrow, title, children }) {
   );
 }
 function App() {
+  const { reduced } = useMotionPreferences();
   const [data, setData] = useState(null),
     [error, setError] = useState(''),
     [tab, setTab] = useState('overview'),
@@ -244,17 +247,26 @@ function App() {
             <p>Opening the books…</p>
           </div>
         ) : (
-          <>
-            {tab === 'overview' ? (
-              <Overview data={data} onTab={changeTab} />
-            ) : tab === 'deals' ? (
-              <Deals data={data} />
-            ) : tab === 'twins' ? (
-              <Twins />
-            ) : (
-              <January data={data} saved={saved} setSaved={setSaved} />
-            )}
-          </>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={tab}
+              className="tab-view"
+              initial={reduced ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: reduced ? 0 : -6 }}
+              transition={{ duration: reduced ? 0 : 0.16 }}
+            >
+              {tab === 'overview' ? (
+                <Overview data={data} onTab={changeTab} />
+              ) : tab === 'deals' ? (
+                <Deals data={data} />
+              ) : tab === 'twins' ? (
+                <Twins />
+              ) : (
+                <January data={data} saved={saved} setSaved={setSaved} />
+              )}
+            </motion.div>
+          </AnimatePresence>
         )}
         {method && (
           <section className="method" aria-label="About this audit">
@@ -276,27 +288,27 @@ function App() {
               analysis. This project follows the money—and makes the limitations visible.
             </p>
             <div className="method-grid">
-              <article>
+              <Reveal>
                 <b>01 / SOURCE</b>
                 <p>
                   Kaggle davidcariboo/player-scores. Transfermarkt snapshot v
                   {data?.meta.version}, updated {data?.meta.source_updated}.
                 </p>
-              </article>
-              <article>
+              </Reveal>
+              <Reveal>
                 <b>02 / METHOD</b>
                 <p>
                   Pandas quality checks → DuckDB SQL → chronological valuation ML. Train
                   2013–2023, select on 2024, evaluate on 2025.
                 </p>
-              </article>
-              <article>
+              </Reveal>
+              <Reveal>
                 <b>03 / BOUNDARIES</b>
                 <p>
                   Known nominal fees only. No wages or add-ons. Loans are unclassified. Points
                   exclude deductions. Model gaps are not proof of waste or fraud.
                 </p>
-              </article>
+              </Reveal>
             </div>
             <p className="muted">
               Contact and résumé links will be added in the portfolio phase.
@@ -382,7 +394,7 @@ function Overview({ data, onTab }) {
             <span>14 seasons</span>
           </div>
         </div>
-        <Pitch />
+        <HeroVisual StaticPitch={StaticPitch} />
       </section>
       <div className="ticker">
         <span>
@@ -413,19 +425,22 @@ function Overview({ data, onTab }) {
         <div className="kpis">
           <KPI
             label="KNOWN INCOMING FEES"
-            value={money(total, 2)}
+            value={total}
+            format={(v) => money(v, 2)}
             note="Nominal euros · excludes unknown fees"
             icon={<ArrowUpRight />}
           />
           <KPI
             label="RECORDED MOVEMENTS"
-            value={integer(movements)}
+            value={movements}
+            format={(v) => integer(Math.round(v))}
             note="Includes unclassified zero-fee moves"
             icon={<Users />}
           />
           <KPI
             label="FEES UNKNOWN"
-            value={`${((100 * unknown) / movements).toFixed(1)}%`}
+            value={(100 * unknown) / movements}
+            format={(v) => `${v.toFixed(1)}%`}
             note={`${integer(unknown)} movements · never filled with zero`}
             icon={<ScanLine />}
           />
@@ -433,17 +448,17 @@ function Overview({ data, onTab }) {
             label="SPEND × POINTS"
             value={
               season === 'all'
-                ? data.meta.pooled_correlation.toFixed(3)
-                : (data.correlations
-                    .find((r) => r.season === Number(season))
-                    ?.pearson_spend_points?.toFixed(3) ?? 'N/A')
+                ? data.meta.pooled_correlation
+                : (data.correlations.find((r) => r.season === Number(season))
+                    ?.pearson_spend_points ?? null)
             }
+            format={(v) => v.toFixed(3)}
             note="Pearson correlation · not causation"
             icon={<Activity />}
           />
         </div>
         <div className="chart-grid">
-          <article className="panel">
+          <Reveal className="panel">
             <div className="panel-head">
               <div>
                 <h3>THE BIG SPENDERS</h3>
@@ -461,8 +476,8 @@ function Overview({ data, onTab }) {
               <span className="legend-dot" />
               Recorded fees only. More spend does not mean more waste.
             </div>
-          </article>
-          <article className="panel club-card">
+          </Reveal>
+          <Reveal className="panel club-card">
             <div className="panel-head">
               <div>
                 <span className="eyebrow">CLUB REPORT CARD</span>
@@ -532,10 +547,10 @@ function Overview({ data, onTab }) {
             ) : (
               <div className="empty">No PL records for this club in the selected season.</div>
             )}
-          </article>
+          </Reveal>
         </div>
         <div className="chart-grid lower">
-          <article className="panel">
+          <Reveal className="panel">
             <div className="panel-head">
               <div>
                 <h3>DOES MONEY BUY POINTS?</h3>
@@ -586,8 +601,8 @@ function Overview({ data, onTab }) {
                 </table>
               </div>
             )}
-          </article>
-          <article className="finding-card">
+          </Reveal>
+          <Reveal className="finding-card">
             <span className="eyebrow">THE ANALYST'S TAKE / 001</span>
             <h3>
               THE BIGGEST
@@ -612,9 +627,9 @@ function Overview({ data, onTab }) {
             <span className="finding-watermark" aria-hidden="true">
               €
             </span>
-          </article>
+          </Reveal>
         </div>
-        <article className="panel ranking">
+        <Reveal className="panel ranking">
           <div className="panel-head">
             <div>
               <h3>THE CLUB LEDGER</h3>
@@ -668,7 +683,7 @@ function Overview({ data, onTab }) {
               <ChevronDown size={13} />
             </button>
           )}
-        </article>
+        </Reveal>
         <Note>
           Known fees are not total costs. Wages, add-ons, sale proceeds and inflation are
           excluded. Points are calculated from match results, without deductions. All-season
@@ -678,16 +693,16 @@ function Overview({ data, onTab }) {
     </>
   );
 }
-function KPI({ label, value, note, icon }) {
+function KPI({ label, value, format, note, icon }) {
   return (
-    <article className="kpi">
+    <Reveal className="kpi">
       <div>
         <span>{label}</span>
         {icon}
       </div>
-      <strong>{value}</strong>
+      <AnimatedNumber value={value} format={format} />
       <p>{note}</p>
-    </article>
+    </Reveal>
   );
 }
 function ChartLoading() {
@@ -713,7 +728,6 @@ function Deals({ data }) {
   const [search, setSearch] = useState(''),
     [club, setClub] = useState('all'),
     [mode, setMode] = useState('positive'),
-    [expanded, setExpanded] = useState(null),
     [limit, setLimit] = useState(18);
   const clubs = [...new Set(data.transfers.map((r) => r.to_club_name))].sort();
   const eligible = data.transfers.filter((r) => r.score_status === 'eligible_value_gap');
@@ -811,7 +825,34 @@ function Deals({ data }) {
       </div>
       <div className="deal-grid">
         {rows.slice(0, limit).map((r, i) => (
-          <article className="deal-card" key={r.record_id}>
+          <PlayerFlipCard
+            className="deal-card"
+            key={r.record_id}
+            back={
+              <>
+                <span className="eyebrow">THE INPUT AUDIT</span>
+                <h3>{r.player_name}</h3>{' '}
+                <dl className="input-details">
+                  <dt>Transfer date</dt>
+                  <dd>{r.feature_date.slice(0, 10)}</dd>
+                  <dt>Earlier valuation</dt>
+                  <dd>{r.previous_value_date?.slice(0, 10) ?? 'Missing'}</dd>
+                  <dt>Previous value</dt>
+                  <dd>{money(r.previous_value_eur, 2)}</dd>
+                  <dt>Earlier 365d minutes</dt>
+                  <dd>{integer(r.minutes_365d)}</dd>
+                  <dt>Latest appearance</dt>
+                  <dd>{r.last_appearance_date?.slice(0, 10) ?? 'Missing'}</dd>
+                  <dt>Transfer type</dt>
+                  <dd>Unknown</dd>
+                </dl>
+                <p className="small-muted">
+                  Player inputs precede the transfer day. The fee is an observed cost, not a
+                  verified advance quote.
+                </p>
+              </>
+            }
+          >
             <div className="deal-top">
               <span className="small-muted">{r.to_club_name.toUpperCase()}</span>
               <span className="rank-no">{String(i + 1).padStart(2, '0')}</span>
@@ -844,30 +885,7 @@ function Deals({ data }) {
                 {r.score_status.replaceAll('_', ' ')}
               </div>
             )}
-            <button
-              className="card-detail"
-              aria-expanded={expanded === r.record_id}
-              onClick={() => setExpanded(expanded === r.record_id ? null : r.record_id)}
-            >
-              Audit the inputs <span>{expanded === r.record_id ? '−' : '+'}</span>
-            </button>
-            {expanded === r.record_id && (
-              <dl className="input-details">
-                <dt>Transfer date</dt>
-                <dd>{r.feature_date.slice(0, 10)}</dd>
-                <dt>Earlier valuation</dt>
-                <dd>{r.previous_value_date?.slice(0, 10) ?? 'Missing'}</dd>
-                <dt>Previous value</dt>
-                <dd>{money(r.previous_value_eur, 2)}</dd>
-                <dt>Earlier 365d minutes</dt>
-                <dd>{integer(r.minutes_365d)}</dd>
-                <dt>Latest appearance</dt>
-                <dd>{r.last_appearance_date?.slice(0, 10) ?? 'Missing'}</dd>
-                <dt>Transfer type</dt>
-                <dd>Unknown</dd>
-              </dl>
-            )}
-          </article>
+          </PlayerFlipCard>
         ))}
       </div>
       {!rows.length && <Empty />}
@@ -922,7 +940,7 @@ function Twins() {
       ) : (
         <>
           <div className="twin-layout">
-            <article className="panel player-picker">
+            <Reveal className="panel player-picker">
               <div className="panel-head">
                 <h3>CHOOSE YOUR PLAYER</h3>
                 <Tag>{integer(pool.length)}</Tag>
@@ -956,7 +974,7 @@ function Twins() {
                   <p className="small-muted">Showing 30 names. Refine your search.</p>
                 )}
               </div>
-            </article>
+            </Reveal>
             <div className="twin-results">
               <div className="panel twin-feature">
                 <div>
@@ -991,7 +1009,7 @@ function Twins() {
             </div>
           </div>
           {q && twin && (
-            <article className="panel comparison">
+            <Reveal className="panel comparison">
               <div>
                 <span className="eyebrow">HEAD TO HEAD / PER 90</span>
                 <h3>
@@ -1030,7 +1048,7 @@ function Twins() {
               <Suspense fallback={<ChartLoading />}>
                 <TwinRadar player={q} twin={twin} />
               </Suspense>
-            </article>
+            </Reveal>
           )}
           <Note>
             This is attacking/disciplinary resemblance, not a complete style twin. No passing,
@@ -1152,7 +1170,7 @@ function January({ data, saved, setSaved }) {
           </div>
           <div className="january-cards">
             {rows.slice(0, limit).map((p, i) => (
-              <article className="scout-card" key={p.player_id}>
+              <Reveal className="scout-card" key={p.player_id}>
                 <div className="scout-top">
                   <span className="rank-no">{String(i + 1).padStart(2, '0')}</span>
                   <button
@@ -1192,7 +1210,7 @@ function January({ data, saved, setSaved }) {
                   {money(p.model_uplift_eur, 2)}
                   <span>MODEL UPLIFT · NOT SAVINGS</span>
                 </div>
-              </article>
+              </Reveal>
             ))}
           </div>
           {!rows.length && <Empty />}
@@ -1220,4 +1238,8 @@ function Empty() {
     </div>
   );
 }
-createRoot(document.getElementById('root')).render(<App />);
+createRoot(document.getElementById('root')).render(
+  <MotionConfig reducedMotion="user">
+    <App />
+  </MotionConfig>,
+);

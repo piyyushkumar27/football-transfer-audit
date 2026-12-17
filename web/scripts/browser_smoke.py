@@ -88,5 +88,5 @@ with sync_playwright() as p:
         context.close()
     check('No uncaught browser JavaScript errors',not errors)
     browser.close()
-(ROOT/'reports/phase5/browser_qa.json').write_text(json.dumps({'base_url':BASE,'checks_passed':checks,'page_errors':errors},indent=2))
+Path(os.environ.get('QA_REPORT',str(ROOT/'reports/phase5/browser_qa.json'))).write_text(json.dumps({'base_url':BASE,'checks_passed':checks,'page_errors':errors},indent=2))
 print(json.dumps({'passed':len(checks),'errors':errors},indent=2))

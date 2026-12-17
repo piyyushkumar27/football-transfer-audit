@@ -5,9 +5,9 @@ Question: which Premier League club used its transfer budget least effectively?
 No answer is claimed yet. Spending is not the same as waste.
 
 ## Status
-Phases 1–5 complete: pandas cleaning, DuckDB analysis, chronological valuation ML,
-pre-transfer-information value gaps, cosine twins, and the React + Recharts dashboard.
-3D, animation, wow features and deployment are deliberately not started.
+Phases 1–6 complete: pandas cleaning, DuckDB analysis, chronological valuation ML,
+pre-transfer-information value gaps, cosine twins, React dashboard, 3D and animation.
+Wow features and deployment are deliberately not started.
 
 ## Laptop setup
 Install Python 3.11/3.12 and Git. Unzip this project and open a terminal in its folder.
@@ -236,7 +236,7 @@ January registration or transfer availability.
 
 Frontend source: `web/src/main.jsx` (views), `Charts.jsx` (lazy-loaded charts),
 `analytics.js` (testable calculations) and `style.css` (responsive sports-brand design).
-No React Three Fiber or Framer Motion is installed yet: that is Phase 6.
+React Three Fiber, drei and Framer Motion are now integrated in Phase 6 (see below).
 
 ### QA
 - 22 Python tests and 6 Node tests passed.
@@ -261,3 +261,43 @@ Raw originals are now losslessly XZ-compressed to reduce workspace size. Each fi
 uncompressed SHA-256 was verified against the original Phase 1 manifest before the
 gzip copy was removed. Cleaning accepts either format and rejects duplicate tables.
 No source records or computed results were changed by recompression.
+
+## Phase 6: 3D and animation
+The same frontend commands launch the upgraded interface. The hero now has a
+procedural 3D football with a glowing ring, pointer rotation and native left/right,
+reset, pause and 3D-off buttons. No external model or HDR asset is downloaded.
+
+`HeroVisual.jsx` lazy-loads `FootballScene.jsx` only for eligible visible scenes.
+`footballGeometry.js` constructs 12 curved pentagons and 20 hexagons from a truncated
+icosahedron. React Three Fiber renders the scene; drei supplies the floor grid.
+
+Framer Motion handles scroll reveals, tab/filter layout transitions, count-up KPI
+values and player-card flips to their input audit. Recharts animates on entry and
+updates. Flip controls support keyboard focus transfer and Escape. Final KPI values
+are accessible independently of the visual tween.
+
+### Motion/performance policy
+- Phones/tablets start static. Optional 3D is DPR 1, lower geometry detail, demand-only
+  rendering and no automatic float/spin. The canvas blocks touch scrolling only
+  within the intentionally enabled interactive scene.
+- Desktop caps DPR at 1.5. Continuous rendering stops when paused, offscreen or hidden.
+- Reduced-motion mode stays static, skips animation and does not request the scene
+  chunk. No-WebGL and lost-context cases retain the SVG hero and functioning audit.
+- Disable 3D to unmount the canvas. No heavy bloom, physics or network-loaded assets.
+- Build warns that the lazy 3D chunk is ~939 KB minified (~252 KB gzip). Main JS is
+  ~149 KB gzip, charts ~140 KB gzip. No real-device performance score is claimed.
+
+Validation: 22 Python tests, 11 frontend tests, 17 core browser checks and 22 dedicated
+motion checks passed. Detailed checklist and caveats: `reports/phase6/phase6_delivery.md`.
+
+```bash
+# Production preview, web directory
+npm run build
+npm run preview -- --port 5173
+
+# Optional browser QA, another terminal at project root
+python web/scripts/motion_smoke.py
+```
+Screenshots are generated under ignored `web/test-results/`. The portable Phase 6 ZIP
+includes frontend source, static data and the lockfile; dependencies/build output
+are regenerated with npm ci / npm run build. No Phase 7 wow feature is implemented yet.
