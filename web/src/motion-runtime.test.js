@@ -80,6 +80,15 @@ test('shared motion token file defines the duration, easing and distance primiti
   for (const token of [
     '--motion-duration-fast',
     '--motion-duration-base',
+    '--motion-duration-hover',
+    '--motion-duration-press',
+    '--motion-duration-card-hover',
+    '--motion-duration-hero',
+    '--motion-duration-page',
+    '--motion-duration-scroll',
+    '--motion-duration-loading',
+    '--motion-stagger-subhead',
+    '--motion-stagger-cta',
     '--motion-duration-reveal',
     '--motion-duration-count',
     '--motion-duration-flip',
@@ -88,9 +97,33 @@ test('shared motion token file defines the duration, easing and distance primiti
     '--motion-duration-scene',
     '--motion-ease-standard',
     '--motion-ease-emphasized',
+    '--motion-ease-out',
+    '--motion-ease-in-out',
     '--motion-distance-reveal',
     '--motion-distance-tab',
+    '--motion-distance-hero',
+    '--motion-distance-scroll',
+    '--motion-distance-scroll-x',
+    '--motion-distance-page',
   ]) {
     assert.match(css, new RegExp(`${token}:`));
   }
+});
+
+test('Animation v2 styles keep requested interaction and scroll motion contracts', () => {
+  const css = readFileSync(new URL('./animation-v2.css', import.meta.url), 'utf8');
+  for (const contract of [
+    'translateY(-5px)',
+    'scale(1.03)',
+    'scale(0.98)',
+    'loading-dot-pulse',
+    'animation-delay: 200ms',
+    'prefers-reduced-motion: reduce',
+  ]) {
+    assert.ok(css.includes(contract), `missing animation contract: ${contract}`);
+  }
+  const runtime = readFileSync(new URL('./Motion.jsx', import.meta.url), 'utf8');
+  assert.match(runtime, /viewport=\{\{ once: true, amount: 0\.1 \}\}/);
+  assert.match(runtime, /motion-distance-scroll-x/);
+  assert.match(runtime, /motion-duration-scroll/);
 });

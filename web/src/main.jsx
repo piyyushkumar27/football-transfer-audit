@@ -15,6 +15,8 @@ import {
   PlayerFlipCard,
   useMotionPreferences,
   motionDuration,
+  motionEasing,
+  motionLength,
   EffectsModeProvider,
 } from './Motion';
 import HeroVisual from './HeroVisual';
@@ -59,6 +61,7 @@ import './vibrant-findings.css';
 import './vibrant-methodology.css';
 import './vibrant-app.css';
 import './clean-theme.css';
+import './animation-v2.css';
 import StreetEnergy from './StreetEnergy';
 const Matchday = lazy(() => import('./Wow'));
 const Cinema = lazy(() => import('./Wow').then((m) => ({ default: m.Cinema })));
@@ -209,7 +212,7 @@ function MotionToggle() {
   );
 }
 function App() {
-  const { reduced } = useMotionPreferences();
+  const { reduced, compact } = useMotionPreferences();
   const [data, setData] = useState(null),
     [error, setError] = useState(''),
     [tab, setTab] = useState(() =>
@@ -321,8 +324,12 @@ function App() {
             <button onClick={() => window.location.reload()}>Retry</button>
           </div>
         ) : !data ? (
-          <div className="loading">
-            <Activity />
+          <div className="loading" role="status" aria-label="Opening the books">
+            <span className="loading-dots" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
             <p>Opening the books…</p>
           </div>
         ) : (
@@ -330,11 +337,21 @@ function App() {
             <motion.div
               key={tab}
               className="tab-view"
-              initial={reduced ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: reduced ? 0 : -6 }}
+              initial={
+                reduced || compact
+                  ? false
+                  : { opacity: 0, x: motionLength('--motion-distance-page', 20) }
+              }
+              animate={{ opacity: 1, x: 0 }}
+              exit={
+                reduced || compact
+                  ? { opacity: 0 }
+                  : { opacity: 0, x: -motionLength('--motion-distance-page', 20) }
+              }
               transition={{
-                duration: reduced ? 0 : motionDuration('--motion-duration-fast', 0.16),
+                duration:
+                  reduced || compact ? 0 : motionDuration('--motion-duration-page', 0.35),
+                ease: motionEasing('--motion-ease-in-out', 'cubic-bezier(0.42, 0, 0.58, 1)'),
               }}
             >
               {tab === 'methodology' ? (
@@ -632,6 +649,10 @@ function Overview({ data, onTab, onMethod, onCinema, cinemaTrigger, cinemaOpen }
     [club, setClub] = useState('631'),
     [detail, setDetail] = useState(false),
     [ledgerAll, setLedgerAll] = useState(false);
+  const { reduced, compact } = useMotionPreferences();
+  const heroDuration = motionDuration('--motion-duration-hero', 0.6);
+  const heroEase = motionEasing('--motion-ease-out', 'cubic-bezier(0, 0, 0.2, 1)');
+  const heroOffset = motionLength('--motion-distance-hero', 20);
   const clubs = useMemo(() => aggregateClubs(data.clubSeasons), [data]);
   const filtered = data.clubSeasons.filter(
     (r) => season === 'all' || r.season === Number(season),
@@ -660,25 +681,47 @@ function Overview({ data, onTab, onMethod, onCinema, cinemaTrigger, cinemaOpen }
             <span className="status-dot" />
             THE TRANSFER AUDIT / NO HYPE. JUST FOOTBALL.
           </span>
-          <h1 className="hero-question">
+          <motion.h1
+            className="hero-question"
+            initial={reduced || compact ? false : { opacity: 0, y: heroOffset }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reduced || compact ? 0 : heroDuration, ease: heroEase }}
+          >
             <span>Where did Premier</span>
             <span>League transfer</span>
             <span>money go, and</span>
             <em>what did it buy?</em>
-          </h1>
-          <p>
+          </motion.h1>
+          <motion.p
+            initial={reduced || compact ? false : { opacity: 0, y: heroOffset }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: reduced || compact ? 0 : heroDuration,
+              delay: reduced || compact ? 0 : motionDuration('--motion-stagger-subhead', 0.2),
+              ease: heroEase,
+            }}
+          >
             A fee is a fact. Value is an argument.
             <br />
             Fourteen seasons. Real fees. A closer look at the game.
-          </p>
-          <div className="hero-actions">
+          </motion.p>
+          <motion.div
+            className="hero-actions"
+            initial={reduced || compact ? false : { opacity: 0, y: heroOffset }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: reduced || compact ? 0 : heroDuration,
+              delay: reduced || compact ? 0 : motionDuration('--motion-stagger-cta', 0.5),
+              ease: heroEase,
+            }}
+          >
             <a className="primary" href="#club-audit">
               Follow the money <ArrowDownRight size={18} />
             </a>
             <button className="text-link" onClick={() => onTab('deals')}>
               Explore value gaps <ArrowUpRight size={16} />
             </button>
-          </div>
+          </motion.div>
           <button className="cinema-launch" ref={cinemaTrigger} onClick={onCinema}>
             <span>▶</span>Play the matchday intro · skippable
           </button>
@@ -827,7 +870,7 @@ function Overview({ data, onTab, onMethod, onCinema, cinemaTrigger, cinemaOpen }
           />
         </div>
         <div className="chart-grid">
-          <Reveal className="panel">
+          <Reveal className="panel" direction="left">
             <div className="panel-head">
               <div>
                 <h3>THE BIG SPENDERS</h3>
@@ -846,7 +889,7 @@ function Overview({ data, onTab, onMethod, onCinema, cinemaTrigger, cinemaOpen }
               Recorded fees only. More spend does not mean more waste.
             </div>
           </Reveal>
-          <Reveal className="panel club-card">
+          <Reveal className="panel club-card" direction="right">
             <div className="panel-head">
               <div>
                 <span className="eyebrow">CLUB REPORT CARD</span>
@@ -919,7 +962,7 @@ function Overview({ data, onTab, onMethod, onCinema, cinemaTrigger, cinemaOpen }
           </Reveal>
         </div>
         <div className="chart-grid lower">
-          <Reveal className="panel">
+          <Reveal className="panel" direction="left">
             <div className="panel-head">
               <div>
                 <h3>DOES MONEY BUY POINTS?</h3>

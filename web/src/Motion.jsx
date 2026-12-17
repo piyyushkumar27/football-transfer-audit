@@ -145,25 +145,28 @@ export function useMotionPreferences() {
     setEffectsMode: effects.setMode,
   };
 }
-export function Reveal({ children, className = '', ...props }) {
+export function Reveal({ children, className = '', direction = 'center', ...props }) {
   const { reduced, compact } = useMotionPreferences();
-  const revealDuration = motionDuration('--motion-duration-reveal', 0.42);
-  const revealDistance = motionLength('--motion-distance-reveal', 16);
-  const standardEase = motionEasing(
-    '--motion-ease-standard',
-    'cubic-bezier(0.2, 0.7, 0.2, 1)',
-  );
+  const distanceY = motionLength('--motion-distance-scroll', 20);
+  const distanceX = motionLength('--motion-distance-scroll-x', 30);
+  const easing = motionEasing('--motion-ease-out', 'cubic-bezier(0, 0, 0.2, 1)');
+  const offset =
+    direction === 'left'
+      ? { opacity: 0, x: -distanceX }
+      : direction === 'right'
+        ? { opacity: 0, x: distanceX }
+        : { opacity: 0, y: distanceY };
   return (
     <motion.article
       {...props}
       className={className}
       layout={reduced || compact ? false : 'position'}
-      initial={reduced ? false : { opacity: 0, y: revealDistance }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.04 }}
+      initial={reduced || compact ? false : offset}
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
       transition={{
-        duration: reduced ? 0 : revealDuration,
-        ease: standardEase,
+        duration: reduced || compact ? 0 : motionDuration('--motion-duration-scroll', 0.6),
+        ease: easing,
         layout: { duration: motionDuration('--motion-duration-base', 0.24) },
       }}
     >

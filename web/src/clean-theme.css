@@ -425,3 +425,39 @@ footer .motion-toggle:disabled {
 [data-effects-mode='off'] .street-orbit {
   display: none !important;
 }
+.story-pitch {
+  background: repeating-linear-gradient(0deg, #eef0f3 0 45px, #e5e8ed 45px 90px);
+  border-color: #c8cdd5;
+  box-shadow: 0 4px 18px rgb(32 36 43 / 8%);
+}
+.story-pitch::before,
+.story-pitch > i {
+  border-color: #c8cdd5;
+}
+.story-pitch > b {
+  color: var(--v-cobalt);
+}
+.story-pitch > span {
+  color: #454b55;
+}
+.story-chapter {
+  position: relative;
+}
+.story-chapter::before {
+  position: absolute;
+  top: 24%;
+  left: 0;
+  width: 3px;
+  height: 0;
+  background: var(--v-cobalt);
+  content: '';
+  transition: height var(--motion-duration-fast) var(--motion-ease-standard);
+}
+.story-chapter[data-scroll-active='true']::before {
+  height: 52%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-chapter::before {
+    transition: none;
+  }
+}

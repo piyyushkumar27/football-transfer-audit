@@ -8,7 +8,14 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import { motion, AnimatePresence, useInView, useScroll, useTransform } from 'framer-motion';
+import {
+  motion,
+  AnimatePresence,
+  useInView,
+  useMotionValueEvent,
+  useScroll,
+  useTransform,
+} from 'framer-motion';
 import { ArrowUpRight, ArrowRight, Check, Download, Share2, X, RotateCcw } from 'lucide-react';
 import {
   money,
@@ -985,10 +992,15 @@ function Galaxy() {
 }
 function Story({ data }) {
   const ref = useRef(),
-    { reduced } = useMotionPreferences();
+    { reduced, compact } = useMotionPreferences();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const rotate = useTransform(scrollYProgress, [0, 1], [48, -12]),
-    zoom = useTransform(scrollYProgress, [0, 1], [0.8, 1.45]);
+  const [activeChapter, setActiveChapter] = useState(0);
+  useMotionValueEvent(scrollYProgress, 'change', (value) => {
+    const next = Math.min(2, Math.floor(value * 3));
+    setActiveChapter((current) => (current === next ? current : next));
+  });
+  const rotate = useTransform(scrollYProgress, [0, 1], [6, -2]),
+    zoom = useTransform(scrollYProgress, [0, 1], [0.99, 1.02]);
   const leader = aggregateClubs(data.clubSeasons)[0];
   const facts = [
     [
@@ -1015,7 +1027,7 @@ function Story({ data }) {
       <div className="story-sticky" aria-hidden="true">
         <motion.div
           className="story-pitch"
-          style={reduced ? {} : { rotateX: rotate, scale: zoom }}
+          style={reduced || compact ? {} : { rotateX: rotate, scale: zoom }}
         >
           <i />
           <b>
@@ -1027,13 +1039,17 @@ function Story({ data }) {
         </motion.div>
       </div>
       <div className="story-chapters">
-        {facts.map(([n, title, stat, body]) => (
-          <Reveal className="story-chapter" key={n}>
+        {facts.map(([n, title, stat, body], index) => (
+          <article
+            className="story-chapter"
+            key={n}
+            data-scroll-active={activeChapter === index ? 'true' : 'false'}
+          >
             <span className="eyebrow">THE AUDIT / CHAPTER {n}</span>
             <h2>{title}</h2>
             <strong>{stat}</strong>
             <p>{body}</p>
-          </Reveal>
+          </article>
         ))}
       </div>
     </section>
