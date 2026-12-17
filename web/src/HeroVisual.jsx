@@ -145,6 +145,9 @@ export default function HeroVisual({ StaticPitch, suspended = false }) {
               <button aria-label="Reset football rotation" onClick={() => issue('reset')}>
                 Reset
               </button>
+              <button aria-label="Kick the football" onClick={() => issue('kick')}>
+                Kick off ↗
+              </button>
               {!compact && (
                 <button aria-pressed={paused} onClick={() => setPaused(!paused)}>
                   {paused ? 'Resume motion' : 'Pause motion'}

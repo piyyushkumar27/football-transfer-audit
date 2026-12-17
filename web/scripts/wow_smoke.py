@@ -51,4 +51,4 @@ with sync_playwright() as p:
  b.close()
  b=p.chromium.launch(headless=True,args=['--disable-webgl']);q=b.new_page();q.on('pageerror',lambda e:errors.append(str(e)));q.goto(BASE);q.get_by_role('button',name='Matchday',exact=True).click();experience(q,'Transfer galaxy');expect(q.locator('.galaxy-viewport')).to_have_attribute('data-galaxy','2d');q.get_by_role('button',name='Enter 3D galaxy').click();expect(q.locator('.wow-hint').filter(has_text='WebGL unavailable')).to_be_visible();expect(q.locator('.galaxy-viewport canvas')).to_have_count(0);check('No-WebGL galaxy degrades to the exact route map and table');b.close()
 check('No uncaught exceptions in wow-feature flows',not errors)
-(ROOT/'reports/phase7/wow_qa.json').write_text(json.dumps({'checks_passed':checks,'errors':errors,'base_url':BASE},indent=2));print(json.dumps({'passed':len(checks),'errors':errors},indent=2))
+Path(os.environ.get('QA_REPORT',str(ROOT/'reports/phase7/wow_qa.json'))).write_text(json.dumps({'checks_passed':checks,'errors':errors,'base_url':BASE},indent=2));print(json.dumps({'passed':len(checks),'errors':errors},indent=2))

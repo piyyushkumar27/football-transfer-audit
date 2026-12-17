@@ -30,6 +30,7 @@ import {
 } from './analytics';
 import { Reveal, useMotionPreferences } from './Motion';
 import { portfolio } from './portfolio';
+import { PlayerPhoto } from './PlayerPhotos';
 import {
   BUDGET,
   gradeSquad,
@@ -133,7 +134,7 @@ export function Confetti({ active }) {
           transition={{ duration: 2.2 + (i % 4) * 0.2, ease: 'easeIn', delay: (i % 6) * 0.05 }}
           style={{
             left: `${(i * 29) % 100}%`,
-            background: i % 3 === 0 ? '#f0f5e7' : '#b8ff36',
+            background: i % 3 === 0 ? '#f0f5e7' : '#dd5738',
           }}
         />
       ))}
@@ -153,42 +154,42 @@ async function resultImage(picks, pool, result) {
   c.width = 1200;
   c.height = 900;
   const x = c.getContext('2d');
-  x.fillStyle = '#0b100c';
+  x.fillStyle = '#f4f0e8';
   x.fillRect(0, 0, 1200, 900);
-  x.strokeStyle = '#37482b';
+  x.strokeStyle = '#ded8ce';
   for (let i = 0; i < 1200; i += 50) {
     x.beginPath();
     x.moveTo(i, 0);
     x.lineTo(i, 900);
     x.stroke();
   }
-  x.fillStyle = '#b8ff36';
+  x.fillStyle = '#dd5738';
   x.fillRect(55, 55, 12, 52);
   x.font = 'bold 24px Arial';
   x.fillText('TRANSFER AUDIT / THE DIRECTOR', 87, 90);
   x.font = 'bold 98px Arial';
   x.fillText(result.grade.toUpperCase(), 55, 225, 1090);
-  x.fillStyle = '#e8efdf';
+  x.fillStyle = '#203848';
   x.font = '28px Arial';
   x.fillText(`€100M CHALLENGE   /   ${money(result.cost, 2)} PROPOSED FEES`, 55, 285);
   picks.forEach((p, i) => {
     const r = pool.find((r) => r.player_id === p.id);
-    x.fillStyle = '#172411';
+    x.fillStyle = '#e6e0d5';
     x.fillRect(55, 335 + i * 105, 1090, 85);
-    x.fillStyle = '#e8efdf';
+    x.fillStyle = '#203848';
     x.font = 'bold 30px Arial';
     x.fillText(r.player_name, 80, 390 + i * 105, 740);
-    x.fillStyle = '#b8ff36';
+    x.fillStyle = '#dd5738';
     x.fillText(money(p.offer, 2), 930, 390 + i * 105);
   });
   x.font = '24px Arial';
-  x.fillStyle = '#b8ff36';
+  x.fillStyle = '#dd5738';
   x.fillText(
     `MODEL VALUE ${money(result.value, 2)}  /  VALUE GAP ${result.score.toFixed(1)}`,
     55,
     720,
   );
-  x.fillStyle = '#94a588';
+  x.fillStyle = '#6c7478';
   x.font = '20px Arial';
   x.fillText(
     'Historical January 2025. Proposed fees, not asking prices. Heuristic grade.',
@@ -306,7 +307,7 @@ function Director({ data }) {
                   ])
                 }
               >
-                <span className="draft-initial">{p.player_name.charAt(0)}</span>
+                <PlayerPhoto id={p.player_id} name={p.player_name} className="draft-initial" />
                 <span>
                   <b>{p.player_name}</b>
                   <small>Earlier estimate {money(p.previous_value_eur, 2)}</small>
@@ -685,9 +686,7 @@ function Battle() {
             animate={{ rotateY: reduced ? 0 : i === 0 ? 12 : -12 }}
           >
             <span className="eyebrow">{i === 0 ? 'REFERENCE' : 'CHALLENGER'} / JAN 2025</span>
-            <div className="jersey" aria-hidden="true">
-              {p.player_name.charAt(0)}
-            </div>
+            <PlayerPhoto id={p.player_id} name={p.player_name} className="battle-portrait" />
             <h3>{p.player_name}</h3>
             <p>{integer(p.minutes_365d)} observed minutes</p>
             <div>
@@ -712,21 +711,21 @@ function Battle() {
                 key={k}
                 points={`150,${140 - 95 * k} ${150 + 95 * k},140 150,${140 + 95 * k} ${150 - 95 * k},140`}
                 fill="none"
-                stroke="#3b4d2f"
+                stroke="#c2c9ca"
               />
             ))}
             <motion.polygon
               animate={{ points: points(a) }}
               transition={{ duration: reduced ? 0 : 0.65 }}
-              fill="#b8ff3633"
-              stroke="#b8ff36"
+              fill="#dd573833"
+              stroke="#dd5738"
               strokeWidth="2"
             />
             <motion.polygon
               animate={{ points: points(b) }}
               transition={{ duration: reduced ? 0 : 0.65 }}
-              fill="#a4b9ff22"
-              stroke="#a4b9ff"
+              fill="#5a85a422"
+              stroke="#5a85a4"
               strokeWidth="2"
             />
             <text x="150" y="24" textAnchor="middle">
@@ -935,7 +934,7 @@ function Galaxy() {
                   <path
                     key={i}
                     d={`M${a} Q300,100 ${b}`}
-                    stroke={f.to === current || f.from === current ? '#b8ff36' : '#33452c'}
+                    stroke={f.to === current || f.from === current ? '#dd5738' : '#bac8cc'}
                     strokeWidth={f.to === current ? 1.5 : 0.6}
                     fill="none"
                   />
@@ -961,10 +960,10 @@ function Galaxy() {
                     cx={x}
                     cy={y}
                     r={n.id === 0 ? 15 : 12 + Math.sqrt(n.known_fees_eur / 1e8) * 3}
-                    fill={n.id === current ? '#b8ff36' : '#344c2d'}
-                    stroke="#9bbd79"
+                    fill={n.id === current ? '#dd5738' : '#6c8a9a'}
+                    stroke="#d99d84"
                   />
-                  <text x={x} y={y + 33} textAnchor="middle" fill="#aabb9c" fontSize="9">
+                  <text x={x} y={y + 33} textAnchor="middle" fill="#3a5262" fontSize="9">
                     {shortClub(n.name)}
                   </text>
                 </g>

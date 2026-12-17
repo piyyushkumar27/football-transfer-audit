@@ -19,10 +19,10 @@ import {
 import { money, shortClub, seasonLabel } from './analytics';
 import { useMotionPreferences } from './Motion';
 const tip = {
-  background: '#191e19',
-  border: '1px solid #394238',
+  background: '#fffdf7',
+  border: '1px solid #d4d0c6',
   borderRadius: 8,
-  color: '#fff',
+  color: '#203848',
   fontSize: 12,
 };
 function useNarrow() {
@@ -40,7 +40,7 @@ export function SpendChart({ rows, selected }) {
   const chartRef = useRef(null),
     seen = useInView(chartRef, { once: true, amount: 0.15 });
   const narrow = useNarrow();
-  const tick = { fill: '#a0a89f', fontSize: 10 };
+  const tick = { fill: '#66727b', fontSize: 10 };
   return (
     <div
       className="chart"
@@ -58,7 +58,7 @@ export function SpendChart({ rows, selected }) {
           <CartesianGrid
             vertical={narrow}
             horizontal={!narrow}
-            stroke="#242b24"
+            stroke="#dcd7ce"
             strokeDasharray="3 5"
           />
           {narrow ? (
@@ -115,10 +115,10 @@ export function SpendChart({ rows, selected }) {
                 key={r.club_id}
                 fill={
                   String(r.club_id) === String(selected)
-                    ? '#b8ff36'
+                    ? '#dd5738'
                     : i === 0
-                      ? '#739a39'
-                      : '#35462a'
+                      ? '#304f66'
+                      : '#7990a0'
                 }
               />
             ))}
@@ -145,18 +145,18 @@ export function TrendChart({ rows }) {
           data={[...rows].sort((a, b) => a.season - b.season)}
           margin={{ top: 15, right: 0, left: 0, bottom: 10 }}
         >
-          <CartesianGrid stroke="#242b24" vertical={false} />
+          <CartesianGrid stroke="#dcd7ce" vertical={false} />
           <XAxis
             dataKey="season"
             tickFormatter={(n) => String(n).slice(2)}
-            tick={{ fill: '#899485', fontSize: 11 }}
+            tick={{ fill: '#66727b', fontSize: 11 }}
             axisLine={false}
             tickLine={false}
           />
           <YAxis
             yAxisId="spend"
             tickFormatter={(n) => money(n, 0)}
-            tick={{ fill: '#899485', fontSize: 10 }}
+            tick={{ fill: '#66727b', fontSize: 10 }}
             axisLine={false}
             tickLine={false}
             width={52}
@@ -165,7 +165,7 @@ export function TrendChart({ rows }) {
             yAxisId="points"
             orientation="right"
             domain={[0, 114]}
-            tick={{ fill: '#899485', fontSize: 10 }}
+            tick={{ fill: '#66727b', fontSize: 10 }}
             axisLine={false}
             tickLine={false}
             width={28}
@@ -179,7 +179,7 @@ export function TrendChart({ rows }) {
             yAxisId="spend"
             dataKey="known_recorded_spend_eur"
             name="Recorded fees"
-            fill="#394c2a"
+            fill="#b6c2c8"
             radius={[3, 3, 0, 0]}
             isAnimationActive={!reduced && seen}
             animationDuration={compact ? 350 : 800}
@@ -189,7 +189,7 @@ export function TrendChart({ rows }) {
             yAxisId="points"
             dataKey="on_pitch_points"
             name="On-pitch points"
-            stroke="#b8ff36"
+            stroke="#dd5738"
             strokeWidth={2}
             dot={false}
             isAnimationActive={!reduced && seen}
@@ -225,12 +225,12 @@ export function TwinRadar({ player, twin }) {
     >
       <ResponsiveContainer width="100%" height="100%">
         <RadarChart key={String(seen)} data={data}>
-          <PolarGrid stroke="#35402f" />
-          <PolarAngleAxis dataKey="stat" tick={{ fill: '#9ea995', fontSize: 11 }} />
+          <PolarGrid stroke="#d2d1c8" />
+          <PolarAngleAxis dataKey="stat" tick={{ fill: '#66727b', fontSize: 11 }} />
           <Radar
             dataKey="player"
-            stroke="#b8ff36"
-            fill="#b8ff36"
+            stroke="#dd5738"
+            fill="#dd5738"
             fillOpacity={0.15}
             isAnimationActive={!reduced && seen}
             animationDuration={compact ? 350 : 800}
@@ -238,8 +238,8 @@ export function TwinRadar({ player, twin }) {
           />
           <Radar
             dataKey="twin"
-            stroke="#b9c8ff"
-            fill="#b9c8ff"
+            stroke="#6a91ad"
+            fill="#6a91ad"
             fillOpacity={0.08}
             isAnimationActive={!reduced && seen}
             animationDuration={compact ? 350 : 800}

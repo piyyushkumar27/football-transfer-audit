@@ -1,11 +1,13 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Grid, Stars } from '@react-three/drei';
+import { Stars } from '@react-three/drei';
+import Ground from './Ground';
 import * as THREE from 'three';
 import { footballPanels, curvedPanel } from './footballGeometry';
 function Ball({ policy, command }) {
   const group = useRef(),
     drag = useRef(null),
+    kick = useRef(null),
     offset = useRef([0, 0]),
     { invalidate, gl } = useThree();
   const panels = useMemo(() => footballPanels(), []);
@@ -44,12 +46,29 @@ function Ball({ policy, command }) {
     if (!group.current || !command) return;
     if (command.type === 'reset') {
       offset.current = [0, 0];
+      kick.current = null;
+      group.current.position.set(0, 0.25, 0);
+    } else if (command.type === 'kick') {
+      kick.current = performance.now();
     } else offset.current[1] += command.type === 'left' ? -0.4 : 0.4;
     group.current.rotation.set(...offset.current, 0);
     invalidate();
   }, [command, invalidate]);
   useFrame(({ clock }, delta) => {
     if (!group.current) return;
+    if (kick.current !== null) {
+      const t = Math.min(1, (performance.now() - kick.current) / 1200);
+      group.current.position.y = 0.25 + Math.sin(Math.PI * t) * 1.1;
+      group.current.position.z = Math.sin(Math.PI * t) * 1.4;
+      group.current.rotation.x = offset.current[0] + t * Math.PI * 2;
+      if (t < 1) invalidate();
+      else {
+        kick.current = null;
+        group.current.position.z = 0;
+        group.current.rotation.x = offset.current[0];
+      }
+      return;
+    }
     if (policy.float) {
       group.current.position.y = 0.25 + Math.sin(clock.elapsedTime * 0.8) * 0.13;
       if (!drag.current) {
@@ -100,44 +119,6 @@ function Ball({ policy, command }) {
     </group>
   );
 }
-function StadiumRig({ compact }) {
-  return (
-    <group>
-      {!compact && <Stars radius={20} depth={8} count={180} factor={1.3} fade speed={0} />}
-      {[0, 1, 2].map((i) => (
-        <mesh key={i} rotation={[Math.PI / 2, 0, 0]} position={[0, -1.3 + i * 0.18, -0.8]}>
-          <torusGeometry args={[3.3 + i * 0.35, 0.065, 6, 64]} />
-          <meshStandardMaterial color="#233323" metalness={0.4} roughness={0.8} />
-        </mesh>
-      ))}
-      {[-1, 1].map((side) => (
-        <group key={side} position={[side * 3, 0, -2.2]}>
-          <mesh position={[0, 0.1, 0]}>
-            <cylinderGeometry args={[0.025, 0.06, 3.1, 6]} />
-            <meshStandardMaterial color="#4a5a42" />
-          </mesh>
-          <mesh position={[0, 1.7, 0]} rotation={[0.35, -side * 0.35, 0]}>
-            <boxGeometry args={[0.8, 0.2, 0.1]} />
-            <meshBasicMaterial color="#ecffd2" />
-          </mesh>
-          {!compact && (
-            <mesh position={[-side * 0.65, 0.1, 0.15]} rotation={[0, 0, -side * 0.4]}>
-              <coneGeometry args={[1.2, 3.4, 24, 1, true]} />
-              <meshBasicMaterial
-                color="#d6ffb0"
-                transparent
-                opacity={0.035}
-                depthWrite={false}
-                blending={THREE.AdditiveBlending}
-                side={THREE.DoubleSide}
-              />
-            </mesh>
-          )}
-        </group>
-      ))}
-    </group>
-  );
-}
 function Stage({ policy, command, onReady, onLost }) {
   const { gl } = useThree();
   useEffect(() => {
@@ -154,45 +135,19 @@ function Stage({ policy, command, onReady, onLost }) {
     <>
       <ambientLight intensity={1.3} />
       <directionalLight position={[3, 5, 4]} intensity={3.3} color="#eef6df" />
-      <pointLight position={[-3, 0.6, -2]} intensity={12} color="#aaff3c" />
-      <StadiumRig compact={policy.segments === 24} />
+      <pointLight position={[-3, 0.6, -2]} intensity={12} color="#abc9ec" />
       <Ball policy={policy} command={command} />
-      <group position={[0, -1.35, 0]}>
-        <mesh rotation={[-Math.PI / 2, 0, 0]}>
-          <circleGeometry args={[2.15, 64]} />
-          <meshBasicMaterial color="#14220d" transparent opacity={0.85} />
-        </mesh>
-        {[0, 0.025, 0.07].map((x, i) => (
-          <mesh key={i} rotation={[Math.PI / 2, 0, 0]}>
-            <torusGeometry args={[1.62, x || 0.009, 8, policy.segments === 24 ? 64 : 128]} />
-            <meshBasicMaterial
-              color="#b8ff36"
-              transparent
-              opacity={i === 0 ? 0.95 : i === 1 ? 0.2 : 0.06}
-              depthWrite={false}
-              blending={THREE.AdditiveBlending}
-            />
-          </mesh>
-        ))}
-      </group>
-      <Grid
-        position={[0, -1.38, 0]}
-        args={[12, 12]}
-        cellSize={0.6}
-        cellThickness={0.45}
-        cellColor="#2c3b20"
-        sectionSize={3}
-        sectionColor="#41592b"
-        fadeDistance={9}
-        infiniteGrid={false}
-      />
+      <Ground compact={policy.segments === 24} />
+      {policy.segments !== 24 && (
+        <Stars radius={30} depth={10} count={100} factor={1} fade speed={0} />
+      )}
     </>
   );
 }
 export default function FootballScene({ policy, command, onReady, onLost }) {
   return (
     <Canvas
-      camera={{ position: [0, 1.3, 6.4], fov: 43 }}
+      camera={{ position: [0, 3.2, 8.5], fov: 43 }}
       dpr={policy.dpr}
       frameloop={policy.frameLoop}
       gl={{ antialias: policy.dpr > 1, alpha: true, powerPreference: 'low-power' }}

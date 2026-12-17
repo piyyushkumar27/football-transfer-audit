@@ -11,6 +11,7 @@ import { createRoot } from 'react-dom/client';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { Reveal, AnimatedNumber, PlayerFlipCard, useMotionPreferences } from './Motion';
 import HeroVisual from './HeroVisual';
+import { PortraitProvider, PlayerPhoto, PhotoDeck } from './PlayerPhotos';
 import {
   ArrowUpRight,
   ArrowRight,
@@ -42,6 +43,7 @@ import {
 } from './analytics';
 import './style.css';
 import './wow.css';
+import './editorial.css';
 const Matchday = lazy(() => import('./Wow'));
 const Cinema = lazy(() => import('./Wow').then((m) => ({ default: m.Cinema })));
 const SpendChart = lazy(() => import('./Charts').then((m) => ({ default: m.SpendChart })));
@@ -107,8 +109,8 @@ function StaticPitch({ scene, ready = false }) {
             <path d="M40 0H0V40" fill="none" stroke="#293522" strokeWidth=".5" />
           </pattern>
           <radialGradient id="glow">
-            <stop stopColor="#b8ff36" stopOpacity=".24" />
-            <stop offset="1" stopColor="#b8ff36" stopOpacity="0" />
+            <stop stopColor="#dd5738" stopOpacity=".24" />
+            <stop offset="1" stopColor="#dd5738" stopOpacity="0" />
           </radialGradient>
         </defs>
         <rect width="500" height="330" fill="url(#grid)" />
@@ -119,13 +121,13 @@ function StaticPitch({ scene, ready = false }) {
           <ellipse cx="235" cy="168" rx="52" ry="61" transform="rotate(-12 235 168)" />
           <path d="m58 121 68-6 18 120-71 10m335-136-66 8 37 114 67-10" />
         </g>
-        <g fill="#b8ff36">
+        <g fill="#dd5738">
           <circle cx="154" cy="111" r="4" />
           <circle cx="318" cy="204" r="4" />
           <circle cx="352" cy="95" r="4" />
           <circle cx="187" cy="237" r="4" />
         </g>
-        <g stroke="#b8ff36" strokeDasharray="4 5" opacity=".6">
+        <g stroke="#dd5738" strokeDasharray="4 5" opacity=".6">
           <path d="m154 111 164 93M318 204l34-109M187 237l165-142" />
         </g>
         <g transform="translate(235 163) rotate(-12)">
@@ -136,7 +138,7 @@ function StaticPitch({ scene, ready = false }) {
             stroke="#172012"
             strokeWidth="3"
           />
-          <circle r="55" fill="none" stroke="#b8ff36" strokeDasharray="2 7" />
+          <circle r="55" fill="none" stroke="#dd5738" strokeDasharray="2 7" />
         </g>
       </svg>
       {scene}
@@ -380,6 +382,12 @@ function App() {
         >
           Sources & methodology <ArrowUpRight size={13} />
         </button>
+        <p className="photo-credit">
+          Player portraits are illustrative source images, not historical match evidence.{' '}
+          <a href="/data/portraits.json" target="_blank" rel="noreferrer">
+            Photo sources ↗
+          </a>
+        </p>
       </footer>
     </>
   );
@@ -406,19 +414,17 @@ function Overview({ data, onTab, onCinema, cinemaTrigger, cinemaOpen }) {
         <div className="hero-copy">
           <span className="eyebrow">
             <span className="status-dot" />
-            THE PREMIER LEAGUE. UNDER THE MICROSCOPE.
+            THE TRANSFER REVIEW / A PROJECT BY PIYUSH
           </span>
           <h1>
-            BIG FEES.
+            The price of
             <br />
-            BIGGER
-            <br />
-            <span>QUESTIONS.</span>
+            <em>a promise.</em>
           </h1>
           <p>
-            Everyone remembers the price tag.
+            A fee is a fact. Value is an argument.
             <br />
-            Let’s look at what the numbers actually say.
+            Fourteen seasons. Real fees. A closer look at the game.
           </p>
           <div className="hero-actions">
             <a className="primary" href="#club-audit">
@@ -440,7 +446,10 @@ function Overview({ data, onTab, onCinema, cinemaTrigger, cinemaOpen }) {
             <span>14 seasons</span>
           </div>
         </div>
-        <HeroVisual StaticPitch={StaticPitch} suspended={cinemaOpen} />
+        <div className="hero-media">
+          <HeroVisual StaticPitch={StaticPitch} suspended={cinemaOpen} />
+          <PhotoDeck />
+        </div>
       </section>
       <div className="matchday-teaser">
         <b>€100M.</b>
@@ -909,6 +918,7 @@ function Deals({ data }) {
               </>
             }
           >
+            <PlayerPhoto name={r.player_name} className="deal-portrait" />
             <div className="deal-top">
               <span className="small-muted">{r.to_club_name.toUpperCase()}</span>
               <span className="rank-no">{String(i + 1).padStart(2, '0')}</span>
@@ -1296,6 +1306,8 @@ function Empty() {
 }
 createRoot(document.getElementById('root')).render(
   <MotionConfig reducedMotion="user">
-    <App />
+    <PortraitProvider>
+      <App />
+    </PortraitProvider>
   </MotionConfig>,
 );

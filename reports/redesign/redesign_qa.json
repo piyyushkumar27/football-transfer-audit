@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "Persistent pause survives pointer leaving",
+    "Next card selects next player",
+    "Automatic rotation resumes",
+    "Kick interaction finishes without exception",
+    "Desktop has no horizontal overflow",
+    "390px reduced-motion static/manual deck and no overflow",
+    "768px reduced-motion static/manual deck and no overflow"
+  ],
+  "errors": []
+}

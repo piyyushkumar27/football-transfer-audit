@@ -351,3 +351,6 @@ python web/scripts/wow_smoke.py
 Detailed scope and limitations: `reports/phase7/phase7_delivery.md`. The font's SIL
 Open Font License is in `web/public/fonts/OFL.txt`; no runtime third-party font request.
 Public deployment and final portfolio README polishing remain Phase 8.
+
+### Editorial visual revision
+The interface now uses an ivory / midnight / copper editorial theme, a procedural football ground, rotating sourced player photocards and a kick interaction. See [redesign notes, validation and image-rights caveats](reports/redesign/README.md). Confirm portrait reuse rights before public deployment; dataset licensing is not a license to third-party photography.
