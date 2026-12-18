@@ -30,6 +30,7 @@ import { assetUrl } from './asset-url';
 import { supportsWebGL2 } from './webgl-support';
 import { portfolio } from './portfolio';
 import { PlayerPhoto } from './PlayerPhotos';
+import ClubBadge from './ClubBadge';
 import {
   BUDGET,
   gradeSquad,
@@ -789,7 +790,10 @@ function TimeMachine({ data }) {
             }}
           >
             <span>{String(i + 1).padStart(2, '0')}</span>
-            <b>{shortClub(r.club_name)}</b>
+            <b className="race-club-label">
+              <ClubBadge clubId={r.club_id} name={r.club_name} size={24} nameAdjacent />
+              <span>{shortClub(r.club_name)}</span>
+            </b>
             <div>
               <motion.i
                 initial={false}
@@ -945,7 +949,8 @@ function Galaxy() {
                     fill={n.id === current ? '#dd5738' : '#6c8a9a'}
                     stroke="#d99d84"
                   />
-                  <text x={x} y={y + 33} textAnchor="middle" fill="#3a5262" fontSize="9">
+                  <text className="galaxy-club-label" x={x} y={y + 33} textAnchor="middle">
+                    <title>{n.name}</title>
                     {shortClub(n.name)}
                   </text>
                 </g>

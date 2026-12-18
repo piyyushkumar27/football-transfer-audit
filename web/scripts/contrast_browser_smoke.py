@@ -3,6 +3,7 @@ import json,re
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[2]
+AUDIT=json.loads((ROOT/'web/public/data/audit.json').read_text())
 BASE=__import__('os').environ.get('BASE_URL','http://127.0.0.1:5173')
 OUT=ROOT/'reports/vibrant/contrast_browser_qa.json'
 def rgb(value):
@@ -18,6 +19,12 @@ def ratio(a,b):
 checks=[];failures=[]
 def inspect(page,label,fg_selector,bg_selector,minimum=4.5):
     fg=rgb(page.locator(fg_selector).first.evaluate('(e)=>getComputedStyle(e).color'))
+    bg=rgb(page.locator(bg_selector).first.evaluate('(e)=>getComputedStyle(e).backgroundColor'))
+    value=ratio(fg,bg);row={'label':label,'foreground':fg,'background':bg,'ratio':round(value,3),'minimum':minimum}
+    checks.append(row)
+    if value<minimum:failures.append(row)
+def inspect_fill(page,label,element_selector,bg_selector,minimum=4.5):
+    fg=rgb(page.locator(element_selector).first.evaluate('(e)=>getComputedStyle(e).fill'))
     bg=rgb(page.locator(bg_selector).first.evaluate('(e)=>getComputedStyle(e).backgroundColor'))
     value=ratio(fg,bg);row={'label':label,'foreground':fg,'background':bg,'ratio':round(value,3),'minimum':minimum}
     checks.append(row)
@@ -63,6 +70,24 @@ with sync_playwright() as p:
       ('Off-white limitation text','.limitation-list li','.limitation-list li',4.5),
       ('Cobalt bottomline text','.methodology-bottomline p','.methodology-bottomline',4.5),
     ]: inspect(page,*args)
+    unknown=next(row for row in AUDIT['transfers'] if row['transfer_fee'] is None)
+    page.get_by_role('button',name='Value gaps',exact=True).click()
+    page.get_by_role('button',name='Not scored',exact=True).click()
+    page.get_by_label('Search players',exact=True).fill(unknown['player_name'])
+    page.get_by_role('button',name=f"View data profile for {unknown['player_name']}").first.click()
+    page.get_by_role('dialog',name=unknown['player_name']).wait_for()
+    for args in [
+      ('Profile title on white header','.player-profile-identity h2','.player-profile-header',4.5),
+      ('Profile section heading','.profile-section-heading h3','.player-profile-dialog',4.5),
+      ('Profile supporting copy','.profile-section-heading p','.player-profile-dialog',4.5),
+      ('Profile fact labels','.profile-facts dt','.profile-facts > div',4.5),
+      ('Profile fact values','.profile-facts dd','.profile-facts > div',4.5),
+      ('Profile table values','.profile-table-wrap tbody td','.profile-table-wrap',4.5),
+      ('Profile fee-state chips','.profile-fee-summary span','.profile-fee-summary span',4.5),
+      ('Profile rights note','.profile-rights-note','.profile-rights-note',4.5),
+      ('Profile credits link','.profile-rights-note a','.profile-rights-note',4.5),
+    ]: inspect(page,*args)
+    inspect_fill(page,'Profile SVG date label','.profile-chart-date','.player-profile-dialog',4.5)
     browser.close()
 OUT.parent.mkdir(parents=True,exist_ok=True);OUT.write_text(json.dumps({'checks':checks,'failures':failures},indent=2)+'\n')
 print(json.dumps({'pairs_checked':len(checks),'failures':failures},indent=2))

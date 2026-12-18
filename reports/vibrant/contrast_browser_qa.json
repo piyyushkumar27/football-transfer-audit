@@ -202,6 +202,76 @@
       "background": "#2448ed",
       "ratio": 6.512,
       "minimum": 4.5
+    },
+    {
+      "label": "Profile title on white header",
+      "foreground": "#20242b",
+      "background": "#ffffff",
+      "ratio": 15.571,
+      "minimum": 4.5
+    },
+    {
+      "label": "Profile section heading",
+      "foreground": "#20242b",
+      "background": "#f7f8fa",
+      "ratio": 14.653,
+      "minimum": 4.5
+    },
+    {
+      "label": "Profile supporting copy",
+      "foreground": "#454b55",
+      "background": "#f7f8fa",
+      "ratio": 8.266,
+      "minimum": 4.5
+    },
+    {
+      "label": "Profile fact labels",
+      "foreground": "#454b55",
+      "background": "#ffffff",
+      "ratio": 8.784,
+      "minimum": 4.5
+    },
+    {
+      "label": "Profile fact values",
+      "foreground": "#20242b",
+      "background": "#ffffff",
+      "ratio": 15.571,
+      "minimum": 4.5
+    },
+    {
+      "label": "Profile table values",
+      "foreground": "#5b6870",
+      "background": "#ffffff",
+      "ratio": 5.739,
+      "minimum": 4.5
+    },
+    {
+      "label": "Profile fee-state chips",
+      "foreground": "#303640",
+      "background": "#ffffff",
+      "ratio": 12.157,
+      "minimum": 4.5
+    },
+    {
+      "label": "Profile rights note",
+      "foreground": "#343a43",
+      "background": "#edf0f4",
+      "ratio": 10.026,
+      "minimum": 4.5
+    },
+    {
+      "label": "Profile credits link",
+      "foreground": "#2448ed",
+      "background": "#edf0f4",
+      "ratio": 5.697,
+      "minimum": 4.5
+    },
+    {
+      "label": "Profile SVG date label",
+      "foreground": "#303640",
+      "background": "#f7f8fa",
+      "ratio": 11.441,
+      "minimum": 4.5
     }
   ],
   "failures": []

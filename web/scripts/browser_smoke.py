@@ -48,10 +48,20 @@ with sync_playwright() as p:
     check('Desktop overview and two charts render')
     page.get_by_label('Season',exact=True).select_option('2025')
     expect(page.locator('.ranking .tag')).to_have_text('20 CLUBS')
-    page.get_by_label('Club report card',exact=True).select_option('281')
+    page.locator('.club-picker-trigger').click()
+    page.get_by_role('option',name='Man. City').click()
     expect(page.locator('.club-identity h3')).to_have_text('Man. City')
-    page.get_by_label('Club report card',exact=True).select_option('1032') # Reading
+    page.locator('.club-picker-trigger').click()
+    page.get_by_role('option',name='Reading').click() # club without PL records in the selected season
     expect(page.locator('.club-card')).to_contain_text('No PL records')
+    trigger=page.locator('.club-picker-trigger')
+    trigger.focus();page.keyboard.press('ArrowDown')
+    expect(page.locator('.club-picker-list')).to_be_visible()
+    check('Club picker opens and moves focus to its first option with the keyboard',page.evaluate("document.activeElement.getAttribute('role') === 'option'"))
+    page.keyboard.press('Enter')
+    expect(trigger).to_have_attribute('aria-expanded','false')
+    expect(trigger).to_have_accessible_name('Club report card: Select a club')
+    check('Club picker options are selectable by keyboard and return focus to the trigger')
     check('Season/club filters update; non-participating club has explicit empty state')
     page.get_by_role('button',name='Value gaps',exact=True).click()
     page.get_by_label('Search players',exact=True).fill('Marco Bizot')
@@ -94,8 +104,9 @@ with sync_playwright() as p:
     page.get_by_role('button',name='Built by Piyush').click()
     expect(page.locator('.method')).to_be_in_viewport()
     check('Analyst/methodology control opens visible content')
+    check('1440px overview has no page-level horizontal overflow',page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
     context.close()
-    for width in [390,768]:
+    for width in [320,390,768]:
         context=browser.new_context(viewport={'width':width,'height':844},is_mobile=width<500,has_touch=width<500,reduced_motion='reduce')
         page=context.new_page();page.on('pageerror',lambda e:errors.append(getattr(e,'stack',str(e))))
         page.goto(BASE);expect(page.locator('.kpi')).to_have_count(4)

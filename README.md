@@ -6,15 +6,15 @@ This is an evidence-first audit of recorded fees and model-based player-value es
 
 **Live demo:** [piyyushkumar27.github.io/football-transfer-audit](https://piyyushkumar27.github.io/football-transfer-audit/)
 
-**Text-only brief for non-JavaScript readers:** [Project review brief](https://piyyushkumar27.github.io/football-transfer-audit/ai-review.html)
-
-**Rendered screenshot pack:** [Desktop and mobile PDF](https://piyyushkumar27.github.io/football-transfer-audit/ai-review-captures.pdf)
-
-**Source:** [github.com/piyyushkumar27/football-transfer-audit](https://github.com/piyyushkumar27/football-transfer-audit)
+**Source repository:** [github.com/piyyushkumar27/football-transfer-audit](https://github.com/piyyushkumar27/football-transfer-audit)
 
 ## Status
-Phases 1–8 cover the data audit, SQL, ML, recruitment tools, React dashboard, 3D/motion,
-Matchday edition and the two-league season explorer. The static app is deployed to GitHub Pages;
+Latest re-check (18 Dec 2026): 44 frontend Node tests pass, the Prettier check passes and the
+GitHub Pages production build succeeds (with a large-chunk advisory). Targeted Python CLI tests,
+Ruff and mypy pass. The full data-pipeline Python suite could not run because ignored raw and
+processed Parquet inputs are not present in this checkout; browser smoke suites were not run.
+The per-phase counts below are historical. Phases 1–8 cover the data audit, SQL, ML, recruitment
+tools, React dashboard, 3D/motion, Matchday edition and the two-league season explorer. The static app is deployed to GitHub Pages;
 commits to `main` trigger a rebuild through `.github/workflows/deploy-pages.yml`.
 
 ## Laptop setup
@@ -390,3 +390,5 @@ python scripts/league_explorer_smoke.py
 ```
 
 The League Explorer uses React/Vite; model and data preparation are documented in earlier phases. GitHub Pages builds and publishes the static app from `main` using `.github/workflows/deploy-pages.yml`. The Pages build sets the project-site base path so data, fonts, portraits and logos load from the repository subpath.
+## Supplemental Python transfer-row auditor
+This branch also includes a small deterministic Python CLI for screening user-supplied CSV/JSON transfer rows. It is separate from the evidence-backed portfolio analysis above: its configurable rules are heuristics, not claims about the transfers or clubs in the dashboard. See [`docs/PYTHON_CLI.md`](docs/PYTHON_CLI.md) for setup, accepted fields, rules, reports and development commands.

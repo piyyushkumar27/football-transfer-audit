@@ -21,6 +21,7 @@ import {
 } from './Motion';
 import HeroVisual from './HeroVisual';
 import { PortraitProvider, PlayerPhoto, PhotoDeck } from './PlayerPhotos';
+import ClubBadge from './ClubBadge';
 import {
   ArrowUpRight,
   ArrowRight,
@@ -70,6 +71,7 @@ const TrendChart = lazy(() => import('./Charts').then((m) => ({ default: m.Trend
 const TwinRadar = lazy(() => import('./Charts').then((m) => ({ default: m.TwinRadar })));
 const AuditMotion = lazy(() => import('./AuditMotion'));
 const LeagueExplorer = lazy(() => import('./LeagueExplorer'));
+const PlayerProfile = lazy(() => import('./PlayerProfile'));
 const tabs = [
   ['overview', 'The audit'],
   ['leagues', 'Leagues'],
@@ -142,6 +144,123 @@ function Select({ label, value, onChange, children }) {
       </select>
       <ChevronDown size={13} />
     </label>
+  );
+}
+function ClubPicker({ label, value, onChange, options, allLabel = 'All clubs' }) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef(null);
+  const triggerRef = useRef(null);
+  const optionRefs = useRef([]);
+  const selected = options.find((option) => String(option.club_id) === String(value));
+  useEffect(() => {
+    if (!open) return;
+    const closeOutside = (event) => {
+      if (!rootRef.current?.contains(event.target)) setOpen(false);
+    };
+    document.addEventListener('pointerdown', closeOutside);
+    return () => document.removeEventListener('pointerdown', closeOutside);
+  }, [open]);
+  function choose(nextValue) {
+    onChange(String(nextValue));
+    setOpen(false);
+    triggerRef.current?.focus();
+  }
+  function handleOptionKeyDown(event, index) {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setOpen(false);
+      triggerRef.current?.focus();
+    } else if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      optionRefs.current[Math.min(index + 1, options.length)].focus();
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      optionRefs.current[Math.max(index - 1, 0)].focus();
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      optionRefs.current[0].focus();
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      optionRefs.current[options.length].focus();
+    }
+  }
+  return (
+    <div className="club-picker" ref={rootRef}>
+      <button
+        ref={triggerRef}
+        type="button"
+        className="club-picker-trigger"
+        aria-label={`${label}: ${selected?.club_name ?? allLabel}`}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        onClick={() => setOpen((current) => !current)}
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowDown') {
+            event.preventDefault();
+            if (open) {
+              optionRefs.current[0]?.focus();
+            } else {
+              setOpen(true);
+              requestAnimationFrame(() => optionRefs.current[0]?.focus());
+            }
+          } else if (event.key === 'ArrowUp') {
+            event.preventDefault();
+            if (!open) {
+              setOpen(true);
+              requestAnimationFrame(() => optionRefs.current[options.length]?.focus());
+            } else {
+              optionRefs.current[options.length]?.focus();
+            }
+          } else if (event.key === 'Escape') {
+            setOpen(false);
+          }
+        }}
+      >
+        {selected && (
+          <ClubBadge
+            clubId={selected.club_id}
+            name={selected.club_name}
+            size={24}
+            nameAdjacent
+          />
+        )}
+        <span className="club-picker-label">{selected?.club_name ?? allLabel}</span>
+        <ChevronDown size={14} aria-hidden="true" />
+      </button>
+      {open && (
+        <div className="club-picker-list" role="listbox" aria-label={label}>
+          <button
+            ref={(node) => (optionRefs.current[0] = node)}
+            type="button"
+            role="option"
+            aria-selected={value === 'all'}
+            onClick={() => choose('all')}
+            onKeyDown={(event) => handleOptionKeyDown(event, 0)}
+          >
+            {allLabel}
+          </button>
+          {options.map((option, index) => (
+            <button
+              key={option.club_id}
+              ref={(node) => (optionRefs.current[index + 1] = node)}
+              type="button"
+              role="option"
+              aria-selected={String(value) === String(option.club_id)}
+              onClick={() => choose(option.club_id)}
+              onKeyDown={(event) => handleOptionKeyDown(event, index + 1)}
+            >
+              <ClubBadge
+                clubId={option.club_id}
+                name={option.club_name}
+                size={24}
+                nameAdjacent
+              />
+              <span>{option.club_name}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
 function Tag({ children, green = false }) {
@@ -280,14 +399,28 @@ function App() {
   const { reduced, compact } = useMotionPreferences();
   const [data, setData] = useState(null),
     [error, setError] = useState(''),
-    [tab, setTab] = useState(() =>
-      new URLSearchParams(location.search).has('director') ? 'matchday' : 'overview',
-    ),
+    [tab, setTab] = useState(() => {
+      const params = new URLSearchParams(location.search);
+      return params.get('view') === 'method'
+        ? 'methodology'
+        : params.has('director')
+          ? 'matchday'
+          : 'overview';
+    }),
     [mobile, setMobile] = useState(false),
     [method, setMethod] = useState(false),
     [saved, setSaved] = useState([]),
-    [cinema, setCinema] = useState(false);
+    [cinema, setCinema] = useState(false),
+    [profileId, setProfileId] = useState(null),
+    [profileTwin, setProfileTwin] = useState(null);
   const cinemaTrigger = useRef(null);
+  const profileReturnFocus = useRef(null);
+  const openPlayerProfile = useCallback((playerId, supplementalTwin = null) => {
+    if (playerId == null) return;
+    profileReturnFocus.current = document.activeElement;
+    setProfileId(playerId);
+    setProfileTwin(supplementalTwin);
+  }, []);
   const closeCinema = useCallback(() => {
     setCinema(false);
     setTimeout(() => cinemaTrigger.current?.focus({ preventScroll: true }), 0);
@@ -435,15 +568,20 @@ function App() {
                   cinemaOpen={cinema}
                 />
               ) : tab === 'deals' ? (
-                <Deals data={data} />
+                <Deals data={data} onOpenProfile={openPlayerProfile} />
               ) : tab === 'twins' ? (
-                <Twins />
+                <Twins onOpenProfile={openPlayerProfile} />
               ) : tab === 'matchday' ? (
                 <Suspense fallback={<ChartLoading />}>
                   <Matchday data={data} />
                 </Suspense>
               ) : (
-                <January data={data} saved={saved} setSaved={setSaved} />
+                <January
+                  data={data}
+                  saved={saved}
+                  setSaved={setSaved}
+                  onOpenProfile={openPlayerProfile}
+                />
               )}
             </motion.div>
           </AnimatePresence>
@@ -464,9 +602,26 @@ function App() {
               Mathematical thinking.
             </h2>
             <p>
-              I'm Piyush, a 19-year-old BSc Maths student building evidence-first data
-              analysis. This project follows the money—and makes the limitations visible.
+              I'm Piyush, a BSc Mathematics student building an evidence-first data analyst
+              portfolio. This project follows recorded transfer fees and makes the limitations
+              visible.
             </p>
+            <div className="author-contact" aria-label="Contact Piyush">
+              <span className="eyebrow">CONTACT THE ANALYST</span>
+              <div className="author-links" aria-label="Piyush's contact links">
+                <a
+                  href="https://www.linkedin.com/in/piyush-kumar-48ba6344a/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  LinkedIn <ExternalLink size={14} />
+                </a>
+                <a href="https://github.com/piyyushkumar27" target="_blank" rel="noreferrer">
+                  GitHub <ExternalLink size={14} />
+                </a>
+                <a href="mailto:piyushkumarrr27@gmail.com">Email Piyush</a>
+              </div>
+            </div>
             <div className="method-grid">
               <Reveal>
                 <b>01 / SOURCE</b>
@@ -505,9 +660,6 @@ function App() {
                 ))}
               </div>
             </section>
-            <p className="muted">
-              Contact and résumé links will be added in the portfolio phase.
-            </p>
             <a
               className="text-link"
               href="https://www.kaggle.com/datasets/davidcariboo/player-scores"
@@ -533,10 +685,28 @@ function App() {
           <a href={assetUrl('/data/media-catalog.json')} target="_blank" rel="noreferrer">
             Photo credits &amp; licences ↗
           </a>
-          {' · '}
-          <a href={assetUrl('/ai-review.html')}>Text-only project brief ↗</a>
         </p>
       </footer>
+      {profileId != null && data && (
+        <Suspense
+          fallback={
+            <div className="player-profile-loading" role="status">
+              Opening data profile…
+            </div>
+          }
+        >
+          <PlayerProfile
+            playerId={profileId}
+            data={data}
+            supplementalTwin={profileTwin}
+            onClose={() => {
+              setProfileId(null);
+              setProfileTwin(null);
+            }}
+            returnFocusRef={profileReturnFocus}
+          />
+        </Suspense>
+      )}
     </>
   );
 }
@@ -741,6 +911,7 @@ function Overview({ data, onTab, onMethod, onCinema, cinemaTrigger, cinemaOpen }
   const heroEase = motionEasing('--motion-ease-out', 'cubic-bezier(0, 0, 0.2, 1)');
   const heroOffset = motionLength('--motion-distance-hero', 20);
   const clubs = useMemo(() => aggregateClubs(data.clubSeasons), [data]);
+  const selectedClub = clubs.find((row) => String(row.club_id) === club);
   const filtered = data.clubSeasons.filter(
     (r) => season === 'all' || r.season === Number(season),
   );
@@ -900,6 +1071,12 @@ function Overview({ data, onTab, onMethod, onCinema, cinemaTrigger, cinemaOpen }
           <article className="finding-tile cobalt-tile">
             <span className="finding-index">03 / RECORDED SPEND</span>
             <strong>
+              <ClubBadge
+                clubId={clubs[0]?.club_id}
+                name={clubs[0]?.club_name}
+                size={16}
+                nameAdjacent
+              />{' '}
               {shortClub(clubs[0]?.club_name ?? 'N/A')} · {money(clubs[0]?.spend, 2)}
             </strong>
             <h3>Highest known incoming total</h3>
@@ -1001,25 +1178,25 @@ function Overview({ data, onTab, onMethod, onCinema, cinemaTrigger, cinemaOpen }
                 <Target size={19} />
               </span>
             </div>
-            <Select label="Club report card" value={club} onChange={setClub}>
-              {clubs.map((c) => (
-                <option key={c.club_id} value={c.club_id}>
-                  {c.club_name}
-                </option>
-              ))}
-            </Select>
+            <ClubPicker
+              label="Club report card"
+              value={club}
+              onChange={setClub}
+              options={clubs.map(({ club_id, club_name }) => ({
+                club_id,
+                club_name: shortClub(club_name),
+              }))}
+              allLabel="Select a club"
+            />
             <div className="club-identity">
-              <div className="club-monogram">
-                {shortClub(clubs.find((c) => String(c.club_id) === club)?.club_name ?? '')
-                  .split(' ')
-                  .map((x) => x[0])
-                  .join('')
-                  .slice(0, 3)}
-              </div>
+              <ClubBadge
+                clubId={selectedClub?.club_id ?? club}
+                name={selectedClub?.club_name ?? 'Club not recorded'}
+                size={48}
+                nameAdjacent
+              />
               <div>
-                <h3>
-                  {shortClub(clubs.find((c) => String(c.club_id) === club)?.club_name ?? '')}
-                </h3>
+                <h3>{shortClub(selectedClub?.club_name ?? '')}</h3>
                 <p>{season === 'all' ? 'Across available PL seasons' : seasonLabel(season)}</p>
               </div>
             </div>
@@ -1068,9 +1245,14 @@ function Overview({ data, onTab, onMethod, onCinema, cinemaTrigger, cinemaOpen }
             <div className="panel-head">
               <div>
                 <h3>DOES MONEY BUY POINTS?</h3>
-                <p>
-                  {shortClub(clubs.find((c) => String(c.club_id) === club)?.club_name ?? '')} ·
-                  full available history
+                <p className="club-heading-label">
+                  <ClubBadge
+                    clubId={selectedClub?.club_id}
+                    name={selectedClub?.club_name}
+                    size={16}
+                    nameAdjacent
+                  />{' '}
+                  {shortClub(selectedClub?.club_name ?? '')} · full available history
                 </p>
               </div>
               <div className="chart-legend">
@@ -1132,8 +1314,14 @@ function Overview({ data, onTab, onMethod, onCinema, cinemaTrigger, cinemaOpen }
               </span>
             </h3>
             <p>
-              Chelsea leads recorded incoming fees across the full audit. But fees alone don’t
-              measure value, impact or a club’s return.
+              <ClubBadge
+                clubId={clubs[0]?.club_id}
+                name={clubs[0]?.club_name}
+                size={16}
+                nameAdjacent
+              />{' '}
+              {shortClub(clubs[0]?.club_name ?? 'No club')} leads recorded incoming fees across
+              the full audit. But fees alone don’t measure value, impact or a club’s return.
             </p>
             <button className="text-link" onClick={() => onTab('deals')}>
               Look beyond the price tag <ArrowUpRight size={16} />
@@ -1176,6 +1364,12 @@ function Overview({ data, onTab, onMethod, onCinema, cinemaTrigger, cinemaOpen }
                         className="table-club"
                         onClick={() => setClub(String(r.club_id))}
                       >
+                        <ClubBadge
+                          clubId={r.club_id}
+                          name={r.club_name}
+                          size={16}
+                          nameAdjacent
+                        />
                         {shortClub(r.club_name)}
                         <ArrowUpRight size={12} />
                       </button>
@@ -1222,6 +1416,20 @@ function KPI({ label, value, format, note, icon }) {
 function ChartLoading() {
   return <div className="chart-loading">Loading chart…</div>;
 }
+function ProfileTrigger({ playerId, name, onOpen, supplementalTwin }) {
+  return playerId == null ? (
+    <>{name}</>
+  ) : (
+    <button
+      type="button"
+      className="profile-open-link"
+      aria-label={`View data profile for ${name}`}
+      onClick={() => onOpen(playerId, supplementalTwin)}
+    >
+      {name}
+    </button>
+  );
+}
 function PageTitle({ index, title, accent, description, tag }) {
   return (
     <section className="page-title">
@@ -1238,17 +1446,24 @@ function PageTitle({ index, title, accent, description, tag }) {
     </section>
   );
 }
-function Deals({ data }) {
+function Deals({ data, onOpenProfile }) {
   const [search, setSearch] = useState(''),
     [club, setClub] = useState('all'),
     [mode, setMode] = useState('positive'),
     [limit, setLimit] = useState(18);
-  const clubs = [...new Set(data.transfers.map((r) => r.to_club_name))].sort();
+  const clubs = Array.from(
+    new Map(
+      data.transfers.map((row) => [
+        String(row.to_club_id),
+        { club_id: row.to_club_id, club_name: row.to_club_name },
+      ]),
+    ).values(),
+  ).sort((a, b) => a.club_name.localeCompare(b.club_name));
   const eligible = data.transfers.filter((r) => r.score_status === 'eligible_value_gap');
   let rows = data.transfers.filter(
     (r) =>
       r.player_name.toLowerCase().includes(search.toLowerCase()) &&
-      (club === 'all' || r.to_club_name === club),
+      (club === 'all' || String(r.to_club_id) === String(club)),
   );
   rows = rows
     .filter((r) =>
@@ -1318,19 +1533,16 @@ function Deals({ data }) {
               setLimit(18);
             }}
           />
-          <Select
+          <ClubPicker
             label="Buying club"
             value={club}
             onChange={(v) => {
               setClub(v);
               setLimit(18);
             }}
-          >
-            <option value="all">All buying clubs</option>
-            {clubs.map((c) => (
-              <option key={c}>{c}</option>
-            ))}
-          </Select>
+            options={clubs}
+            allLabel="All buying clubs"
+          />
         </div>
       </div>
       <div className="results-label">
@@ -1369,12 +1581,34 @@ function Deals({ data }) {
           >
             <PlayerPhoto name={r.player_name} className="deal-portrait" />
             <div className="deal-top">
-              <span className="small-muted">{r.to_club_name.toUpperCase()}</span>
+              <span className="deal-club-label">
+                <ClubBadge
+                  clubId={r.to_club_id}
+                  name={r.to_club_name}
+                  size={16}
+                  nameAdjacent
+                />
+                {r.to_club_name}
+              </span>
               <span className="rank-no">{String(i + 1).padStart(2, '0')}</span>
             </div>
-            <h3>{r.player_name}</h3>
-            <p className="small-muted">
-              {r.from_club_name} <ArrowRight size={11} /> {r.to_club_name}
+            <h3>
+              <ProfileTrigger
+                playerId={r.player_id}
+                name={r.player_name}
+                onOpen={onOpenProfile}
+              />
+            </h3>
+            <p className="small-muted deal-club-route">
+              <ClubBadge
+                clubId={r.from_club_id}
+                name={r.from_club_name}
+                size={16}
+                nameAdjacent
+              />
+              {r.from_club_name} <ArrowRight size={11} aria-hidden="true" />
+              <ClubBadge clubId={r.to_club_id} name={r.to_club_name} size={16} nameAdjacent />
+              {r.to_club_name}
             </p>
             {r.value_gap_score != null ? (
               <>
@@ -1417,7 +1651,7 @@ function Deals({ data }) {
     </>
   );
 }
-function Twins() {
+function Twins({ onOpenProfile }) {
   const [pool, setPool] = useState(null),
     [error, setError] = useState(''),
     [search, setSearch] = useState(''),
@@ -1494,7 +1728,16 @@ function Twins() {
               <div className="panel twin-feature">
                 <div>
                   <span className="eyebrow">REFERENCE PLAYER</span>
-                  <h2>{q?.player_name}</h2>
+                  {q && (
+                    <h2>
+                      <ProfileTrigger
+                        playerId={q.player_id}
+                        name={q.player_name}
+                        onOpen={onOpenProfile}
+                        supplementalTwin={q}
+                      />
+                    </h2>
+                  )}
                   <p className="muted">
                     {integer(q?.minutes_365d)} observed minutes. Not league-adjusted.
                   </p>
@@ -1528,7 +1771,19 @@ function Twins() {
               <div>
                 <span className="eyebrow">HEAD TO HEAD / PER 90</span>
                 <h3>
-                  {q.player_name} <span className="muted">vs</span> {twin.player_name}
+                  <ProfileTrigger
+                    playerId={q.player_id}
+                    name={q.player_name}
+                    onOpen={onOpenProfile}
+                    supplementalTwin={q}
+                  />{' '}
+                  <span className="muted">vs</span>{' '}
+                  <ProfileTrigger
+                    playerId={twin.player_id}
+                    name={twin.player_name}
+                    onOpen={onOpenProfile}
+                    supplementalTwin={twin}
+                  />
                 </h3>
                 <p className="small-muted">
                   Radar is pair-normalized for display only. Actual cosine uses population
@@ -1575,7 +1830,7 @@ function Twins() {
     </>
   );
 }
-function January({ data, saved, setSaved }) {
+function January({ data, saved, setSaved, onOpenProfile }) {
   const [budget, setBudget] = useState(30),
     [age, setAge] = useState(35),
     [search, setSearch] = useState(''),
@@ -1703,12 +1958,27 @@ function January({ data, saved, setSaved }) {
                     {saved.includes(p.player_id) ? <Check size={15} /> : <span>+</span>}
                   </button>
                 </div>
-                <h3>{p.player_name}</h3>
+                <h3>
+                  <ProfileTrigger
+                    playerId={p.player_id}
+                    name={p.player_name}
+                    onOpen={onOpenProfile}
+                  />
+                </h3>
                 <p className="small-muted">
                   {Math.floor(p.age_years)} years · {integer(p.minutes_365d)} observed min
                 </p>
                 <p className="last-club">
-                  Last observed: {p.last_observed_club ?? 'club not in directory'}
+                  Last observed:{' '}
+                  {p.last_observed_club_id != null && (
+                    <ClubBadge
+                      clubId={p.last_observed_club_id}
+                      name={p.last_observed_club}
+                      size={16}
+                      nameAdjacent
+                    />
+                  )}{' '}
+                  {p.last_observed_club ?? 'club not in directory'}
                 </p>
                 <div className="deal-values">
                   <div>

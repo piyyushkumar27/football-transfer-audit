@@ -862,6 +862,16 @@ header {
 .galaxy-viewport g[role='button'] {
   cursor: pointer;
 }
+.galaxy-club-label {
+  fill: #173bb8;
+  stroke: #fff;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  font-size: 11px;
+  font-weight: 800;
+  pointer-events: none;
+}
 .galaxy-viewport g[role='button']:focus {
   outline: none;
 }
@@ -1614,4 +1624,16 @@ header {
   .hero {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+.race-club-label {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 7px;
+}
+.race-club-label > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

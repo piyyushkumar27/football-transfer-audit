@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, Search, ShieldAlert } from 'lucide-react';
 import './league-explorer.css';
 import { assetUrl } from './asset-url';
+import ClubBadge from './ClubBadge';
 
 function initials(name) {
   return (
@@ -17,25 +18,6 @@ function initials(name) {
       .map((part) => part[0])
       .join('')
       .toUpperCase() || name.slice(0, 2).toUpperCase()
-  );
-}
-
-function ClubMark({ clubId, name, media }) {
-  const source = media?.clubs?.[clubId]?.src;
-  const [failed, setFailed] = useState(false);
-  useEffect(() => setFailed(false), [source]);
-  return source && !failed ? (
-    <img
-      className="league-club-mark"
-      src={assetUrl(source)}
-      alt=""
-      loading="lazy"
-      onError={() => setFailed(true)}
-    />
-  ) : (
-    <span className="league-club-mark league-club-mark-fallback" aria-hidden="true">
-      {initials(name)}
-    </span>
   );
 }
 
@@ -59,7 +41,7 @@ function PlayerPhoto({ player, media }) {
   );
 }
 
-function PlayerCard({ player, media }) {
+function PlayerCard({ player, media, club }) {
   const credits = media?.players?.[player.player_id];
   return (
     <article className="league-player-card">
@@ -71,6 +53,16 @@ function PlayerCard({ player, media }) {
         </p>
         <p>
           {player.goals} goals · {player.assists} assists
+        </p>
+        <p className="league-player-club">
+          <ClubBadge
+            clubId={club.club_id}
+            name={club.name}
+            size={16}
+            nameAdjacent
+            media={media}
+          />
+          <span>{club.name}</span>
         </p>
         {credits?.source_page && (
           <a
@@ -256,13 +248,20 @@ export default function LeagueExplorer() {
                 <button
                   type="button"
                   className={Number(clubId) === club.club_id ? 'selected' : ''}
+                  data-club-id={club.club_id}
                   aria-pressed={Number(clubId) === club.club_id}
                   onClick={() => {
                     setClubId(club.club_id);
                     setSearch('');
                   }}
                 >
-                  <ClubMark clubId={club.club_id} name={club.name} media={media} />
+                  <ClubBadge
+                    clubId={club.club_id}
+                    name={club.name}
+                    size={24}
+                    nameAdjacent
+                    media={media}
+                  />
                   <span>{club.name}</span>
                   <small>{club.player_count}</small>
                 </button>
@@ -276,7 +275,13 @@ export default function LeagueExplorer() {
             <>
               <div className="league-roster-head">
                 <div className="league-roster-title">
-                  <ClubMark clubId={activeClub.club_id} name={activeClub.name} media={media} />
+                  <ClubBadge
+                    clubId={activeClub.club_id}
+                    name={activeClub.name}
+                    size={48}
+                    nameAdjacent
+                    media={media}
+                  />
                   <div>
                     <span className="eyebrow">
                       {seasonYear}/{String(seasonYear + 1).slice(-2)}
@@ -299,7 +304,12 @@ export default function LeagueExplorer() {
               </div>
               <div className="league-player-grid">
                 {filteredPlayers.map((player) => (
-                  <PlayerCard key={player.player_id} player={player} media={media} />
+                  <PlayerCard
+                    key={player.player_id}
+                    player={player}
+                    media={media}
+                    club={activeClub}
+                  />
                 ))}
                 {!filteredPlayers.length && (
                   <p>No players match that search in this season’s records.</p>
@@ -320,7 +330,13 @@ export default function LeagueExplorer() {
                     type="button"
                     onClick={() => setClubId(club.club_id)}
                   >
-                    <ClubMark clubId={club.club_id} name={club.name} media={media} />
+                    <ClubBadge
+                      clubId={club.club_id}
+                      name={club.name}
+                      size={24}
+                      nameAdjacent
+                      media={media}
+                    />
                     {club.name}
                   </button>
                 ))}
@@ -342,17 +358,17 @@ export default function LeagueExplorer() {
           image.
         </p>
         <p>
-          Club crests come from the{' '}
+          Club badges use ID-derived neutral monograms by default. Source-page metadata is
+          retained for review, but crest artwork is not packaged or requested. Club marks
+          remain trademarks of their owners. See the{' '}
           <a
             href="https://github.com/JoseArroyave/football-logos"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
-            JoseArroyave football-logos repository
-          </a>
-          , which states the assets are free for personal and commercial projects. Club marks
-          remain trademarks of their owners; they are shown only to identify clubs, not to
-          imply endorsement.
+            JoseArroyave football-logos source repository
+          </a>{' '}
+          for source context.
         </p>
         <p>
           Portraits link to their Wikimedia Commons file pages with author and licence details.

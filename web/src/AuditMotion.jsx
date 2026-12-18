@@ -4,6 +4,7 @@ import { ArrowRight, Play, Pause, X } from 'lucide-react';
 import { aggregateClubs, integer, money, seasonLabel } from './analytics';
 import { buildSpendRace } from './spend-race';
 import { useMotionPreferences, useSharedInterval } from './Motion';
+import ClubBadge from './ClubBadge';
 import './audit-motion.css';
 
 function sumFeeTotals(rows) {
@@ -110,7 +111,10 @@ function BarRace({ rows }) {
       >
         {leaders.map((club, index) => (
           <div className="race-bar-row" key={club.club_id} data-rank={index + 1}>
-            <span className="race-club-name">{club.club_name}</span>
+            <span className="race-club-name">
+              <ClubBadge clubId={club.club_id} name={club.club_name} size={24} nameAdjacent />
+              <span>{club.club_name}</span>
+            </span>
             <div className="race-bar-track" aria-hidden="true">
               <span
                 className="race-bar-fill"
@@ -171,7 +175,15 @@ function BarRace({ rows }) {
             <tbody>
               {frame.clubs.map((club) => (
                 <tr key={club.club_id}>
-                  <th scope="row">{club.club_name}</th>
+                  <th scope="row">
+                    <ClubBadge
+                      clubId={club.club_id}
+                      name={club.club_name}
+                      size={16}
+                      nameAdjacent
+                    />{' '}
+                    {club.club_name}
+                  </th>
                   <td className="audit-tabular">{money(club.spend, 2)}</td>
                   <td className="audit-tabular">{integer(club.unknown)}</td>
                   <td className="audit-tabular">{integer(club.movements)}</td>
@@ -261,7 +273,17 @@ function FindingsStory({ data }) {
           </StoryFinding>
           <StoryFinding
             index={1}
-            title={`${clubs[0]?.club_name ?? 'No club'} leads known recorded spend`}
+            title={
+              <>
+                <ClubBadge
+                  clubId={clubs[0]?.club_id}
+                  name={clubs[0]?.club_name}
+                  size={16}
+                  nameAdjacent
+                />{' '}
+                {clubs[0]?.club_name ?? 'No club'} leads known recorded spend
+              </>
+            }
             caveat="Only known recorded fees are summed. Unobserved fees are not treated as zero, and spending is not evidence of waste or value."
             onActive={setActiveFinding}
           >
@@ -309,7 +331,15 @@ function FindingsStory({ data }) {
             <h4>Top seven · known recorded spend</h4>
             {clubs.map((club) => (
               <div className="audit-story-bar" key={club.club_id}>
-                <span>{club.club_name}</span>
+                <span className="audit-story-club">
+                  <ClubBadge
+                    clubId={club.club_id}
+                    name={club.club_name}
+                    size={16}
+                    nameAdjacent
+                  />
+                  <span>{club.club_name}</span>
+                </span>
                 <div className="audit-story-track" aria-hidden="true">
                   <i
                     data-story-fill={active === 1 ? 'true' : 'false'}

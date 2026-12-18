@@ -1,0 +1,28 @@
+{
+  "transfers": [
+    {
+      "player_name": "Clean Signing",
+      "from_club": "Club A",
+      "to_club": "Club B",
+      "fee_eur_m": 20,
+      "market_value_eur_m": 20,
+      "age": 25,
+      "position": "CM",
+      "contract_expiry": 2028,
+      "transfer_date": "2025-07-01",
+      "agent_fee_eur_m": 1.0
+    },
+    {
+      "player_name": "Overpaid Striker",
+      "from_club": "Club C",
+      "to_club": "Club D",
+      "fee_eur_m": 60,
+      "market_value_eur_m": 20,
+      "age": 26,
+      "position": "ST",
+      "contract_expiry": 2028,
+      "transfer_date": "2025-07-02",
+      "agent_fee_eur_m": 6.0
+    }
+  ]
+}

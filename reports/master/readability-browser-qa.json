@@ -1,0 +1,24 @@
+{
+  "passed": 17,
+  "checks": [
+    "320px ranking headers font size is at least 10px",
+    "320px spend chart labels font size is at least 10px",
+    "320px chart caption font size is at least 10px",
+    "320px page has no horizontal overflow",
+    "390px ranking headers font size is at least 10px",
+    "390px spend chart labels font size is at least 10px",
+    "390px chart caption font size is at least 10px",
+    "390px page has no horizontal overflow",
+    "768px ranking headers font size is at least 8px",
+    "768px spend chart labels font size is at least 8px",
+    "768px chart caption font size is at least 8px",
+    "768px page has no horizontal overflow",
+    "1440px ranking headers font size is at least 8px",
+    "1440px spend chart labels font size is at least 8px",
+    "1440px chart caption font size is at least 8px",
+    "1440px page has no horizontal overflow",
+    "No uncaught browser JavaScript errors"
+  ],
+  "errors": [],
+  "renderer": "Chromium software rendering; not a physical-device benchmark"
+}

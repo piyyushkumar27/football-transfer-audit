@@ -1,0 +1,64 @@
+{
+  "environment": "Playwright Chromium against local Vite production preview; software-rendered WebGL where applicable, not physical-device performance",
+  "suiteCount": 14,
+  "passed": 14,
+  "failed": 0,
+  "suites": [
+    {
+      "name": "animation_v2_smoke.py",
+      "result": "pass"
+    },
+    {
+      "name": "audit_motion_smoke.py",
+      "result": "pass"
+    },
+    {
+      "name": "browser_smoke.py",
+      "result": "pass"
+    },
+    {
+      "name": "contrast_browser_smoke.py",
+      "result": "pass"
+    },
+    {
+      "name": "effects_mode_smoke.py",
+      "result": "pass"
+    },
+    {
+      "name": "league_explorer_smoke.py",
+      "result": "pass"
+    },
+    {
+      "name": "methodology_smoke.py",
+      "result": "pass"
+    },
+    {
+      "name": "motion_smoke.py",
+      "result": "pass"
+    },
+    {
+      "name": "performance_smoke.py",
+      "result": "pass"
+    },
+    {
+      "name": "redesign_smoke.py",
+      "result": "pass"
+    },
+    {
+      "name": "street_smoke.py",
+      "result": "pass"
+    },
+    {
+      "name": "three_lazy_smoke.py",
+      "result": "pass"
+    },
+    {
+      "name": "vibrant_app_smoke.py",
+      "result": "pass"
+    },
+    {
+      "name": "wow_smoke.py",
+      "result": "pass"
+    }
+  ]
+}

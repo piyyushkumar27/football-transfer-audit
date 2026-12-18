@@ -408,3 +408,17 @@ html[data-motion='off'] .audit-motion .audit-correlation-cell > i {
     grid-template-columns: repeat(4, minmax(45px, 1fr));
   }
 }
+.race-club-name,
+.audit-story-club {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+}
+.race-club-name > span:last-child,
+.audit-story-club > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

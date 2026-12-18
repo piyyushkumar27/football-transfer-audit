@@ -1,0 +1,9 @@
+{
+  "fee_deviation_threshold": 0.5,
+  "agent_fee_threshold": 0.1,
+  "expiring_contract_years": 1,
+  "senior_age": 32,
+  "young_age": 18,
+  "mega_transfer_eur_m": 50.0,
+  "high_value_free_eur_m": 10.0
+}
