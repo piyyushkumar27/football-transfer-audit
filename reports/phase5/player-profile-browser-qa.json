@@ -1,0 +1,27 @@
+{
+  "passed": 20,
+  "checks": [
+    "Player profile module is not requested on the initial page load",
+    "Player profile module loads only after an explicit profile request",
+    "Unlisted portrait uses initials and does not match by name",
+    "Unknown-fee profile is matched by player ID and does not display a zero amount",
+    "Profile valuation chart and exact-value table have identical source-row counts",
+    "Portrait rights/caveat and credits link are present",
+    "Shift+Tab from the first modal control wraps to the last",
+    "Keyboard focus stays in the modal and Escape closes/restores focus",
+    "Recorded zero-fee profile is visibly distinct from unknown fees",
+    "January shortlist profile uses dated pipeline fields and labels its observed club as historical",
+    "Twin finder opens a profile with only its dated per-90 source fields",
+    "320px profile keeps the document free of horizontal overflow",
+    "320px profile dialog remains inside the viewport",
+    "390px profile keeps the document free of horizontal overflow",
+    "390px profile dialog remains inside the viewport",
+    "768px profile keeps the document free of horizontal overflow",
+    "768px profile dialog remains inside the viewport",
+    "1440px profile keeps the document free of horizontal overflow",
+    "1440px profile dialog remains inside the viewport",
+    "No uncaught browser errors"
+  ],
+  "errors": [],
+  "renderer": "Chromium software rendering; not a physical-device benchmark"
+}

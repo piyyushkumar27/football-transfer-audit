@@ -33,6 +33,7 @@ class DashboardExportTests(unittest.TestCase):
         january=self.payload['january']
         self.assertEqual(len(transfers),384)
         self.assertEqual(len(january),4102)
+        self.assertTrue(all(row.get('player_id') is not None for row in transfers))
         self.assertTrue(all(row.get('from_club_id') is not None and row.get('to_club_id') is not None for row in transfers))
         self.assertTrue(all(row.get('last_observed_club_id') is not None for row in january))
         self.assertTrue(all(isinstance(row['from_club_id'],int) and isinstance(row['to_club_id'],int) for row in transfers))

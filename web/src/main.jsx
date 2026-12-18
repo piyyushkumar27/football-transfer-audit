@@ -71,6 +71,7 @@ const TrendChart = lazy(() => import('./Charts').then((m) => ({ default: m.Trend
 const TwinRadar = lazy(() => import('./Charts').then((m) => ({ default: m.TwinRadar })));
 const AuditMotion = lazy(() => import('./AuditMotion'));
 const LeagueExplorer = lazy(() => import('./LeagueExplorer'));
+const PlayerProfile = lazy(() => import('./PlayerProfile'));
 const tabs = [
   ['overview', 'The audit'],
   ['leagues', 'Leagues'],
@@ -409,8 +410,17 @@ function App() {
     [mobile, setMobile] = useState(false),
     [method, setMethod] = useState(false),
     [saved, setSaved] = useState([]),
-    [cinema, setCinema] = useState(false);
+    [cinema, setCinema] = useState(false),
+    [profileId, setProfileId] = useState(null),
+    [profileTwin, setProfileTwin] = useState(null);
   const cinemaTrigger = useRef(null);
+  const profileReturnFocus = useRef(null);
+  const openPlayerProfile = useCallback((playerId, supplementalTwin = null) => {
+    if (playerId == null) return;
+    profileReturnFocus.current = document.activeElement;
+    setProfileId(playerId);
+    setProfileTwin(supplementalTwin);
+  }, []);
   const closeCinema = useCallback(() => {
     setCinema(false);
     setTimeout(() => cinemaTrigger.current?.focus({ preventScroll: true }), 0);
@@ -558,15 +568,20 @@ function App() {
                   cinemaOpen={cinema}
                 />
               ) : tab === 'deals' ? (
-                <Deals data={data} />
+                <Deals data={data} onOpenProfile={openPlayerProfile} />
               ) : tab === 'twins' ? (
-                <Twins />
+                <Twins onOpenProfile={openPlayerProfile} />
               ) : tab === 'matchday' ? (
                 <Suspense fallback={<ChartLoading />}>
                   <Matchday data={data} />
                 </Suspense>
               ) : (
-                <January data={data} saved={saved} setSaved={setSaved} />
+                <January
+                  data={data}
+                  saved={saved}
+                  setSaved={setSaved}
+                  onOpenProfile={openPlayerProfile}
+                />
               )}
             </motion.div>
           </AnimatePresence>
@@ -656,6 +671,26 @@ function App() {
           </a>
         </p>
       </footer>
+      {profileId != null && data && (
+        <Suspense
+          fallback={
+            <div className="player-profile-loading" role="status">
+              Opening data profile…
+            </div>
+          }
+        >
+          <PlayerProfile
+            playerId={profileId}
+            data={data}
+            supplementalTwin={profileTwin}
+            onClose={() => {
+              setProfileId(null);
+              setProfileTwin(null);
+            }}
+            returnFocusRef={profileReturnFocus}
+          />
+        </Suspense>
+      )}
     </>
   );
 }
@@ -1365,6 +1400,20 @@ function KPI({ label, value, format, note, icon }) {
 function ChartLoading() {
   return <div className="chart-loading">Loading chart…</div>;
 }
+function ProfileTrigger({ playerId, name, onOpen, supplementalTwin }) {
+  return playerId == null ? (
+    <>{name}</>
+  ) : (
+    <button
+      type="button"
+      className="profile-open-link"
+      aria-label={`View data profile for ${name}`}
+      onClick={() => onOpen(playerId, supplementalTwin)}
+    >
+      {name}
+    </button>
+  );
+}
 function PageTitle({ index, title, accent, description, tag }) {
   return (
     <section className="page-title">
@@ -1381,7 +1430,7 @@ function PageTitle({ index, title, accent, description, tag }) {
     </section>
   );
 }
-function Deals({ data }) {
+function Deals({ data, onOpenProfile }) {
   const [search, setSearch] = useState(''),
     [club, setClub] = useState('all'),
     [mode, setMode] = useState('positive'),
@@ -1527,7 +1576,13 @@ function Deals({ data }) {
               </span>
               <span className="rank-no">{String(i + 1).padStart(2, '0')}</span>
             </div>
-            <h3>{r.player_name}</h3>
+            <h3>
+              <ProfileTrigger
+                playerId={r.player_id}
+                name={r.player_name}
+                onOpen={onOpenProfile}
+              />
+            </h3>
             <p className="small-muted deal-club-route">
               <ClubBadge
                 clubId={r.from_club_id}
@@ -1580,7 +1635,7 @@ function Deals({ data }) {
     </>
   );
 }
-function Twins() {
+function Twins({ onOpenProfile }) {
   const [pool, setPool] = useState(null),
     [error, setError] = useState(''),
     [search, setSearch] = useState(''),
@@ -1657,7 +1712,16 @@ function Twins() {
               <div className="panel twin-feature">
                 <div>
                   <span className="eyebrow">REFERENCE PLAYER</span>
-                  <h2>{q?.player_name}</h2>
+                  {q && (
+                    <h2>
+                      <ProfileTrigger
+                        playerId={q.player_id}
+                        name={q.player_name}
+                        onOpen={onOpenProfile}
+                        supplementalTwin={q}
+                      />
+                    </h2>
+                  )}
                   <p className="muted">
                     {integer(q?.minutes_365d)} observed minutes. Not league-adjusted.
                   </p>
@@ -1691,7 +1755,19 @@ function Twins() {
               <div>
                 <span className="eyebrow">HEAD TO HEAD / PER 90</span>
                 <h3>
-                  {q.player_name} <span className="muted">vs</span> {twin.player_name}
+                  <ProfileTrigger
+                    playerId={q.player_id}
+                    name={q.player_name}
+                    onOpen={onOpenProfile}
+                    supplementalTwin={q}
+                  />{' '}
+                  <span className="muted">vs</span>{' '}
+                  <ProfileTrigger
+                    playerId={twin.player_id}
+                    name={twin.player_name}
+                    onOpen={onOpenProfile}
+                    supplementalTwin={twin}
+                  />
                 </h3>
                 <p className="small-muted">
                   Radar is pair-normalized for display only. Actual cosine uses population
@@ -1738,7 +1814,7 @@ function Twins() {
     </>
   );
 }
-function January({ data, saved, setSaved }) {
+function January({ data, saved, setSaved, onOpenProfile }) {
   const [budget, setBudget] = useState(30),
     [age, setAge] = useState(35),
     [search, setSearch] = useState(''),
@@ -1866,7 +1942,13 @@ function January({ data, saved, setSaved }) {
                     {saved.includes(p.player_id) ? <Check size={15} /> : <span>+</span>}
                   </button>
                 </div>
-                <h3>{p.player_name}</h3>
+                <h3>
+                  <ProfileTrigger
+                    playerId={p.player_id}
+                    name={p.player_name}
+                    onOpen={onOpenProfile}
+                  />
+                </h3>
                 <p className="small-muted">
                   {Math.floor(p.age_years)} years · {integer(p.minutes_365d)} observed min
                 </p>

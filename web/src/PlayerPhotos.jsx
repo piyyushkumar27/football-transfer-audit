@@ -13,14 +13,15 @@ export function PortraitProvider({ children }) {
   }, []);
   return <Portraits.Provider value={photos}>{children}</Portraits.Provider>;
 }
-export function PlayerPhoto({ id, name, className = '', eager = false }) {
+export function PlayerPhoto({ id, name, className = '', eager = false, strictId = false }) {
   const photos = useContext(Portraits),
     [failed, setFailed] = useState(false);
   const entry = useMemo(() => {
     if (id && photos[id]) return photos[id];
+    if (strictId) return null;
     const matches = Object.values(photos).filter((p) => p.name === name);
     return matches.length === 1 ? matches[0] : null;
-  }, [id, name, photos]);
+  }, [id, name, photos, strictId]);
   useEffect(() => setFailed(false), [entry?.src]);
   return (
     <div className={'player-photo ' + className}>
