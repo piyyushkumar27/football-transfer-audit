@@ -9,6 +9,9 @@ This is an evidence-first audit of recorded fees and model-based player-value es
 **Source:** [github.com/piyyushkumar27/football-transfer-audit](https://github.com/piyyushkumar27/football-transfer-audit)
 
 ## Status
+Latest re-check (18 Dec 2026): 35 frontend Node tests pass, the Prettier check passes and the
+production build succeeds. The Python tests and browser smoke suites were not re-run for this
+check; the per-phase counts below are historical.
 Phases 1–8 cover the data audit, SQL, ML, recruitment tools, React dashboard, 3D/motion,
 Matchday edition and the two-league season explorer. The static app is deployed to GitHub Pages;
 commits to `main` trigger a rebuild through `.github/workflows/deploy-pages.yml`.
