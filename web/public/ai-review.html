@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2448ed" />
+    <meta
+      name="description"
+      content="A JavaScript-free review brief for the Football Transfer Audit: project scope, findings, model, data limits and rendered website screenshots."
+    />
+    <meta property="og:title" content="Football Transfer Audit — Project Review Brief" />
+    <meta
+      property="og:description"
+      content="14 seasons of recorded Premier League transfer fees, a two-league player explorer, a chronological player-value model and transparent limitations."
+    />
+    <title>Football Transfer Audit — Project Review Brief</title>
+    <style>
+      :root{font-family:Arial,Helvetica,sans-serif;color:#20242b;background:#f5f6f8;line-height:1.65;font-synthesis:none}
+      *{box-sizing:border-box}body{margin:0}a{color:#2448ed}header{position:static;height:auto;max-width:100%;padding:40px 22px 30px;background:#fff;border-bottom:3px solid #2448ed}
+      main{width:min(960px,calc(100% - 32px));margin:28px auto 60px;padding:0}h1{margin:5px 0 10px;font-size:clamp(32px,6vw,56px);line-height:1.05;letter-spacing:-1.7px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.5px;color:#2448ed}header p{max-width:760px;margin:0;color:#505864}.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.links a{display:inline-block;border:1px solid #2448ed;border-radius:4px;padding:9px 12px;font-weight:700;text-decoration:none}.links a:hover{background:#2448ed;color:white}
+      section{margin:18px 0;padding:22px;background:#fff;border:1px solid #d1d5dc;border-radius:5px}h2{margin:0 0 12px;font-size:23px;line-height:1.2}h3{margin:18px 0 6px;font-size:16px}p{margin:8px 0;color:#454b55}ul{margin:8px 0;padding-left:22px;color:#454b55}li{margin:6px 0}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:15px}.metric{padding:14px;background:#f0f2f5;border-left:3px solid #2448ed}.metric strong{display:block;font-size:20px}.metric span{font-size:12px;color:#59616d}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{text-align:left;padding:9px;border-bottom:1px solid #d9dde4;font-size:14px}th{background:#f0f2f5}.note{padding:12px 14px;background:#f0f4fb;border-left:3px solid #2448ed;color:#27364f}.small{font-size:13px;color:#59616d}footer{max-width:960px;margin:0 auto 42px;padding:18px 0;color:#59616d;font-size:13px;border-top:1px solid #d1d5dc}
+      @media(max-width:640px){header{padding:28px 18px 23px}main{width:calc(100% - 24px);margin-top:14px}section{padding:16px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}th,td{font-size:12px;padding:7px}}
+    </style>
+  </head>
+  <body>
+    <header>
+      <span class="eyebrow">A JAVASCRIPT-FREE PROJECT BRIEF</span>
+      <h1>Football Transfer Audit</h1>
+      <p>
+        An evidence-first football data project asking where recorded Premier League transfer
+        money went and what the available evidence says about results and estimated player values.
+        This brief is static HTML so text-only readers can inspect the project without running React.
+      </p>
+      <div class="links">
+        <a href="./">Open the interactive website</a>
+        <a href="https://github.com/piyyushkumar27/football-transfer-audit">View the source on GitHub</a>
+        <a href="./ai-review-captures.pdf">Open rendered desktop and mobile screenshots (PDF)</a>
+      </div>
+    </header>
+    <main>
+      <section aria-labelledby="scope">
+        <h2 id="scope">Project scope</h2>
+        <p>
+          The transfer-fee audit covers Premier League seasons 2012/13 through 2025/26. A separate
+          Leagues explorer covers both the Premier League and La Liga across the same 14 seasons.
+          Its player lists are appearance-backed, not official registration lists.
+        </p>
+        <div class="metrics">
+          <div class="metric"><strong>14</strong><span>seasons · 2012/13–2025/26</span></div>
+          <div class="metric"><strong>3,551</strong><span>Premier League candidate movements</span></div>
+          <div class="metric"><strong>70</strong><span>club marks for 37 PL and 33 La Liga clubs</span></div>
+          <div class="metric"><strong>5,143</strong><span>league-specific distinct-player counts (2,466 PL + 2,677 La Liga; some appear in both)</span></div>
+        </div>
+      </section>
+      <section aria-labelledby="fees">
+        <h2 id="fees">Recorded-fee audit</h2>
+        <p>
+          The project preserves three different source states. A numeric zero is not recoded as
+          missing; an unknown fee is never filled with zero. The source does not reliably identify
+          loans versus permanent transfers, so transfer rows are candidates, not verified signings.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Measure</th><th>Current audit snapshot</th><th>How to interpret it</th></tr></thead>
+            <tbody>
+              <tr><td>Known positive-fee movements</td><td>1,238</td><td>Recorded amounts only</td></tr>
+              <tr><td>Numeric-zero movements</td><td>2,000</td><td>Could include several movement types</td></tr>
+              <tr><td>Unknown-fee movements</td><td>313</td><td>Missing stays missing</td></tr>
+              <tr><td>Known nominal incoming fees</td><td>€24.56bn</td><td>Not net spend or total squad cost</td></tr>
+              <tr><td>Spend / points correlation</td><td>0.319</td><td>Association only; not causation</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">
+          Wages, add-ons and complete deal economics are not included. Match points are counted as
+          3/1/0 and do not account for official deductions. Nominal euros are not inflation-adjusted.
+        </p>
+      </section>
+      <section aria-labelledby="model">
+        <h2 id="model">Player-value model</h2>
+        <p>
+          A chronological gradient-boosting model estimates Transfermarkt’s market-value estimate
+          at a valuation date. It does not predict transfer fees, realized sale prices or player
+          ability as independent ground truth. Transfer fees are not model features.
+        </p>
+        <ul>
+          <li>Inputs use strictly earlier values, age, and earlier appearance-based minutes, goals, assists and cards.</li>
+          <li>Chronological split: train 2013–2023, select using 2024, test on held-out 2025 rows.</li>
+          <li>2025 held-out mean absolute error: €489,436; previous-value baseline: €537,817.</li>
+          <li>Errors are averages, not individual confidence intervals; model gaps are not proof of bargains, waste or fraud.</li>
+        </ul>
+      </section>
+      <section aria-labelledby="rosters">
+        <h2 id="rosters">League and player explorer</h2>
+        <p>
+          There are 20 clubs in every displayed league-season: 37 distinct Premier League clubs and
+          33 distinct La Liga clubs across the span. The explorer contains 2,466 distinct Premier
+          League players and 2,677 La Liga players with recorded appearances. A missing name does
+          not prove a player was not registered or involved.
+        </p>
+        <p>
+          Club marks are shown before club names. Player portraits use locally stored images whose
+          identities and free/public-domain Commons licences were checked; each catalogue record
+          retains creator, source page and licence. Coverage is partial: 897/2,466 Premier League
+          players and 584/2,677 La Liga players. Unverified players use initials. Club marks remain
+          their owners’ trademarks.
+        </p>
+      </section>
+      <section aria-labelledby="limits">
+        <h2 id="limits">What the project cannot conclude</h2>
+        <ul>
+          <li>High spend does not by itself mean poor recruitment or waste.</li>
+          <li>Recorded fees are incomplete deal economics and are not net spend.</li>
+          <li>Zero-fee rows do not establish a free permanent transfer.</li>
+          <li>Market-value estimates are not transaction prices or independent ground truth.</li>
+          <li>Correlations, model errors and club points do not establish the causal effect of an individual signing.</li>
+          <li>Appearance-backed rosters are not complete official squad lists.</li>
+        </ul>
+      </section>
+      <section aria-labelledby="technology">
+        <h2 id="technology">Implementation and verification</h2>
+        <p>
+          Data cleaning, joins and modelling are documented in Python and SQL reports. The interactive
+          frontend is built with React and Vite. The app includes spending visualisations, deal-value
+          comparisons, player matching tools, a Matchday experience and the two-league explorer.
+        </p>
+        <ul>
+          <li>35 automated frontend unit tests passed.</li>
+          <li>42 League Explorer browser checks cover every league-season, image credits, fallbacks and responsive widths.</li>
+          <li>Method-page browser checks cover 320px, 390px, 768px and 1440px layouts.</li>
+        </ul>
+      </section>
+      <section aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <ul>
+          <li>Transfer, player, club, match, appearance and valuation data: Kaggle <em>davidcariboo/player-scores</em>, which attributes the underlying records to Transfermarkt.</li>
+          <li>Player-photo identity and licence metadata: Wikidata and Wikimedia Commons; per-image credits are in the public media catalogue.</li>
+          <li>Club-logo assets: public JoseArroyave/football-logos repository, with a trademark caveat.</li>
+        </ul>
+        <p>Unknowns remain unknown; model estimates remain estimates.</p>
+      </section>
+    </main>
+    <footer>
+      Static review brief for text-only readers. For visual review, use the linked PDF; for interaction, open the live app.
+    </footer>
+  </body>
+</html>
