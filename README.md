@@ -6,7 +6,7 @@ This is an evidence-first audit of recorded fees and model-based player-value es
 
 **Live demo:** [piyyushkumar27.github.io/football-transfer-audit](https://piyyushkumar27.github.io/football-transfer-audit/)
 
-**Source:** [github.com/piyyushkumar27/football-transfer-audit](https://github.com/piyyushkumar27/football-transfer-audit)
+**Source repository:** GitHub URL not verified; no clickable repository link is published.
 
 ## Status
 Latest re-check (18 Dec 2026): 35 frontend Node tests pass, the Prettier check passes and the
