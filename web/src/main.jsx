@@ -280,9 +280,14 @@ function App() {
   const { reduced, compact } = useMotionPreferences();
   const [data, setData] = useState(null),
     [error, setError] = useState(''),
-    [tab, setTab] = useState(() =>
-      new URLSearchParams(location.search).has('director') ? 'matchday' : 'overview',
-    ),
+    [tab, setTab] = useState(() => {
+      const params = new URLSearchParams(location.search);
+      return params.get('view') === 'method'
+        ? 'methodology'
+        : params.has('director')
+          ? 'matchday'
+          : 'overview';
+    }),
     [mobile, setMobile] = useState(false),
     [method, setMethod] = useState(false),
     [saved, setSaved] = useState([]),
