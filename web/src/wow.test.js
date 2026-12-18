@@ -61,8 +61,11 @@ test('share payload restores only a valid budget-compliant squad', () => {
   ])
     assert.deepEqual(parseSquad(x, pool), []);
 });
-test('contact placeholders never become a fabricated addressed email', () => {
-  assert.equal(emailDraft(portfolio.email), null);
+test('supplied analyst contact links are active and missing résumé stays a placeholder', () => {
+  assert.ok(emailDraft(portfolio.email).startsWith(`mailto:${portfolio.email}?`));
+  assert.equal(portfolio.linkedin, 'https://www.linkedin.com/in/piyush-kumar-48ba6344a/');
+  assert.equal(portfolio.github, 'https://github.com/piyyushkumar27');
+  assert.equal(portfolio.resume, '');
   assert.equal(emailDraft('not an address'), null);
   assert.ok(emailDraft('test@example.com').startsWith('mailto:test@example.com?'));
   assert.ok(Object.values(portfolio.skillRatings).every((x) => x === null));
