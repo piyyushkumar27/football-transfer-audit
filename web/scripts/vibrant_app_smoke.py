@@ -1,4 +1,5 @@
 """Responsive and rendered-state QA for the Step 7 vibrant application palette."""
+import os
 import json
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
@@ -11,7 +12,7 @@ with sync_playwright() as p:
     browser=p.chromium.launch()
     page=browser.new_page(viewport={'width':1440,'height':900},reduced_motion='reduce')
     page.on('pageerror',lambda e:errors.append(str(e)))
-    page.goto('http://127.0.0.1:5173',wait_until='networkidle')
+    page.goto(os.environ.get('BASE_URL', 'http://127.0.0.1:5173'),wait_until='networkidle')
     for view,selector in VIEWS:
         if view!='The audit':
             page.get_by_role('button',name=view,exact=True).click()

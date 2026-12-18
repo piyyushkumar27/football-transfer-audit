@@ -1,5 +1,5 @@
 {
-  "base_url": "http://127.0.0.1:5173",
+  "base_url": "http://127.0.0.1:5176",
   "renderer": "Chromium software WebGL; no real-device FPS benchmark",
   "checks_passed": [
     "Automatic desktop WebGL hero renders while visible",

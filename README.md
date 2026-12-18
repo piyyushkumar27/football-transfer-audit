@@ -5,9 +5,9 @@ Guiding question: **Where did Premier League transfer money go, and what did it 
 This is an evidence-first audit of recorded fees and model-based player-value estimates—not a verdict that any club or transfer was wasteful. Spending is not the same as value, and a model estimate is not proof of transfer success or failure.
 
 ## Status
-Phases 1–7 complete: data audit, SQL, ML, recruitment tools, React dashboard, 3D/motion
-and the interactive Matchday edition.
-Phase 8 final README and public deployment are not started.
+Phases 1–8 cover the data audit, SQL, ML, recruitment tools, React dashboard, 3D/motion,
+Matchday edition and the two-league season explorer. This is a local development build;
+public source publishing and live deployment are separate steps. The app has not been deployed.
 
 ## Laptop setup
 Install Python 3.11/3.12 and Git. Unzip this project and open a terminal in its folder.
@@ -350,7 +350,35 @@ python web/scripts/wow_smoke.py
 ```
 Detailed scope and limitations: `reports/phase7/phase7_delivery.md`. The font's SIL
 Open Font License is in `web/public/fonts/OFL.txt`; no runtime third-party font request.
-Public deployment and final portfolio README polishing remain Phase 8.
+Public deployment is intentionally not part of this source release.
 
 ### Editorial visual revision
-The interface now uses an ivory / midnight / copper editorial theme, a procedural football ground, rotating sourced player photocards and a kick interaction. See [redesign notes, validation and image-rights caveats](reports/redesign/README.md). Confirm portrait reuse rights before public deployment; dataset licensing is not a license to third-party photography.
+The interface now uses an ivory / midnight / copper editorial theme, a procedural football ground, rotating sourced player photocards and a kick interaction. See [redesign notes, validation and image-rights caveats](reports/redesign/README.md). Dataset licensing is not a license to third-party photography.
+
+## Phase 8: League explorer and media catalogue
+The app includes an appearance-backed club and player explorer for the **Premier League and La Liga**, covering 2012/13–2025/26 (14 seasons). It contains 20 clubs per league-season, 37 distinct Premier League clubs, 33 distinct La Liga clubs, 2,466 and 2,677 distinct players with recorded appearances respectively. These are not official squad-registration lists; a player absent from the appearance data may still have been registered.
+
+The explorer displays club marks before names. The local catalogue contains 70 club SVGs and 1,333 player thumbnails verified against Wikimedia Commons metadata, with per-photo source, credit and licence details retained. Coverage is partial (897/2,466 Premier League players; 584/2,677 La Liga players); unverified portraits use initials. Club marks remain their owners’ trademarks. See [`reports/media/README.md`](reports/media/README.md) for source notes, coverage and rights caveats.
+
+### Run the web app
+The static data needed by the app is included, so no Kaggle download or Python data pipeline is required just to run the site:
+
+```bash
+cd web
+npm ci
+npm run dev -- --port 5175
+```
+Open `http://localhost:5175`. To verify the frontend:
+
+```bash
+npm test
+npm run build
+```
+
+The league browser smoke test also needs Playwright installed in Python and the web server running:
+
+```bash
+python scripts/league_explorer_smoke.py
+```
+
+The League Explorer uses React/Vite; model and data preparation are documented in earlier phases. No deployment is included in this repository setup.

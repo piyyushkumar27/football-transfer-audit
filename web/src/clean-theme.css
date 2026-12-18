@@ -419,6 +419,27 @@ footer a:hover {
     padding-inline: 7px;
   }
 }
+.data-motion-launch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 28px 0;
+  padding: 12px 16px;
+  border: 1px solid #b5c5e8;
+  border-left: 3px solid var(--v-cobalt);
+  background: #f8f9fb;
+  color: #173e89;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.data-motion-launch:hover {
+  background: #edf2fb;
+}
+.data-motion-launch:focus-visible {
+  outline: 3px solid #17469e;
+  outline-offset: 3px;
+}
 .street-sticker {
   background: #fff;
   color: var(--v-cobalt);
@@ -486,5 +507,75 @@ footer a:hover {
 @media (prefers-reduced-motion: reduce) {
   .story-chapter::before {
     transition: none;
+  }
+}
+
+.analysis-faq {
+  margin: 30px 0 24px;
+  padding-top: 24px;
+  border-top: 1px solid #d1d5dc;
+}
+.analysis-faq-heading h3 {
+  margin: 8px 0 5px;
+  color: var(--v-ink);
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.15;
+}
+.analysis-faq-heading > p {
+  margin: 0;
+  color: #59616d;
+  font-size: 12px;
+}
+.analysis-faq-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+.analysis-faq-list details {
+  min-width: 0;
+  border: 1px solid #d1d5dc;
+  background: #fff;
+}
+.analysis-faq-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 15px;
+  color: var(--v-ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.45;
+  cursor: pointer;
+  list-style: none;
+}
+.analysis-faq-list summary::-webkit-details-marker {
+  display: none;
+}
+.analysis-faq-list summary::after {
+  flex: 0 0 auto;
+  color: var(--v-cobalt);
+  font-size: 18px;
+  font-weight: 400;
+  content: '+';
+}
+.analysis-faq-list details[open] summary::after {
+  content: '−';
+}
+.analysis-faq-list summary:focus-visible {
+  outline: 2px solid var(--v-cobalt);
+  outline-offset: -2px;
+}
+.analysis-faq-list details p {
+  margin: 0;
+  padding: 0 15px 15px;
+  color: #505864;
+  font-size: 12px;
+  line-height: 1.65;
+}
+@media (max-width: 720px) {
+  .analysis-faq-list {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

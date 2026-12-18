@@ -1,0 +1,320 @@
+{
+  "11": {
+    "id": "Q9617",
+    "label": "Arsenal F.C.",
+    "description": "association football club in London, England"
+  },
+  "29": {
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "31": {
+    "id": "Q1130849",
+    "label": "Liverpool F.C.",
+    "description": "association football club in Liverpool, England"
+  },
+  "148": {
+    "id": "Q18741",
+    "label": "Tottenham Hotspur F.C.",
+    "description": "association football club in London, England"
+  },
+  "180": {
+    "id": "Q18732",
+    "label": "Southampton F.C.",
+    "description": "association football club in Southampton, England"
+  },
+  "281": {
+    "id": "Q50602",
+    "label": "Manchester City F.C.",
+    "description": "association football club in Manchester, England"
+  },
+  "289": {
+    "id": "Q18739",
+    "label": "Sunderland A.F.C.",
+    "description": "association football club in Sunderland, England"
+  },
+  "379": {
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "405": {
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "512": {
+    "id": "Q18736",
+    "label": "Stoke City F.C.",
+    "description": "association football club in Stoke-on-Trent, England"
+  },
+  "631": {
+    "id": "Q9616",
+    "label": "Chelsea F.C.",
+    "description": "association football club in London, England"
+  },
+  "762": {
+    "id": "Q18716",
+    "label": "Newcastle United F.C.",
+    "description": "association football club in Newcastle upon Tyne, England"
+  },
+  "931": {
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "984": {
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "985": {
+    "id": "Q18656",
+    "label": "Manchester United F.C.",
+    "description": "association football club in Manchester, England"
+  },
+  "1032": {
+    "id": "Q18729",
+    "label": "Reading F.C.",
+    "description": "association football club in Reading, England"
+  },
+  "1039": {
+    "id": "Q18723",
+    "label": "Queens Park Rangers F.C.",
+    "description": "association football club in London, England"
+  },
+  "1071": {
+    "id": "Q18750",
+    "label": "Wigan Athletic F.C.",
+    "description": "association football club in Wigan, England"
+  },
+  "1123": {
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "2288": {
+    "id": "Q18659",
+    "label": "Swansea City A.F.C.",
+    "description": "association football club in Swansea, Wales"
+  },
+  "603": {
+    "id": "Q18662",
+    "label": "Cardiff City F.C.",
+    "description": "association football club in Cardiff, Wales"
+  },
+  "873": {
+    "id": "Q19467",
+    "label": "Crystal Palace F.C.",
+    "description": "association football club in London, England"
+  },
+  "3008": {
+    "id": "Q19477",
+    "label": "Hull City A.F.C.",
+    "description": "association football club in Hull, England"
+  },
+  "1003": {
+    "id": "Q19481",
+    "label": "Leicester City F.C.",
+    "description": "association football club in Leicester, England"
+  },
+  "1132": {
+    "id": "Q20807077",
+    "label": "Burnley FC Girls & Ladies",
+    "description": "football club"
+  },
+  "989": {
+    "id": "Q19568",
+    "label": "AFC Bournemouth",
+    "description": "association football club in Bournemouth, England"
+  },
+  "1010": {
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "641": {
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "1110": {
+    "id": "Q19473",
+    "label": "Huddersfield Town A.F.C.",
+    "description": "association football club in Huddersfield, England"
+  },
+  "1237": {
+    "id": "Q19453",
+    "label": "Brighton & Hove Albion F.C.",
+    "description": "football club in Brighton & Hove, England"
+  },
+  "543": {
+    "id": "Q19500",
+    "label": "Wolverhampton Wanderers F.C.",
+    "description": "association football club in Wolverhampton, England"
+  },
+  "350": {
+    "id": "Q19607",
+    "label": "Sheffield United F.C.",
+    "description": "association football club in Sheffield, England"
+  },
+  "399": {
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "1148": {
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "703": {
+    "id": "Q19490",
+    "label": "Nottingham Forest F.C.",
+    "description": "association football club in West Bridgford, England"
+  },
+  "1031": {
+    "id": "Q18520",
+    "label": "Luton Town F.C.",
+    "description": "association football club in Luton, England"
+  },
+  "677": {
+    "id": "Q9653",
+    "label": "Ipswich Town F.C.",
+    "description": "association football club in Ipswich, England"
+  },
+  "13": {
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "131": {
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "142": {
+    "id": "Q10308",
+    "label": "Real Zaragoza",
+    "description": "Spanish association football team based in Zaragoza"
+  },
+  "150": {
+    "id": "Q8723",
+    "label": "Real Betis Balompié",
+    "description": "Spanish professional football club"
+  },
+  "237": {
+    "id": "Q8835",
+    "label": "RCD Mallorca",
+    "description": "Spanish association football team"
+  },
+  "331": {
+    "id": "Q25477209",
+    "label": "CA Osasuna Femenino",
+    "description": "football club"
+  },
+  "366": {
+    "id": "Q10319",
+    "label": "Real Valladolid",
+    "description": "Spanish football club"
+  },
+  "367": {
+    "id": "Q3421298",
+    "label": "Rayo Vallecano",
+    "description": "woman's football team in Spain"
+  },
+  "368": {
+    "id": "Q10329",
+    "label": "Sevilla FC",
+    "description": "Spanish professional football club based in Seville"
+  },
+  "418": {
+    "id": "Q8682",
+    "label": "Real Madrid Club de Fútbol",
+    "description": "association football club in Madrid, Spain"
+  },
+  "621": {
+    "id": "Q794970",
+    "label": "Athletic Bilbao B",
+    "description": "football team, male subsidiary of Athletic Club"
+  },
+  "681": {
+    "id": "Q10315",
+    "label": "Real Sociedad",
+    "description": "association football club in San Sebastián, Spain"
+  },
+  "714": {
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "897": {
+    "id": "Q8760",
+    "label": "Deportivo de A Coruña",
+    "description": "Spanish association football club"
+  },
+  "940": {
+    "id": "Q8749",
+    "label": "RC Celta de Vigo",
+    "description": "Spanish association football club"
+  },
+  "1049": {
+    "id": "Q10333",
+    "label": "Valencia CF",
+    "description": "association football club in Valencia, Spain"
+  },
+  "1084": {
+    "id": "Q8857",
+    "label": "Málaga CF",
+    "description": "Spanish football club based in Málaga, Andalusia, Spain"
+  },
+  "3368": {
+    "id": "Q8823",
+    "label": "Levante UD",
+    "description": "Spanish football club"
+  },
+  "3709": {
+    "id": "Q8806",
+    "label": "Getafe CF",
+    "description": "Spanish professional football club based in Getafe"
+  },
+  "16795": {
+    "id": "Q8812",
+    "label": "Granada CF",
+    "description": "Spanish football club"
+  },
+  "1050": {
+    "id": "Q12297",
+    "label": "Villarreal CF",
+    "description": "association football club in Villarreal, Spain"
+  },
+  "1531": {
+    "id": "Q10512",
+    "label": "Elche CF",
+    "description": "Spanish association football team"
+  },
+  "3302": {
+    "id": "Q2569964",
+    "label": "UD Almería B",
+    "description": "association football club in Spain"
+  },
+  "993": {
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "1533": {
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "472": {
+    "id": "Q11979",
+    "label": "UD Las Palmas",
+    "description": "Spanish association football team"
+  },
+  "2448": {
+    "id": "Q2982210",
+    "label": "Sporting de Gijón B",
+    "description": "association football club in Spain"
+  },
+  "1108": {
+    "id": "Q223620",
+    "label": "Deportivo Alavés",
+    "description": "association football club in Vitoria-Gasteiz, Spain"
+  },
+  "1244": {
+    "id": "Q856119",
+    "label": "CD Leganés",
+    "description": "association football club in Leganés, Spain"
+  },
+  "12321": {
+    "id": "Q20978009",
+    "label": "Girona FC B",
+    "description": "association football club in Spain"
+  },
+  "5358": {
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "2687": {
+    "id": "Q5202316",
+    "label": "Cádiz CF B",
+    "description": "football club"
+  },
+  "2497": {
+    "id": "Q271574",
+    "label": "Real Oviedo",
+    "description": "association football club"
+  }
+}

@@ -1,10 +1,11 @@
 """Collects reproducible software-rendered bundle/resource timings for effects modes."""
+import os
 import json
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'reports/vibrant/performance_browser.json'
-BASE='http://127.0.0.1:5173'
+BASE=os.environ.get('BASE_URL', 'http://127.0.0.1:5173')
 results={}
 def set_mode(context,mode):
     context.add_init_script(f"localStorage.setItem('effects-mode', '{mode}')")

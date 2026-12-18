@@ -1,3 +1,4 @@
+import os
 import json
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
@@ -12,7 +13,7 @@ with sync_playwright() as p:
     desktop.add_init_script("Object.defineProperty(navigator,'deviceMemory',{configurable:true,value:8});Object.defineProperty(navigator,'hardwareConcurrency',{configurable:true,value:8})")
     page = desktop.new_page()
     page.on('pageerror', lambda error: errors.append(str(error)))
-    page.goto('http://127.0.0.1:5173')
+    page.goto(os.environ.get('BASE_URL', 'http://127.0.0.1:5173'))
     expect(page.locator('.hero-visual')).to_have_attribute('data-3d', 'ready')
     expect(page.locator('.hero-player-card img')).to_have_count(3)
     page.get_by_role('button', name='Effects: Off').click()
@@ -43,7 +44,7 @@ with sync_playwright() as p:
     for width in [390, 768]:
         context = browser.new_context(viewport={'width': width, 'height': 844}, reduced_motion='reduce')
         reduced = context.new_page(); reduced.on('pageerror', lambda error: errors.append(str(error)))
-        reduced.goto('http://127.0.0.1:5173')
+        reduced.goto(os.environ.get('BASE_URL', 'http://127.0.0.1:5173'))
         expect(reduced.get_by_role('button', name='Effects: Off')).to_have_attribute('aria-pressed', 'true')
         assert reduced.locator('.street-ticker-track').evaluate("e=>getComputedStyle(e).animationName") == 'none'
         checks.append(f'{width}px reduced motion disables ticker loop')

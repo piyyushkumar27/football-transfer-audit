@@ -1,4 +1,5 @@
 """Portrait deck, control policy and responsive baseline checks."""
+import os
 import json
 import re
 from pathlib import Path
@@ -13,7 +14,7 @@ with sync_playwright() as p:
     desktop.add_init_script("Object.defineProperty(navigator,'deviceMemory',{configurable:true,value:8});Object.defineProperty(navigator,'hardwareConcurrency',{configurable:true,value:8})")
     page = desktop.new_page()
     page.on('pageerror', lambda error: errors.append(str(error)))
-    page.goto('http://127.0.0.1:5173')
+    page.goto(os.environ.get('BASE_URL', 'http://127.0.0.1:5173'))
     expect(page.locator('.hero-visual')).to_have_attribute('data-3d', 'ready')
     expect(page.locator('.hero-player-card img')).to_have_count(3)
     expect(page.locator('.photo-pause')).to_have_count(0)
@@ -42,7 +43,7 @@ with sync_playwright() as p:
         context = browser.new_context(viewport={'width': width, 'height': 844}, reduced_motion='reduce')
         reduced = context.new_page()
         reduced.on('pageerror', lambda error: errors.append(str(error)))
-        reduced.goto('http://127.0.0.1:5173')
+        reduced.goto(os.environ.get('BASE_URL', 'http://127.0.0.1:5173'))
         expect(reduced.locator('.hero-player-card img')).to_have_count(3)
         expect(reduced.locator('.photo-pause')).to_have_count(0)
         active = int(reduced.locator('.photo-deck').get_attribute('data-active'))

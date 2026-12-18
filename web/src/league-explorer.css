@@ -1,0 +1,426 @@
+.league-explorer {
+  width: min(1240px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: clamp(34px, 6vw, 76px) 0;
+  color: #20242b;
+}
+.league-explorer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 28px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid #d9dde4;
+}
+.league-explorer-head > div:first-child {
+  max-width: 720px;
+}
+.league-explorer-head h1 {
+  margin: 8px 0 10px;
+  font-size: clamp(30px, 5vw, 54px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.league-explorer-head p {
+  max-width: 650px;
+  margin: 0;
+  color: #525a66;
+  line-height: 1.65;
+}
+.league-selectors {
+  display: flex;
+  gap: 10px;
+}
+.league-selectors label {
+  display: grid;
+  gap: 6px;
+  color: #555d69;
+  font-size: 11px;
+  font-weight: 700;
+}
+.league-selectors select {
+  min-width: 150px;
+  min-height: 42px;
+  border: 1px solid #c5ccd6;
+  border-radius: 4px;
+  padding: 0 28px 0 10px;
+  background: #fff;
+  color: #252b34;
+  font: inherit;
+  font-size: 13px;
+}
+.league-explorer-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 22px 0;
+  border: 1px solid #d9dde4;
+  background: #f8f9fb;
+}
+.league-explorer-stats > div {
+  display: grid;
+  gap: 2px;
+  padding: 16px 20px;
+}
+.league-explorer-stats > div + div {
+  border-left: 1px solid #d9dde4;
+}
+.league-explorer-stats strong {
+  font-size: clamp(22px, 3vw, 32px);
+  font-variant-numeric: tabular-nums;
+}
+.league-explorer-stats span {
+  color: #59616d;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.league-data-caveat {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-bottom: 22px;
+  padding: 12px 15px;
+  border-left: 3px solid #315cad;
+  background: #f0f4fb;
+  color: #27364f;
+}
+.league-data-caveat svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: #244f9b;
+}
+.league-data-caveat p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.league-club-layout {
+  display: grid;
+  grid-template-columns: minmax(250px, 320px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.league-club-panel,
+.league-roster-panel {
+  min-width: 0;
+  border: 1px solid #d9dde4;
+  background: #fff;
+}
+.league-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 15px;
+  border-bottom: 1px solid #e0e3e8;
+}
+.league-panel-head h2 {
+  margin: 0;
+  font-size: 15px;
+}
+.league-panel-head button {
+  border: 0;
+  background: transparent;
+  color: #315cad;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.league-panel-head button.selected {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.league-club-list {
+  max-height: 680px;
+  overflow: auto;
+  margin: 0;
+  padding: 5px;
+  list-style: none;
+}
+.league-club-list li {
+  margin: 0;
+}
+.league-club-list li button {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: #252b34;
+  text-align: left;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.league-club-list li button:hover,
+.league-club-list li button.selected {
+  background: #eff3fa;
+}
+.league-club-list li button.selected {
+  box-shadow: inset 3px 0 #315cad;
+  font-weight: 700;
+}
+.league-club-list small {
+  color: #657080;
+  font-variant-numeric: tabular-nums;
+}
+.league-club-mark {
+  display: inline-grid;
+  width: 27px;
+  height: 27px;
+  flex: 0 0 27px;
+  place-items: center;
+  object-fit: contain;
+}
+.league-club-mark-fallback {
+  border: 1px solid #c9d2e2;
+  border-radius: 50%;
+  background: #f5f7fb;
+  color: #315cad;
+  font-size: 9px;
+  font-weight: 800;
+}
+.league-roster-panel {
+  min-height: 475px;
+}
+.league-roster-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 17px;
+  border-bottom: 1px solid #e0e3e8;
+}
+.league-roster-title {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+.league-roster-title .league-club-mark {
+  width: 44px;
+  height: 44px;
+  flex-basis: 44px;
+}
+.league-roster-title h2 {
+  margin: 2px 0 4px;
+  font-size: 20px;
+}
+.league-roster-title p {
+  margin: 0;
+  color: #606977;
+  font-size: 11px;
+}
+.league-player-search {
+  display: flex;
+  min-width: 160px;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 9px;
+  border: 1px solid #cbd1d9;
+  border-radius: 4px;
+  color: #657080;
+}
+.league-player-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: #252b34;
+  font: inherit;
+  font-size: 12px;
+}
+.league-player-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  padding: 13px;
+}
+.league-player-card {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #e3e6eb;
+  background: #fbfcfd;
+}
+.league-player-photo {
+  display: grid;
+  width: 58px;
+  height: 68px;
+  place-items: center;
+  object-fit: cover;
+  border-radius: 3px;
+}
+.league-player-photo-fallback {
+  background: linear-gradient(145deg, #e8edf5, #d7dfec);
+  color: #315cad;
+  font-size: 13px;
+  font-weight: 800;
+}
+.league-player-info {
+  min-width: 0;
+}
+.league-player-info h4 {
+  margin: 0 0 5px;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.2;
+}
+.league-player-info p {
+  margin: 2px 0;
+  color: #5c6572;
+  font-size: 10px;
+  line-height: 1.4;
+}
+.league-photo-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 4px;
+  color: #315cad;
+  font-size: 10px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.league-roster-empty {
+  display: grid;
+  min-height: 420px;
+  align-content: center;
+  justify-items: start;
+  padding: clamp(22px, 5vw, 54px);
+}
+.league-roster-empty h2 {
+  margin: 8px 0;
+  font-size: clamp(24px, 3vw, 36px);
+}
+.league-roster-empty p {
+  max-width: 460px;
+  color: #59616d;
+  line-height: 1.6;
+}
+.league-featured-clubs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+.league-featured-clubs button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 5px 10px;
+  border: 1px solid #d3d9e2;
+  border-radius: 3px;
+  background: #fff;
+  color: #28303b;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.league-featured-clubs button:hover {
+  border-color: #315cad;
+  background: #f5f7fb;
+}
+.league-source-details {
+  margin-top: 18px;
+  padding: 12px 15px;
+  border: 1px solid #d9dde4;
+  color: #505966;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.league-source-details summary {
+  color: #263244;
+  cursor: pointer;
+  font-weight: 700;
+}
+.league-source-details p {
+  margin: 10px 0 0;
+}
+.league-error {
+  min-height: 50vh;
+}
+@media (max-width: 900px) {
+  .league-explorer-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .league-club-layout {
+    grid-template-columns: minmax(220px, 270px) minmax(0, 1fr);
+  }
+  .league-player-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 620px) {
+  .league-explorer {
+    width: min(100% - 28px, 520px);
+    padding-top: 30px;
+  }
+  .league-selectors {
+    width: 100%;
+  }
+  .league-selectors label {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .league-selectors select {
+    min-width: 0;
+    width: 100%;
+  }
+  .league-explorer-stats > div {
+    padding: 12px 9px;
+  }
+  .league-explorer-stats span {
+    font-size: 9px;
+  }
+  .league-club-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .league-club-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: 340px;
+  }
+  .league-club-list li button {
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 7px;
+    min-height: 42px;
+    padding-inline: 5px;
+    font-size: 10px;
+  }
+  .league-club-list small {
+    grid-column: 2;
+    font-size: 9px;
+  }
+  .league-roster-head {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .league-player-search {
+    min-width: 0;
+  }
+}
+@media (max-width: 360px) {
+  .league-player-card {
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 8px;
+    padding: 8px;
+  }
+  .league-player-photo {
+    width: 46px;
+    height: 58px;
+  }
+  .league-club-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

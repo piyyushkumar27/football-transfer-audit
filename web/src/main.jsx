@@ -67,13 +67,70 @@ const Cinema = lazy(() => import('./Wow').then((m) => ({ default: m.Cinema })));
 const SpendChart = lazy(() => import('./Charts').then((m) => ({ default: m.SpendChart })));
 const TrendChart = lazy(() => import('./Charts').then((m) => ({ default: m.TrendChart })));
 const TwinRadar = lazy(() => import('./Charts').then((m) => ({ default: m.TwinRadar })));
+const AuditMotion = lazy(() => import('./AuditMotion'));
+const LeagueExplorer = lazy(() => import('./LeagueExplorer'));
 const tabs = [
   ['overview', 'The audit'],
+  ['leagues', 'Leagues'],
   ['deals', 'Value gaps'],
   ['twins', 'Twin finder'],
   ['january', 'January lab'],
   ['matchday', 'Matchday'],
   ['methodology', 'Method'],
+];
+const analysisQuestions = [
+  [
+    'What is the audit trying to answer?',
+    'It asks where the recorded Premier League transfer fees went and what the available evidence says about results and player valuations. It describes the records; it cannot isolate the effect of a signing or define a club’s full return.',
+  ],
+  [
+    'Which competitions and seasons are covered?',
+    'The transfer audit spans Premier League seasons 2012/13–2025/26. The Leagues explorer covers both the Premier League and La Liga across those same 14 seasons.',
+  ],
+  [
+    'What does a club’s recorded spend mean?',
+    'It is the sum of known nominal incoming fees in the available transfer records. It is not net spend or total squad cost; wages, add-ons and other deal terms are not captured completely.',
+  ],
+  [
+    'Why are zero and unknown fees treated differently?',
+    'Zero is a numeric amount recorded as zero. Unknown means no usable fee is present. Unknown is never changed to zero, and zero does not by itself tell us what kind of movement occurred.',
+  ],
+  [
+    'Can the data distinguish loans from permanent or free transfers?',
+    'Not reliably. The source lacks a dependable transfer-type field, so zero-fee movements remain unclassified and candidate movements are not all guaranteed to be permanent signings.',
+  ],
+  [
+    'Does the biggest spender waste the most money?',
+    'The data cannot establish that. Fee totals do not include full deal economics, player roles, injuries or counterfactuals, and a relationship between spending and results would not prove causation.',
+  ],
+  [
+    'How are club points calculated?',
+    'League match outcomes are counted as three points for a win, one for a draw and zero for a loss. The totals are based on match results and do not apply official points deductions.',
+  ],
+  [
+    'What does the player-value model estimate?',
+    'It estimates Transfermarkt’s market-value figure at a valuation date. That is not a transfer fee, asking price, realized sale price or independent ground truth of a player’s ability.',
+  ],
+  [
+    'What information goes into the model?',
+    'It uses the last strictly earlier estimated value, time since that valuation, age and earlier appearance-based minutes, goals, assists and cards. Transfer fees and future information are not model inputs.',
+  ],
+  [
+    'How was the model tested?',
+    'The chronological split trains on 2013–2023, selects the model using 2024 and holds 2025 out for testing. The reported average error is not an individual confidence interval or a guarantee.',
+  ],
+  [
+    'What does a “value gap” mean?',
+    'For eligible records it compares a recorded fee with the model’s estimated market value. A positive gap means the estimate is above the fee; it is not proof of a bargain, waste, fraud or future performance.',
+  ],
+  [
+    'Why are some transfers not scored?',
+    'A score is shown only when the record meets the model and fee eligibility rules. Missing or unsuitable inputs remain unscored rather than being guessed or filled with zero.',
+  ],
+  [
+    'Why might a player be missing from a season roster?',
+    'The Leagues explorer lists players with at least one recorded league appearance, not official registered squads. An absent name is not proof that the player was not registered or involved.',
+  ],
 ];
 function Select({ label, value, onChange, children }) {
   return (
@@ -361,7 +418,11 @@ function App() {
                 ease: motionEasing('--motion-ease-in-out', 'cubic-bezier(0.42, 0, 0.58, 1)'),
               }}
             >
-              {tab === 'methodology' ? (
+              {tab === 'leagues' ? (
+                <Suspense fallback={<ChartLoading />}>
+                  <LeagueExplorer />
+                </Suspense>
+              ) : tab === 'methodology' ? (
                 <Methodology data={data} />
               ) : tab === 'overview' ? (
                 <Overview
@@ -428,6 +489,21 @@ function App() {
                 </p>
               </Reveal>
             </div>
+            <section className="analysis-faq" aria-labelledby="analysis-faq-title">
+              <div className="analysis-faq-heading">
+                <span className="eyebrow">THE ANALYSIS / QUESTIONS & ANSWERS</span>
+                <h3 id="analysis-faq-title">What the numbers can—and can’t—say.</h3>
+                <p>Short answers to the questions behind the audit.</p>
+              </div>
+              <div className="analysis-faq-list">
+                {analysisQuestions.map(([question, answer]) => (
+                  <details key={question}>
+                    <summary>{question}</summary>
+                    <p>{answer}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
             <p className="muted">
               Contact and résumé links will be added in the portfolio phase.
             </p>
@@ -656,6 +732,7 @@ function Overview({ data, onTab, onMethod, onCinema, cinemaTrigger, cinemaOpen }
     [club, setClub] = useState('631'),
     [detail, setDetail] = useState(false),
     [ledgerAll, setLedgerAll] = useState(false);
+  const showAuditMotion = new URLSearchParams(location.search).get('showpiece') === 'data';
   const { reduced, compact } = useMotionPreferences();
   const heroDuration = motionDuration('--motion-duration-hero', 0.6);
   const heroEase = motionEasing('--motion-ease-out', 'cubic-bezier(0, 0, 0.2, 1)');
@@ -772,6 +849,21 @@ function Overview({ data, onTab, onMethod, onCinema, cinemaTrigger, cinemaOpen }
           Spending ≠ waste. We audit the evidence. <ArrowUpRight size={15} />
         </span>
       </div>
+      {showAuditMotion ? (
+        <Suspense
+          fallback={<p className="loading-note">Loading exact-value data showpieces…</p>}
+        >
+          <AuditMotion data={data} onClose={() => (location.href = '/')} />
+        </Suspense>
+      ) : (
+        <a
+          href="/?showpiece=data"
+          className="data-motion-launch"
+          aria-label="Open 14-season cumulative known recorded spend and findings"
+        >
+          Explore 14-season spend race &amp; findings <ArrowUpRight size={15} />
+        </a>
+      )}
       <section className="key-findings" id="key-findings" aria-labelledby="findings-title">
         <div className="key-findings-head">
           <div>

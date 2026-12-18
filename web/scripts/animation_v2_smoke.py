@@ -68,6 +68,7 @@ with sync_playwright() as p:
     tile = page.locator('.finding-tile').first
     tile.scroll_into_view_if_needed()
     tile.hover()
+    page.wait_for_timeout(250)
     tile_transform = tile.evaluate("e => new DOMMatrix(getComputedStyle(e).transform).m42")
     check('Feature tile hover elevates by five pixels', abs(tile_transform + 5) < 1)
 

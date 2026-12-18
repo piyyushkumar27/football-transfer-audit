@@ -1,0 +1,8 @@
+{
+  "club_count": 70,
+  "logos_downloaded": 70,
+  "fallback_count": 0,
+  "unmatched": [],
+  "catalog": "web/public/data/media-catalog.json",
+  "source": "https://github.com/JoseArroyave/football-logos"
+}
