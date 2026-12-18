@@ -4,10 +4,14 @@
 Guiding question: **Where did Premier League transfer money go, and what did it buy?**
 This is an evidence-first audit of recorded fees and model-based player-value estimates—not a verdict that any club or transfer was wasteful. Spending is not the same as value, and a model estimate is not proof of transfer success or failure.
 
+**Live demo:** [piyyushkumar27.github.io/football-transfer-audit](https://piyyushkumar27.github.io/football-transfer-audit/)
+
+**Source:** [github.com/piyyushkumar27/football-transfer-audit](https://github.com/piyyushkumar27/football-transfer-audit)
+
 ## Status
 Phases 1–8 cover the data audit, SQL, ML, recruitment tools, React dashboard, 3D/motion,
-Matchday edition and the two-league season explorer. This is a local development build;
-public source publishing and live deployment are separate steps. The app has not been deployed.
+Matchday edition and the two-league season explorer. The static app is deployed to GitHub Pages;
+commits to `main` trigger a rebuild through `.github/workflows/deploy-pages.yml`.
 
 ## Laptop setup
 Install Python 3.11/3.12 and Git. Unzip this project and open a terminal in its folder.
@@ -381,4 +385,4 @@ The league browser smoke test also needs Playwright installed in Python and the 
 python scripts/league_explorer_smoke.py
 ```
 
-The League Explorer uses React/Vite; model and data preparation are documented in earlier phases. No deployment is included in this repository setup.
+The League Explorer uses React/Vite; model and data preparation are documented in earlier phases. GitHub Pages builds and publishes the static app from `main` using `.github/workflows/deploy-pages.yml`. The Pages build sets the project-site base path so data, fonts, portraits and logos load from the repository subpath.
