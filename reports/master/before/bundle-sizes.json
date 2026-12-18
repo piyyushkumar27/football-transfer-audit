@@ -1,0 +1,116 @@
+{
+  "buildCommand": "npm run build (Vite production, root base for local preview)",
+  "assetsScope": "All emitted JavaScript and CSS chunks, raw and gzip bytes",
+  "totalBytes": 2148556,
+  "totalGzipBytes": 608096,
+  "initialLoadProfiles": "Playwright Chromium resource timing; device profile 8 cores / 8 GB; software WebGL; transfer includes HTTP overhead",
+  "initialLoad": {
+    "full": {
+      "decodedJsBytes": 1929831,
+      "transferJsBytes": 557834,
+      "files": [
+        "index-D-DKLFwU.js",
+        "Charts-BEKBg-_P.js",
+        "with-selector-CNH_AKEH.js",
+        "FootballScene-DZsf25RB.js",
+        "footballGeometry-rRD3I9rp.js",
+        "react-three-fiber.esm-Cq_vgOm0.js"
+      ]
+    },
+    "reduced": {
+      "decodedJsBytes": 989632,
+      "transferJsBytes": 303771,
+      "files": [
+        "index-D-DKLFwU.js",
+        "Charts-BEKBg-_P.js",
+        "with-selector-CNH_AKEH.js"
+      ]
+    },
+    "off": {
+      "decodedJsBytes": 989632,
+      "transferJsBytes": 303771,
+      "files": [
+        "index-D-DKLFwU.js",
+        "Charts-BEKBg-_P.js",
+        "with-selector-CNH_AKEH.js"
+      ]
+    }
+  },
+  "assets": [
+    {
+      "file": "assets/AuditMotion-BGH2Yj1G.js",
+      "bytes": 12977,
+      "gzipBytes": 4142
+    },
+    {
+      "file": "assets/AuditMotion-Oovj_BJ6.css",
+      "bytes": 7067,
+      "gzipBytes": 1912
+    },
+    {
+      "file": "assets/Charts-BEKBg-_P.js",
+      "bytes": 492363,
+      "gzipBytes": 139213
+    },
+    {
+      "file": "assets/CinemaScene-DFMjM2L8.js",
+      "bytes": 2269,
+      "gzipBytes": 1063
+    },
+    {
+      "file": "assets/FootballScene-BJUx5rWy.css",
+      "bytes": 750,
+      "gzipBytes": 380
+    },
+    {
+      "file": "assets/FootballScene-DZsf25RB.js",
+      "bytes": 8645,
+      "gzipBytes": 3094
+    },
+    {
+      "file": "assets/GalaxyScene-DCUMVP6O.js",
+      "bytes": 20330,
+      "gzipBytes": 6829
+    },
+    {
+      "file": "assets/LeagueExplorer-HoAhKzhT.css",
+      "bytes": 6678,
+      "gzipBytes": 1819
+    },
+    {
+      "file": "assets/LeagueExplorer-UdgjcWk7.js",
+      "bytes": 9379,
+      "gzipBytes": 3375
+    },
+    {
+      "file": "assets/Wow-BfAbvuNQ.js",
+      "bytes": 30711,
+      "gzipBytes": 11451
+    },
+    {
+      "file": "assets/footballGeometry-rRD3I9rp.js",
+      "bytes": 1593,
+      "gzipBytes": 825
+    },
+    {
+      "file": "assets/index-BtqiMEZM.css",
+      "bytes": 128564,
+      "gzipBytes": 24853
+    },
+    {
+      "file": "assets/index-D-DKLFwU.js",
+      "bytes": 494918,
+      "gzipBytes": 161389
+    },
+    {
+      "file": "assets/react-three-fiber.esm-Cq_vgOm0.js",
+      "bytes": 929961,
+      "gzipBytes": 246723
+    },
+    {
+      "file": "assets/with-selector-CNH_AKEH.js",
+      "bytes": 2351,
+      "gzipBytes": 1028
+    }
+  ]
+}

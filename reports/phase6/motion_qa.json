@@ -1,0 +1,30 @@
+{
+  "base_url": "http://127.0.0.1:4174",
+  "renderer": "Chromium software WebGL; no real-device FPS benchmark",
+  "checks_passed": [
+    "Automatic desktop WebGL hero renders while visible",
+    "Hero has no pause/resume or 3D-mode button clutter",
+    "Decorative orbit, particle stream and camera drift animate in Full mode",
+    "Pointer drag remains a usable hero interaction",
+    "Motion Off stops the hero renderer and retains its static fallback",
+    "Hidden document stops continuous rendering and resumes when visible",
+    "Offscreen hero stops continuous rendering",
+    "Count-up resolves to the audited KPI endpoint",
+    "Filter change resolves to the selected-season movement count",
+    "Card reaches the accurate 180-degree 3D back face",
+    "Flip transfers keyboard focus and Escape returns it safely",
+    "WebGL context loss falls back without losing the dashboard",
+    "Reduced motion does not request the FootballScene chunk",
+    "Reduced motion exposes final KPI values without tweening",
+    "Reduced-motion audit uses an instantaneous face switch",
+    "Small-screen hero uses the static fallback and skips the 3D module",
+    "Mobile player portrait next/previous controls remain available",
+    "Mobile Motion control policy has no horizontal overflow",
+    "low-memory automatically uses the static hero without asking the user or fetching its scene",
+    "low-core automatically uses the static hero without asking the user or fetching its scene",
+    "data-saver automatically uses the static hero without asking the user or fetching its scene",
+    "No-WebGL browser retains the static hero and core audit",
+    "No uncaught JavaScript exceptions in motion/fallback flows"
+  ],
+  "page_errors": []
+}

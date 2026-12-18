@@ -1,0 +1,23 @@
+{
+  "base_url": "http://127.0.0.1:4174",
+  "checks": [
+    "Galaxy loads its own scene module without fetching CinemaScene-",
+    "Cinema loads its own scene module without fetching GalaxyScene-"
+  ],
+  "scenes": [
+    {
+      "scene": "Galaxy",
+      "requested_scene_modules": [
+        "GalaxyScene-1oFmw0QG.js"
+      ],
+      "other_scene_modules_requested": []
+    },
+    {
+      "scene": "Cinema",
+      "requested_scene_modules": [
+        "CinemaScene-DptovWTQ.js"
+      ],
+      "other_scene_modules_requested": []
+    }
+  ]
+}

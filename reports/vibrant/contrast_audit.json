@@ -1,0 +1,759 @@
+{
+  "standard": "WCAG 2.x contrast ratios: 4.5:1 normal text; 3:1 large text and UI components",
+  "tokens": {
+    "--v-cobalt": "#2448ed",
+    "--v-orange": "#2448ed",
+    "--v-offwhite": "#f5f6f8",
+    "--v-paper": "#ffffff",
+    "--v-ink": "#20242b",
+    "--v-electric-yellow": "#e5e8ed",
+    "--v-hot-pink": "#d4d9e0",
+    "--v-mint": "#c3cad4",
+    "--v-pale-blue": "#eef1f5",
+    "--v-body-ink": "#454b55"
+  },
+  "approved_pairings": [
+    {
+      "foreground": "--v-ink",
+      "background": "--v-offwhite",
+      "role": "body",
+      "foreground_hex": "#20242b",
+      "background_hex": "#f5f6f8",
+      "ratio": 14.4,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "--v-body-ink",
+      "background": "--v-offwhite",
+      "role": "body",
+      "foreground_hex": "#454b55",
+      "background_hex": "#f5f6f8",
+      "ratio": 8.123,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "--v-cobalt",
+      "background": "--v-offwhite",
+      "role": "body",
+      "foreground_hex": "#2448ed",
+      "background_hex": "#f5f6f8",
+      "ratio": 6.022,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "--v-ink",
+      "background": "--v-paper",
+      "role": "body",
+      "foreground_hex": "#20242b",
+      "background_hex": "#ffffff",
+      "ratio": 15.571,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "--v-body-ink",
+      "background": "--v-paper",
+      "role": "body",
+      "foreground_hex": "#454b55",
+      "background_hex": "#ffffff",
+      "ratio": 8.784,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "--v-cobalt",
+      "background": "--v-paper",
+      "role": "body",
+      "foreground_hex": "#2448ed",
+      "background_hex": "#ffffff",
+      "ratio": 6.512,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "--v-ink",
+      "background": "--v-pale-blue",
+      "role": "body",
+      "foreground_hex": "#20242b",
+      "background_hex": "#eef1f5",
+      "ratio": 13.744,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "--v-body-ink",
+      "background": "--v-pale-blue",
+      "role": "body",
+      "foreground_hex": "#454b55",
+      "background_hex": "#eef1f5",
+      "ratio": 7.754,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "--v-cobalt",
+      "background": "--v-pale-blue",
+      "role": "body",
+      "foreground_hex": "#2448ed",
+      "background_hex": "#eef1f5",
+      "ratio": 5.748,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "--v-paper",
+      "background": "--v-cobalt",
+      "role": "body",
+      "foreground_hex": "#ffffff",
+      "background_hex": "#2448ed",
+      "ratio": 6.512,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "--v-offwhite",
+      "background": "--v-cobalt",
+      "role": "body",
+      "foreground_hex": "#f5f6f8",
+      "background_hex": "#2448ed",
+      "ratio": 6.022,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "--v-offwhite",
+      "background": "--v-ink",
+      "role": "body",
+      "foreground_hex": "#f5f6f8",
+      "background_hex": "#20242b",
+      "ratio": 14.4,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "--v-ink",
+      "background": "--v-electric-yellow",
+      "role": "body",
+      "foreground_hex": "#20242b",
+      "background_hex": "#e5e8ed",
+      "ratio": 12.677,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "--v-ink",
+      "background": "--v-hot-pink",
+      "role": "body",
+      "foreground_hex": "#20242b",
+      "background_hex": "#d4d9e0",
+      "ratio": 10.975,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "--v-ink",
+      "background": "--v-mint",
+      "role": "body",
+      "foreground_hex": "#20242b",
+      "background_hex": "#c3cad4",
+      "ratio": 9.431,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "--v-electric-yellow",
+      "background": "--v-cobalt",
+      "role": "body",
+      "foreground_hex": "#e5e8ed",
+      "background_hex": "#2448ed",
+      "ratio": 5.302,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "--v-cobalt",
+      "background": "--v-mint",
+      "role": "large_or_ui",
+      "foreground_hex": "#2448ed",
+      "background_hex": "#c3cad4",
+      "ratio": 3.944,
+      "minimum": 3.0,
+      "pass": true
+    },
+    {
+      "foreground": "--v-cobalt",
+      "background": "--v-electric-yellow",
+      "role": "large_or_ui",
+      "foreground_hex": "#2448ed",
+      "background_hex": "#e5e8ed",
+      "ratio": 5.302,
+      "minimum": 3.0,
+      "pass": true
+    },
+    {
+      "foreground": "--v-cobalt",
+      "background": "--v-hot-pink",
+      "role": "large_or_ui",
+      "foreground_hex": "#2448ed",
+      "background_hex": "#d4d9e0",
+      "ratio": 4.59,
+      "minimum": 3.0,
+      "pass": true
+    },
+    {
+      "foreground": "--v-paper",
+      "background": "--v-orange",
+      "role": "body",
+      "foreground_hex": "#ffffff",
+      "background_hex": "#2448ed",
+      "ratio": 6.512,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "foreground": "--v-offwhite",
+      "background": "--v-orange",
+      "role": "body",
+      "foreground_hex": "#f5f6f8",
+      "background_hex": "#2448ed",
+      "ratio": 6.022,
+      "minimum": 4.5,
+      "pass": true
+    }
+  ],
+  "rejected_pairings": [
+    {
+      "foreground": "--v-orange",
+      "background": "--v-cobalt",
+      "role": "body",
+      "reason": "The compatibility alias resolves to cobalt; cobalt text on cobalt has 1:1 contrast.",
+      "foreground_hex": "#2448ed",
+      "background_hex": "#2448ed",
+      "ratio": 1.0
+    },
+    {
+      "foreground": "--v-electric-yellow",
+      "background": "--v-offwhite",
+      "role": "body",
+      "reason": "Neutral surface greys are not text colors on near-white backgrounds.",
+      "foreground_hex": "#e5e8ed",
+      "background_hex": "#f5f6f8",
+      "ratio": 1.136
+    },
+    {
+      "foreground": "--v-paper",
+      "background": "--v-electric-yellow",
+      "role": "body",
+      "reason": "White text does not have sufficient contrast on the neutral grey surface.",
+      "foreground_hex": "#ffffff",
+      "background_hex": "#e5e8ed",
+      "ratio": 1.228
+    }
+  ],
+  "full_token_pair_matrix": [
+    {
+      "foreground": "--v-cobalt",
+      "background": "--v-cobalt",
+      "ratio": 1.0
+    },
+    {
+      "foreground": "--v-cobalt",
+      "background": "--v-orange",
+      "ratio": 1.0
+    },
+    {
+      "foreground": "--v-cobalt",
+      "background": "--v-offwhite",
+      "ratio": 6.022
+    },
+    {
+      "foreground": "--v-cobalt",
+      "background": "--v-paper",
+      "ratio": 6.512
+    },
+    {
+      "foreground": "--v-cobalt",
+      "background": "--v-ink",
+      "ratio": 2.391
+    },
+    {
+      "foreground": "--v-cobalt",
+      "background": "--v-electric-yellow",
+      "ratio": 5.302
+    },
+    {
+      "foreground": "--v-cobalt",
+      "background": "--v-hot-pink",
+      "ratio": 4.59
+    },
+    {
+      "foreground": "--v-cobalt",
+      "background": "--v-mint",
+      "ratio": 3.944
+    },
+    {
+      "foreground": "--v-cobalt",
+      "background": "--v-pale-blue",
+      "ratio": 5.748
+    },
+    {
+      "foreground": "--v-cobalt",
+      "background": "--v-body-ink",
+      "ratio": 1.349
+    },
+    {
+      "foreground": "--v-orange",
+      "background": "--v-cobalt",
+      "ratio": 1.0
+    },
+    {
+      "foreground": "--v-orange",
+      "background": "--v-orange",
+      "ratio": 1.0
+    },
+    {
+      "foreground": "--v-orange",
+      "background": "--v-offwhite",
+      "ratio": 6.022
+    },
+    {
+      "foreground": "--v-orange",
+      "background": "--v-paper",
+      "ratio": 6.512
+    },
+    {
+      "foreground": "--v-orange",
+      "background": "--v-ink",
+      "ratio": 2.391
+    },
+    {
+      "foreground": "--v-orange",
+      "background": "--v-electric-yellow",
+      "ratio": 5.302
+    },
+    {
+      "foreground": "--v-orange",
+      "background": "--v-hot-pink",
+      "ratio": 4.59
+    },
+    {
+      "foreground": "--v-orange",
+      "background": "--v-mint",
+      "ratio": 3.944
+    },
+    {
+      "foreground": "--v-orange",
+      "background": "--v-pale-blue",
+      "ratio": 5.748
+    },
+    {
+      "foreground": "--v-orange",
+      "background": "--v-body-ink",
+      "ratio": 1.349
+    },
+    {
+      "foreground": "--v-offwhite",
+      "background": "--v-cobalt",
+      "ratio": 6.022
+    },
+    {
+      "foreground": "--v-offwhite",
+      "background": "--v-orange",
+      "ratio": 6.022
+    },
+    {
+      "foreground": "--v-offwhite",
+      "background": "--v-offwhite",
+      "ratio": 1.0
+    },
+    {
+      "foreground": "--v-offwhite",
+      "background": "--v-paper",
+      "ratio": 1.081
+    },
+    {
+      "foreground": "--v-offwhite",
+      "background": "--v-ink",
+      "ratio": 14.4
+    },
+    {
+      "foreground": "--v-offwhite",
+      "background": "--v-electric-yellow",
+      "ratio": 1.136
+    },
+    {
+      "foreground": "--v-offwhite",
+      "background": "--v-hot-pink",
+      "ratio": 1.312
+    },
+    {
+      "foreground": "--v-offwhite",
+      "background": "--v-mint",
+      "ratio": 1.527
+    },
+    {
+      "foreground": "--v-offwhite",
+      "background": "--v-pale-blue",
+      "ratio": 1.048
+    },
+    {
+      "foreground": "--v-offwhite",
+      "background": "--v-body-ink",
+      "ratio": 8.123
+    },
+    {
+      "foreground": "--v-paper",
+      "background": "--v-cobalt",
+      "ratio": 6.512
+    },
+    {
+      "foreground": "--v-paper",
+      "background": "--v-orange",
+      "ratio": 6.512
+    },
+    {
+      "foreground": "--v-paper",
+      "background": "--v-offwhite",
+      "ratio": 1.081
+    },
+    {
+      "foreground": "--v-paper",
+      "background": "--v-paper",
+      "ratio": 1.0
+    },
+    {
+      "foreground": "--v-paper",
+      "background": "--v-ink",
+      "ratio": 15.571
+    },
+    {
+      "foreground": "--v-paper",
+      "background": "--v-electric-yellow",
+      "ratio": 1.228
+    },
+    {
+      "foreground": "--v-paper",
+      "background": "--v-hot-pink",
+      "ratio": 1.419
+    },
+    {
+      "foreground": "--v-paper",
+      "background": "--v-mint",
+      "ratio": 1.651
+    },
+    {
+      "foreground": "--v-paper",
+      "background": "--v-pale-blue",
+      "ratio": 1.133
+    },
+    {
+      "foreground": "--v-paper",
+      "background": "--v-body-ink",
+      "ratio": 8.784
+    },
+    {
+      "foreground": "--v-ink",
+      "background": "--v-cobalt",
+      "ratio": 2.391
+    },
+    {
+      "foreground": "--v-ink",
+      "background": "--v-orange",
+      "ratio": 2.391
+    },
+    {
+      "foreground": "--v-ink",
+      "background": "--v-offwhite",
+      "ratio": 14.4
+    },
+    {
+      "foreground": "--v-ink",
+      "background": "--v-paper",
+      "ratio": 15.571
+    },
+    {
+      "foreground": "--v-ink",
+      "background": "--v-ink",
+      "ratio": 1.0
+    },
+    {
+      "foreground": "--v-ink",
+      "background": "--v-electric-yellow",
+      "ratio": 12.677
+    },
+    {
+      "foreground": "--v-ink",
+      "background": "--v-hot-pink",
+      "ratio": 10.975
+    },
+    {
+      "foreground": "--v-ink",
+      "background": "--v-mint",
+      "ratio": 9.431
+    },
+    {
+      "foreground": "--v-ink",
+      "background": "--v-pale-blue",
+      "ratio": 13.744
+    },
+    {
+      "foreground": "--v-ink",
+      "background": "--v-body-ink",
+      "ratio": 1.773
+    },
+    {
+      "foreground": "--v-electric-yellow",
+      "background": "--v-cobalt",
+      "ratio": 5.302
+    },
+    {
+      "foreground": "--v-electric-yellow",
+      "background": "--v-orange",
+      "ratio": 5.302
+    },
+    {
+      "foreground": "--v-electric-yellow",
+      "background": "--v-offwhite",
+      "ratio": 1.136
+    },
+    {
+      "foreground": "--v-electric-yellow",
+      "background": "--v-paper",
+      "ratio": 1.228
+    },
+    {
+      "foreground": "--v-electric-yellow",
+      "background": "--v-ink",
+      "ratio": 12.677
+    },
+    {
+      "foreground": "--v-electric-yellow",
+      "background": "--v-electric-yellow",
+      "ratio": 1.0
+    },
+    {
+      "foreground": "--v-electric-yellow",
+      "background": "--v-hot-pink",
+      "ratio": 1.155
+    },
+    {
+      "foreground": "--v-electric-yellow",
+      "background": "--v-mint",
+      "ratio": 1.344
+    },
+    {
+      "foreground": "--v-electric-yellow",
+      "background": "--v-pale-blue",
+      "ratio": 1.084
+    },
+    {
+      "foreground": "--v-electric-yellow",
+      "background": "--v-body-ink",
+      "ratio": 7.152
+    },
+    {
+      "foreground": "--v-hot-pink",
+      "background": "--v-cobalt",
+      "ratio": 4.59
+    },
+    {
+      "foreground": "--v-hot-pink",
+      "background": "--v-orange",
+      "ratio": 4.59
+    },
+    {
+      "foreground": "--v-hot-pink",
+      "background": "--v-offwhite",
+      "ratio": 1.312
+    },
+    {
+      "foreground": "--v-hot-pink",
+      "background": "--v-paper",
+      "ratio": 1.419
+    },
+    {
+      "foreground": "--v-hot-pink",
+      "background": "--v-ink",
+      "ratio": 10.975
+    },
+    {
+      "foreground": "--v-hot-pink",
+      "background": "--v-electric-yellow",
+      "ratio": 1.155
+    },
+    {
+      "foreground": "--v-hot-pink",
+      "background": "--v-hot-pink",
+      "ratio": 1.0
+    },
+    {
+      "foreground": "--v-hot-pink",
+      "background": "--v-mint",
+      "ratio": 1.164
+    },
+    {
+      "foreground": "--v-hot-pink",
+      "background": "--v-pale-blue",
+      "ratio": 1.252
+    },
+    {
+      "foreground": "--v-hot-pink",
+      "background": "--v-body-ink",
+      "ratio": 6.191
+    },
+    {
+      "foreground": "--v-mint",
+      "background": "--v-cobalt",
+      "ratio": 3.944
+    },
+    {
+      "foreground": "--v-mint",
+      "background": "--v-orange",
+      "ratio": 3.944
+    },
+    {
+      "foreground": "--v-mint",
+      "background": "--v-offwhite",
+      "ratio": 1.527
+    },
+    {
+      "foreground": "--v-mint",
+      "background": "--v-paper",
+      "ratio": 1.651
+    },
+    {
+      "foreground": "--v-mint",
+      "background": "--v-ink",
+      "ratio": 9.431
+    },
+    {
+      "foreground": "--v-mint",
+      "background": "--v-electric-yellow",
+      "ratio": 1.344
+    },
+    {
+      "foreground": "--v-mint",
+      "background": "--v-hot-pink",
+      "ratio": 1.164
+    },
+    {
+      "foreground": "--v-mint",
+      "background": "--v-mint",
+      "ratio": 1.0
+    },
+    {
+      "foreground": "--v-mint",
+      "background": "--v-pale-blue",
+      "ratio": 1.457
+    },
+    {
+      "foreground": "--v-mint",
+      "background": "--v-body-ink",
+      "ratio": 5.32
+    },
+    {
+      "foreground": "--v-pale-blue",
+      "background": "--v-cobalt",
+      "ratio": 5.748
+    },
+    {
+      "foreground": "--v-pale-blue",
+      "background": "--v-orange",
+      "ratio": 5.748
+    },
+    {
+      "foreground": "--v-pale-blue",
+      "background": "--v-offwhite",
+      "ratio": 1.048
+    },
+    {
+      "foreground": "--v-pale-blue",
+      "background": "--v-paper",
+      "ratio": 1.133
+    },
+    {
+      "foreground": "--v-pale-blue",
+      "background": "--v-ink",
+      "ratio": 13.744
+    },
+    {
+      "foreground": "--v-pale-blue",
+      "background": "--v-electric-yellow",
+      "ratio": 1.084
+    },
+    {
+      "foreground": "--v-pale-blue",
+      "background": "--v-hot-pink",
+      "ratio": 1.252
+    },
+    {
+      "foreground": "--v-pale-blue",
+      "background": "--v-mint",
+      "ratio": 1.457
+    },
+    {
+      "foreground": "--v-pale-blue",
+      "background": "--v-pale-blue",
+      "ratio": 1.0
+    },
+    {
+      "foreground": "--v-pale-blue",
+      "background": "--v-body-ink",
+      "ratio": 7.754
+    },
+    {
+      "foreground": "--v-body-ink",
+      "background": "--v-cobalt",
+      "ratio": 1.349
+    },
+    {
+      "foreground": "--v-body-ink",
+      "background": "--v-orange",
+      "ratio": 1.349
+    },
+    {
+      "foreground": "--v-body-ink",
+      "background": "--v-offwhite",
+      "ratio": 8.123
+    },
+    {
+      "foreground": "--v-body-ink",
+      "background": "--v-paper",
+      "ratio": 8.784
+    },
+    {
+      "foreground": "--v-body-ink",
+      "background": "--v-ink",
+      "ratio": 1.773
+    },
+    {
+      "foreground": "--v-body-ink",
+      "background": "--v-electric-yellow",
+      "ratio": 7.152
+    },
+    {
+      "foreground": "--v-body-ink",
+      "background": "--v-hot-pink",
+      "ratio": 6.191
+    },
+    {
+      "foreground": "--v-body-ink",
+      "background": "--v-mint",
+      "ratio": 5.32
+    },
+    {
+      "foreground": "--v-body-ink",
+      "background": "--v-pale-blue",
+      "ratio": 7.754
+    },
+    {
+      "foreground": "--v-body-ink",
+      "background": "--v-body-ink",
+      "ratio": 1.0
+    }
+  ],
+  "approved_pairings_failed": []
+}

@@ -1,0 +1,14 @@
+:root {
+  /* Clean theme: one cobalt accent, ink, and neutral grey surfaces. */
+  --v-cobalt: #2448ed;
+  /* Compatibility aliases for older component selectors; these are now neutral/cobalt only. */
+  --v-orange: #2448ed;
+  --v-offwhite: #f5f6f8;
+  --v-paper: #ffffff;
+  --v-ink: #20242b;
+  --v-electric-yellow: #e5e8ed;
+  --v-hot-pink: #d4d9e0;
+  --v-mint: #c3cad4;
+  --v-pale-blue: #eef1f5;
+  --v-body-ink: #454b55;
+}

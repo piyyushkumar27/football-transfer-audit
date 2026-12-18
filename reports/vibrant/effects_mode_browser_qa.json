@@ -1,0 +1,19 @@
+{
+  "checks": [
+    "Capable desktop defaults to visible Full/Reduced/Off controls with Full selected",
+    "Keyboard activation selects Reduced, keeps a static pose and pauses continuous decorative motion",
+    "Reduced preference persists across reload",
+    "Off persists and leaves model-input details keyboard-operable",
+    "Off preference persists after reload",
+    "320px effects control has no horizontal overflow",
+    "390px effects control has no horizontal overflow",
+    "768px effects control has no horizontal overflow",
+    "1440px effects control has no horizontal overflow",
+    "small screen defaults to Reduced",
+    "low memory defaults to Reduced",
+    "low core defaults to Reduced",
+    "data saver defaults to Reduced",
+    "prefers-reduced-motion defaults to Off"
+  ],
+  "page_errors": []
+}

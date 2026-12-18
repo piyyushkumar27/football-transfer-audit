@@ -1,0 +1,278 @@
+{
+  "checks": [
+    {
+      "label": "Body text on site surface",
+      "foreground": "#20242b",
+      "background": "#f5f6f8",
+      "ratio": 14.4,
+      "minimum": 4.5
+    },
+    {
+      "label": "Hero body copy",
+      "foreground": "#5c636e",
+      "background": "#f5f6f8",
+      "ratio": 5.605,
+      "minimum": 4.5
+    },
+    {
+      "label": "Primary button label",
+      "foreground": "#ffffff",
+      "background": "#2448ed",
+      "ratio": 6.512,
+      "minimum": 4.5
+    },
+    {
+      "label": "Ticker text",
+      "foreground": "#ffffff",
+      "background": "#2448ed",
+      "ratio": 6.512,
+      "minimum": 4.5
+    },
+    {
+      "label": "Ticker yellow accent",
+      "foreground": "#e5e8ed",
+      "background": "#2448ed",
+      "ratio": 5.302,
+      "minimum": 4.5
+    },
+    {
+      "label": "Selected effects-mode label",
+      "foreground": "#ffffff",
+      "background": "#2448ed",
+      "ratio": 6.512,
+      "minimum": 4.5
+    },
+    {
+      "label": "Cobalt report heading",
+      "foreground": "#20242b",
+      "background": "#f0f2f5",
+      "ratio": 13.884,
+      "minimum": 4.5
+    },
+    {
+      "label": "Cobalt report secondary text",
+      "foreground": "#20242b",
+      "background": "#f0f2f5",
+      "ratio": 13.884,
+      "minimum": 4.5
+    },
+    {
+      "label": "Orange key-finding body",
+      "foreground": "#20242b",
+      "background": "#f0f2f5",
+      "ratio": 13.884,
+      "minimum": 4.5
+    },
+    {
+      "label": "Cobalt key-finding body",
+      "foreground": "#ffffff",
+      "background": "#2448ed",
+      "ratio": 6.512,
+      "minimum": 4.5
+    },
+    {
+      "label": "Yellow key-finding body",
+      "foreground": "#20242b",
+      "background": "#f0f2f5",
+      "ratio": 13.884,
+      "minimum": 4.5
+    },
+    {
+      "label": "Key finding link label",
+      "foreground": "#20242b",
+      "background": "#ffffff",
+      "ratio": 15.571,
+      "minimum": 4.5
+    },
+    {
+      "label": "KPI value on pale-blue card",
+      "foreground": "#2448ed",
+      "background": "#eef1f5",
+      "ratio": 5.748,
+      "minimum": 4.5
+    },
+    {
+      "label": "Footer link on dark footer",
+      "foreground": "#2448ed",
+      "background": "#f0f2f5",
+      "ratio": 5.806,
+      "minimum": 4.5
+    },
+    {
+      "label": "Hot-pink movement index",
+      "foreground": "#20242b",
+      "background": "#d4d9e0",
+      "ratio": 10.975,
+      "minimum": 4.5
+    },
+    {
+      "label": "Positive gap score on cobalt",
+      "foreground": "#ffffff",
+      "background": "#2448ed",
+      "ratio": 6.512,
+      "minimum": 4.5
+    },
+    {
+      "label": "Negative gap score on orange",
+      "foreground": "#2448ed",
+      "background": "#e5e8ed",
+      "ratio": 5.302,
+      "minimum": 4.5
+    },
+    {
+      "label": "Matchday headline on cobalt",
+      "foreground": "#20242b",
+      "background": "#f0f2f5",
+      "ratio": 13.884,
+      "minimum": 4.5
+    },
+    {
+      "label": "Matchday yellow headline accent",
+      "foreground": "#2448ed",
+      "background": "#f0f2f5",
+      "ratio": 5.806,
+      "minimum": 4.5
+    },
+    {
+      "label": "Board action on orange",
+      "foreground": "#454b55",
+      "background": "#e3e6eb",
+      "ratio": 7.021,
+      "minimum": 4.5
+    },
+    {
+      "label": "Methodology paragraph on site surface",
+      "foreground": "#454b55",
+      "background": "#f5f6f8",
+      "ratio": 8.123,
+      "minimum": 4.5
+    },
+    {
+      "label": "Method jump link label",
+      "foreground": "#2448ed",
+      "background": "#e5e8ed",
+      "ratio": 5.302,
+      "minimum": 4.5
+    },
+    {
+      "label": "Zero-fee explanation",
+      "foreground": "#454b55",
+      "background": "#eef1f5",
+      "ratio": 7.754,
+      "minimum": 4.5
+    },
+    {
+      "label": "Unknown-fee explanation",
+      "foreground": "#454b55",
+      "background": "#e5e8ed",
+      "ratio": 7.152,
+      "minimum": 4.5
+    },
+    {
+      "label": "Positive-fee explanation",
+      "foreground": "#ffffff",
+      "background": "#2448ed",
+      "ratio": 6.512,
+      "minimum": 4.5
+    },
+    {
+      "label": "Model card explanation",
+      "foreground": "#454b55",
+      "background": "#eef1f5",
+      "ratio": 7.754,
+      "minimum": 4.5
+    },
+    {
+      "label": "Cobalt model card explanation",
+      "foreground": "#ffffff",
+      "background": "#2448ed",
+      "ratio": 6.512,
+      "minimum": 4.5
+    },
+    {
+      "label": "Off-white limitation text",
+      "foreground": "#454b55",
+      "background": "#ffffff",
+      "ratio": 8.784,
+      "minimum": 4.5
+    },
+    {
+      "label": "Cobalt bottomline text",
+      "foreground": "#ffffff",
+      "background": "#2448ed",
+      "ratio": 6.512,
+      "minimum": 4.5
+    },
+    {
+      "label": "Profile title on white header",
+      "foreground": "#20242b",
+      "background": "#ffffff",
+      "ratio": 15.571,
+      "minimum": 4.5
+    },
+    {
+      "label": "Profile section heading",
+      "foreground": "#20242b",
+      "background": "#f7f8fa",
+      "ratio": 14.653,
+      "minimum": 4.5
+    },
+    {
+      "label": "Profile supporting copy",
+      "foreground": "#454b55",
+      "background": "#f7f8fa",
+      "ratio": 8.266,
+      "minimum": 4.5
+    },
+    {
+      "label": "Profile fact labels",
+      "foreground": "#454b55",
+      "background": "#ffffff",
+      "ratio": 8.784,
+      "minimum": 4.5
+    },
+    {
+      "label": "Profile fact values",
+      "foreground": "#20242b",
+      "background": "#ffffff",
+      "ratio": 15.571,
+      "minimum": 4.5
+    },
+    {
+      "label": "Profile table values",
+      "foreground": "#5b6870",
+      "background": "#ffffff",
+      "ratio": 5.739,
+      "minimum": 4.5
+    },
+    {
+      "label": "Profile fee-state chips",
+      "foreground": "#303640",
+      "background": "#ffffff",
+      "ratio": 12.157,
+      "minimum": 4.5
+    },
+    {
+      "label": "Profile rights note",
+      "foreground": "#343a43",
+      "background": "#edf0f4",
+      "ratio": 10.026,
+      "minimum": 4.5
+    },
+    {
+      "label": "Profile credits link",
+      "foreground": "#2448ed",
+      "background": "#edf0f4",
+      "ratio": 5.697,
+      "minimum": 4.5
+    },
+    {
+      "label": "Profile SVG date label",
+      "foreground": "#303640",
+      "background": "#f7f8fa",
+      "ratio": 11.441,
+      "minimum": 4.5
+    }
+  ],
+  "failures": []
+}

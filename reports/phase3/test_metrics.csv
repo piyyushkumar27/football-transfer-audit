@@ -1,0 +1,5 @@
+model,test_mae_eur,test_median_absolute_error_eur
+train_median_baseline,2890701.156501473,350000.0
+previous_value_baseline,537817.2683699046,100000.0
+linear_regression,525474.0098956542,101479.64670955435
+gradient_boosting,489436.26732335857,95046.05885875375

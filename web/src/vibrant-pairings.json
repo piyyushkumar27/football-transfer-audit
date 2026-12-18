@@ -1,0 +1,45 @@
+{
+  "approved": [
+    { "foreground": "--v-ink", "background": "--v-offwhite", "role": "body" },
+    { "foreground": "--v-body-ink", "background": "--v-offwhite", "role": "body" },
+    { "foreground": "--v-cobalt", "background": "--v-offwhite", "role": "body" },
+    { "foreground": "--v-ink", "background": "--v-paper", "role": "body" },
+    { "foreground": "--v-body-ink", "background": "--v-paper", "role": "body" },
+    { "foreground": "--v-cobalt", "background": "--v-paper", "role": "body" },
+    { "foreground": "--v-ink", "background": "--v-pale-blue", "role": "body" },
+    { "foreground": "--v-body-ink", "background": "--v-pale-blue", "role": "body" },
+    { "foreground": "--v-cobalt", "background": "--v-pale-blue", "role": "body" },
+    { "foreground": "--v-paper", "background": "--v-cobalt", "role": "body" },
+    { "foreground": "--v-offwhite", "background": "--v-cobalt", "role": "body" },
+    { "foreground": "--v-offwhite", "background": "--v-ink", "role": "body" },
+    { "foreground": "--v-ink", "background": "--v-electric-yellow", "role": "body" },
+    { "foreground": "--v-ink", "background": "--v-hot-pink", "role": "body" },
+    { "foreground": "--v-ink", "background": "--v-mint", "role": "body" },
+    { "foreground": "--v-electric-yellow", "background": "--v-cobalt", "role": "body" },
+    { "foreground": "--v-cobalt", "background": "--v-mint", "role": "large_or_ui" },
+    { "foreground": "--v-cobalt", "background": "--v-electric-yellow", "role": "large_or_ui" },
+    { "foreground": "--v-cobalt", "background": "--v-hot-pink", "role": "large_or_ui" },
+    { "foreground": "--v-paper", "background": "--v-orange", "role": "body" },
+    { "foreground": "--v-offwhite", "background": "--v-orange", "role": "body" }
+  ],
+  "rejected": [
+    {
+      "foreground": "--v-orange",
+      "background": "--v-cobalt",
+      "role": "body",
+      "reason": "The compatibility alias resolves to cobalt; cobalt text on cobalt has 1:1 contrast."
+    },
+    {
+      "foreground": "--v-electric-yellow",
+      "background": "--v-offwhite",
+      "role": "body",
+      "reason": "Neutral surface greys are not text colors on near-white backgrounds."
+    },
+    {
+      "foreground": "--v-paper",
+      "background": "--v-electric-yellow",
+      "role": "body",
+      "reason": "White text does not have sufficient contrast on the neutral grey surface."
+    }
+  ]
+}

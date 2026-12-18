@@ -1,0 +1,19 @@
+{
+  "checks": [
+    "Motion Off stops ticker and all decorative continuous animations",
+    "Motion toggle restores automatic motion",
+    "Pointer position drives bounded stadium tilt",
+    "Pointer exit resets stadium tilt",
+    "Reading progress reacts to scroll",
+    "Desktop has no page overflow",
+    "390px reduced motion disables ticker loop",
+    "390px no page overflow",
+    "390px club card retains clean neutral surface",
+    "390px mobile navigation is clickable",
+    "768px reduced motion disables ticker loop",
+    "768px no page overflow",
+    "768px club card retains clean neutral surface",
+    "768px mobile navigation is clickable"
+  ],
+  "errors": []
+}

@@ -1,9 +1,8 @@
+# Python
 __pycache__/
 *.py[cod]
 *.egg-info/
 .eggs/
-build/
-dist/
 .venv/
 venv/
 .pytest_cache/
@@ -11,8 +10,28 @@ venv/
 .ruff_cache/
 .coverage
 htmlcov/
-.DS_Store
-*.log
+
+# Data and credentials
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+.env
+kaggle.json
+
+# Generated fitted models (recreate with src/train.py)
+models/*
+
+# Frontend dependencies, builds and browser test output
+node_modules/
+dist/
+web/test-results/
+
+# Generated reports and local artifacts
 report.json
 report.csv
 report.md
+*.log
+*.zip
+.DS_Store
+.ipynb_checkpoints/

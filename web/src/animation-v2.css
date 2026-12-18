@@ -1,0 +1,216 @@
+/* Animation v2 interaction and entrance details, driven by shared motion tokens. */
+.hero h1 {
+  animation: none;
+}
+.hero-actions .primary,
+.hero-actions .text-link,
+.matchday-teaser > button,
+.key-findings-method {
+  transform-origin: center;
+  transition:
+    transform var(--motion-duration-hover) var(--motion-ease-out),
+    box-shadow var(--motion-duration-hover) var(--motion-ease-out),
+    color var(--motion-duration-hover) var(--motion-ease-out),
+    background-color var(--motion-duration-hover) var(--motion-ease-out);
+}
+.hero-actions .primary:hover,
+.hero-actions .text-link:hover,
+.matchday-teaser > button:hover,
+.key-findings-method:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 10%);
+}
+.hero-actions .primary:active,
+.hero-actions .text-link:active,
+.matchday-teaser > button:active,
+.key-findings-method:active {
+  animation: cta-press-return var(--motion-duration-press) ease-out both;
+  transition-duration: var(--motion-duration-press);
+}
+@keyframes cta-press-return {
+  0%,
+  100% {
+    transform: scale(1.03);
+  }
+  50% {
+    transform: scale(0.98);
+  }
+}
+.finding-tile,
+.finding-card,
+.deal-card,
+.scout-card {
+  background-image: linear-gradient(
+    120deg,
+    transparent 35%,
+    rgb(255 255 255 / 12%) 50%,
+    transparent 65%
+  );
+  background-position: 0% 50%;
+  background-size: 180% 180%;
+  transition:
+    transform var(--motion-duration-card-hover) var(--motion-ease-out),
+    box-shadow var(--motion-duration-card-hover) var(--motion-ease-out),
+    background-position var(--motion-duration-card-hover) var(--motion-ease-out),
+    color var(--motion-duration-card-hover) var(--motion-ease-out);
+}
+.finding-tile:hover,
+.finding-card:hover,
+.deal-card:hover,
+.scout-card:hover {
+  transform: translateY(-5px);
+  background-position: 100% 50%;
+  box-shadow: 0 14px 32px rgb(20 30 50 / 14%);
+}
+.finding-tile svg,
+.finding-card svg,
+.deal-card svg,
+.scout-card svg {
+  transition:
+    transform var(--motion-duration-card-hover) var(--motion-ease-out),
+    color var(--motion-duration-card-hover) var(--motion-ease-out);
+}
+.finding-tile:hover svg,
+.finding-card:hover svg,
+.deal-card:hover svg,
+.scout-card:hover svg {
+  transform: scale(1.1);
+  color: var(--v-cobalt);
+}
+.loading-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--v-cobalt);
+}
+.loading-dots i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.2;
+  transform: scale(0.5);
+  animation: loading-dot-pulse var(--motion-duration-loading) ease-in-out infinite;
+}
+.loading-dots i:nth-child(2) {
+  animation-delay: 200ms;
+}
+.loading-dots i:nth-child(3) {
+  animation-delay: 400ms;
+}
+@keyframes loading-dot-pulse {
+  0% {
+    opacity: 0.2;
+    transform: scale(0.5);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+}
+[data-effects-mode='off'] .loading-dots i,
+[data-motion='off'] .loading-dots i {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+[data-effects-mode='off'] .hero-actions .primary,
+[data-effects-mode='off'] .hero-actions .text-link,
+[data-effects-mode='off'] .matchday-teaser > button,
+[data-effects-mode='off'] .key-findings-method,
+[data-effects-mode='off'] .finding-tile,
+[data-effects-mode='off'] .finding-card,
+[data-effects-mode='off'] .deal-card,
+[data-effects-mode='off'] .scout-card,
+[data-motion='off'] .hero-actions .primary,
+[data-motion='off'] .hero-actions .text-link,
+[data-motion='off'] .matchday-teaser > button,
+[data-motion='off'] .key-findings-method,
+[data-motion='off'] .finding-tile,
+[data-motion='off'] .finding-card,
+[data-motion='off'] .deal-card,
+[data-motion='off'] .scout-card {
+  transition: none;
+}
+[data-effects-mode='off'] .hero-actions :is(.primary, .text-link):active,
+[data-effects-mode='off'] .matchday-teaser > button:active,
+[data-effects-mode='off'] .key-findings-method:active,
+[data-motion='off'] .hero-actions :is(.primary, .text-link):active,
+[data-motion='off'] .matchday-teaser > button:active,
+[data-motion='off'] .key-findings-method:active {
+  animation: none;
+  transform: none;
+}
+[data-motion='off'] .hero-actions :is(.primary, .text-link):hover,
+[data-motion='off'] .matchday-teaser > button:hover,
+[data-motion='off'] .key-findings-method:hover,
+[data-motion='off'] .finding-tile:hover,
+[data-motion='off'] .finding-card:hover,
+[data-motion='off'] .deal-card:hover,
+[data-motion='off'] .scout-card:hover,
+[data-motion='off'] .finding-tile:hover svg,
+[data-motion='off'] .finding-card:hover svg,
+[data-motion='off'] .deal-card:hover svg,
+[data-motion='off'] .scout-card:hover svg {
+  transform: none;
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading-dots i {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .hero-actions .primary,
+  .hero-actions .text-link,
+  .matchday-teaser > button,
+  .key-findings-method,
+  .finding-tile,
+  .finding-card,
+  .deal-card,
+  .scout-card,
+  .finding-tile svg,
+  .finding-card svg,
+  .deal-card svg,
+  .scout-card svg {
+    transition: none;
+  }
+  .hero-actions :is(.primary, .text-link):hover,
+  .hero-actions :is(.primary, .text-link):active,
+  .matchday-teaser > button:hover,
+  .matchday-teaser > button:active,
+  .key-findings-method:hover,
+  .key-findings-method:active,
+  .finding-tile:hover,
+  .finding-card:hover,
+  .deal-card:hover,
+  .scout-card:hover,
+  .finding-tile:hover svg,
+  .finding-card:hover svg,
+  .deal-card:hover svg,
+  .scout-card:hover svg {
+    animation: none;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+/* Readability: hero fine print was 6-9px. Keep it small but legible. */
+.hero .hero-meta {
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 12px;
+  color: var(--v-body-ink);
+}
+.hero .hero-meta > span {
+  font-size: 12px;
+}
+.hero .cinema-launch {
+  font-size: 12px;
+  color: var(--v-body-ink);
+}

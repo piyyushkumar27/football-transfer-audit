@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "320px no page overflow",
+    "320px all four key findings visible",
+    "390px no page overflow",
+    "390px all four key findings visible",
+    "768px no page overflow",
+    "768px all four key findings visible",
+    "1440px no page overflow",
+    "1440px all four key findings visible"
+  ]
+}

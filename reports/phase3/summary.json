@@ -1,0 +1,95 @@
+{
+  "target": "Estimated market value, not fee",
+  "coverage": {
+    "train": {
+      "rows": 458884,
+      "players": 38111,
+      "start": "2013-01-01",
+      "end": "2023-12-31",
+      "prior_value_missing_fraction": 0.055774444086087116,
+      "no_appearance_history_fraction": 0.6042899730650884
+    },
+    "validation": {
+      "rows": 45376,
+      "players": 19628,
+      "start": "2024-01-01",
+      "end": "2024-12-30",
+      "prior_value_missing_fraction": 0.028936001410437236,
+      "no_appearance_history_fraction": 0.5964606840620592
+    },
+    "test": {
+      "rows": 45482,
+      "players": 18951,
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "prior_value_missing_fraction": 0.0324304120311332,
+      "no_appearance_history_fraction": 0.5488764786069215
+    }
+  },
+  "selected_model": "gradient_boosting_leaves31_l21",
+  "gb_selected_settings": "gradient_boosting_leaves31_l21",
+  "test_metrics": [
+    {
+      "model": "train_median_baseline",
+      "test_mae_eur": 2890701.156501473,
+      "test_median_absolute_error_eur": 350000.0
+    },
+    {
+      "model": "previous_value_baseline",
+      "test_mae_eur": 537817.2683699046,
+      "test_median_absolute_error_eur": 100000.0
+    },
+    {
+      "model": "linear_regression",
+      "test_mae_eur": 525474.0098956542,
+      "test_median_absolute_error_eur": 101479.64670955435
+    },
+    {
+      "model": "gradient_boosting",
+      "test_mae_eur": 489436.26732335857,
+      "test_median_absolute_error_eur": 95046.05885875375
+    }
+  ],
+  "validation_scores": [
+    {
+      "model": "linear_regression",
+      "validation_mae_eur": 483195.84733698633
+    },
+    {
+      "model": "gradient_boosting_leaves15_l21",
+      "validation_mae_eur": 448199.39709447493
+    },
+    {
+      "model": "gradient_boosting_leaves15_l210",
+      "validation_mae_eur": 448770.0729607798
+    },
+    {
+      "model": "gradient_boosting_leaves31_l21",
+      "validation_mae_eur": 437142.1677039114
+    },
+    {
+      "model": "gradient_boosting_leaves31_l210",
+      "validation_mae_eur": 445206.70605160703
+    }
+  ],
+  "test_rows_with_player_seen_in_train_fraction": 0.8722351699573457,
+  "features": [
+    "previous_value_log",
+    "days_since_previous_value",
+    "age_years",
+    "age_squared",
+    "appearances_365d",
+    "minutes_365d",
+    "goals_365d",
+    "assists_365d",
+    "yellow_cards_365d",
+    "red_cards_365d",
+    "days_since_last_appearance",
+    "goals_per90_365d",
+    "assists_per90_365d",
+    "no_appearance_history"
+  ],
+  "python": "3.13.18",
+  "sklearn": "1.6.1",
+  "train_median_eur": 425000.0
+}

@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "Portrait deck retains three sourced cards with no pause/resume controls",
+    "Visible portrait deck advances automatically",
+    "Next portrait interaction advances to the next card",
+    "Previous portrait interaction returns to the prior card",
+    "Desktop has no horizontal overflow",
+    "390px reduced-motion deck is static/manual and has no overflow",
+    "768px reduced-motion deck is static/manual and has no overflow"
+  ],
+  "errors": []
+}

@@ -1,0 +1,46 @@
+/* Styles are code-split with the lazy hero scene; static fallback remains the original SVG. */
+.hero-media {
+  position: relative;
+}
+.hero-media::before {
+  position: absolute;
+  inset: 2% -3% 4%;
+  z-index: 0;
+  background: radial-gradient(ellipse, rgb(36 72 237 / 10%), transparent 68%);
+  content: '';
+  pointer-events: none;
+}
+.hero-media .hero-visual,
+.hero-media .pitch-art {
+  position: relative;
+  z-index: 1;
+}
+.hero-media .pitch-art {
+  overflow: visible;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+.hero-media .pitch-art::before,
+.hero-media .pitch-art::after {
+  border-color: var(--v-cobalt);
+  opacity: 0.65;
+}
+.hero-media .three-host {
+  top: 30px;
+  bottom: 30px;
+  left: -2%;
+  right: -2%;
+}
+.hero-media .hero-visual .pitch-art[data-ready='true'] > svg {
+  visibility: hidden;
+}
+@media (max-width: 768px) {
+  .hero-media::before {
+    inset: 0;
+  }
+  .hero-media .three-host {
+    left: 0;
+    right: 0;
+  }
+}

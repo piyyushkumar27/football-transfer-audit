@@ -1,0 +1,50 @@
+{
+  "appearances": {
+    "sha256_uncompressed": "c4ba5327f9005e4a9914c0f78c3b07132ef2cf1a4babda379bbf54ffd207ebec",
+    "bytes_uncompressed": 198398405,
+    "version": 679,
+    "url": "https://www.kaggle.com/api/v1/datasets/download/davidcariboo/player-scores/appearances.csv"
+  },
+  "club_games": {
+    "sha256_uncompressed": "d840a80e58b47423bdcdd6c6770c15fb477b31bfee356a52eb4b1a9c5c64195e",
+    "bytes_uncompressed": 14748080,
+    "version": 679,
+    "url": "https://www.kaggle.com/api/v1/datasets/download/davidcariboo/player-scores/club_games.csv"
+  },
+  "clubs": {
+    "sha256_uncompressed": "26dc6113d8206246145add2c7a318a657b3995fccdb0c9004d65ca6ae5e5968b",
+    "bytes_uncompressed": 208374,
+    "version": 679,
+    "url": "https://www.kaggle.com/api/v1/datasets/download/davidcariboo/player-scores/clubs.csv"
+  },
+  "competitions": {
+    "sha256_uncompressed": "fadaf2992e01f8450d8d419006b0f533bbd6742163f4a0c5ee6a157fae7b791e",
+    "bytes_uncompressed": 12247,
+    "version": 679,
+    "url": "https://www.kaggle.com/api/v1/datasets/download/davidcariboo/player-scores/competitions.csv"
+  },
+  "games": {
+    "sha256_uncompressed": "c24da068cc7444e1e345c274d8d2320226cafc02186a17de2cf766eccb8ae79b",
+    "bytes_uncompressed": 28965132,
+    "version": 679,
+    "url": "https://www.kaggle.com/api/v1/datasets/download/davidcariboo/player-scores/games.csv"
+  },
+  "player_valuations": {
+    "sha256_uncompressed": "9caf4ff707905f71463a04253c5ac640b3ff9575e07912fd7c50365697efa47d",
+    "bytes_uncompressed": 39647280,
+    "version": 679,
+    "url": "https://www.kaggle.com/api/v1/datasets/download/davidcariboo/player-scores/player_valuations.csv"
+  },
+  "players": {
+    "sha256_uncompressed": "b94216cf2ff8777b5eddd4fd91402c19e757b366fbdeb4f4437580c302ff2d66",
+    "bytes_uncompressed": 19624138,
+    "version": 679,
+    "url": "https://www.kaggle.com/api/v1/datasets/download/davidcariboo/player-scores/players.csv"
+  },
+  "transfers": {
+    "sha256_uncompressed": "5331311c6ec68c2c7a9c22979aff7d6f6fd2cefd96201d1bcfb35998a9d244ae",
+    "bytes_uncompressed": 18112063,
+    "version": 679,
+    "url": "https://www.kaggle.com/api/v1/datasets/download/davidcariboo/player-scores/transfers.csv"
+  }
+}

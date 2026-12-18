@@ -1,0 +1,454 @@
+{
+  "source_version": 679,
+  "cutoff": "2026-09-05",
+  "tables": {
+    "appearances": {
+      "raw_rows": 1894350,
+      "clean_rows": 1894350,
+      "exact_duplicates_removed": 0,
+      "key": [
+        "appearance_id"
+      ],
+      "key_duplicates": 0,
+      "missing": {
+        "appearance_id": 0,
+        "game_id": 0,
+        "player_id": 0,
+        "player_club_id": 0,
+        "player_current_club_id": 0,
+        "date": 0,
+        "player_name": 2,
+        "competition_id": 0,
+        "yellow_cards": 0,
+        "red_cards": 0,
+        "goals": 0,
+        "assists": 0,
+        "minutes_played": 0
+      },
+      "dtypes": {
+        "appearance_id": "object",
+        "game_id": "int64",
+        "player_id": "int64",
+        "player_club_id": "int64",
+        "player_current_club_id": "int64",
+        "date": "datetime64[ns]",
+        "player_name": "object",
+        "competition_id": "object",
+        "yellow_cards": "int64",
+        "red_cards": "int64",
+        "goals": "int64",
+        "assists": "int64",
+        "minutes_played": "int64"
+      },
+      "date_ranges": {
+        "date": {
+          "invalid_nonmissing": 0,
+          "min": "2012-07-03 00:00:00",
+          "max": "2026-06-28 00:00:00"
+        }
+      }
+    },
+    "club_games": {
+      "raw_rows": 177916,
+      "clean_rows": 177916,
+      "exact_duplicates_removed": 0,
+      "key": [
+        "game_id",
+        "club_id"
+      ],
+      "key_duplicates": 0,
+      "missing": {
+        "game_id": 0,
+        "club_id": 0,
+        "own_goals": 0,
+        "own_position": 50754,
+        "own_manager_name": 1688,
+        "opponent_id": 0,
+        "opponent_goals": 0,
+        "opponent_position": 50754,
+        "opponent_manager_name": 1688,
+        "hosting": 0,
+        "is_win": 0
+      },
+      "dtypes": {
+        "game_id": "int64",
+        "club_id": "int64",
+        "own_goals": "int64",
+        "own_position": "float64",
+        "own_manager_name": "object",
+        "opponent_id": "int64",
+        "opponent_goals": "int64",
+        "opponent_position": "float64",
+        "opponent_manager_name": "object",
+        "hosting": "object",
+        "is_win": "int64"
+      },
+      "date_ranges": {}
+    },
+    "clubs": {
+      "raw_rows": 796,
+      "clean_rows": 796,
+      "exact_duplicates_removed": 0,
+      "key": [
+        "club_id"
+      ],
+      "key_duplicates": 0,
+      "missing": {
+        "club_id": 0,
+        "club_code": 0,
+        "name": 0,
+        "domestic_competition_id": 0,
+        "total_market_value": 796,
+        "squad_size": 0,
+        "average_age": 38,
+        "foreigners_number": 0,
+        "foreigners_percentage": 60,
+        "national_team_players": 0,
+        "stadium_name": 0,
+        "stadium_seats": 0,
+        "net_transfer_record": 0,
+        "coach_name": 393,
+        "last_season": 0,
+        "filename": 0,
+        "url": 0
+      },
+      "dtypes": {
+        "club_id": "int64",
+        "club_code": "object",
+        "name": "object",
+        "domestic_competition_id": "object",
+        "total_market_value": "float64",
+        "squad_size": "int64",
+        "average_age": "float64",
+        "foreigners_number": "int64",
+        "foreigners_percentage": "float64",
+        "national_team_players": "int64",
+        "stadium_name": "object",
+        "stadium_seats": "int64",
+        "net_transfer_record": "object",
+        "coach_name": "object",
+        "last_season": "int64",
+        "filename": "object",
+        "url": "object"
+      },
+      "date_ranges": {}
+    },
+    "competitions": {
+      "raw_rows": 65,
+      "clean_rows": 65,
+      "exact_duplicates_removed": 0,
+      "key": [
+        "competition_id"
+      ],
+      "key_duplicates": 0,
+      "missing": {
+        "competition_id": 0,
+        "competition_code": 0,
+        "name": 0,
+        "sub_type": 0,
+        "type": 0,
+        "country_id": 0,
+        "country_name": 12,
+        "domestic_league_code": 12,
+        "confederation": 0,
+        "total_clubs": 15,
+        "url": 0
+      },
+      "dtypes": {
+        "competition_id": "object",
+        "competition_code": "object",
+        "name": "object",
+        "sub_type": "object",
+        "type": "object",
+        "country_id": "int64",
+        "country_name": "object",
+        "domestic_league_code": "object",
+        "confederation": "object",
+        "total_clubs": "float64",
+        "url": "object"
+      },
+      "date_ranges": {}
+    },
+    "games": {
+      "raw_rows": 88958,
+      "clean_rows": 88958,
+      "exact_duplicates_removed": 0,
+      "key": [
+        "game_id"
+      ],
+      "key_duplicates": 0,
+      "missing": {
+        "game_id": 0,
+        "competition_id": 0,
+        "season": 0,
+        "round": 0,
+        "date": 0,
+        "home_club_id": 0,
+        "away_club_id": 0,
+        "home_club_goals": 0,
+        "away_club_goals": 0,
+        "home_club_position": 25377,
+        "away_club_position": 25377,
+        "home_club_manager_name": 844,
+        "away_club_manager_name": 844,
+        "stadium": 242,
+        "attendance": 10803,
+        "referee": 678,
+        "url": 0,
+        "home_club_formation": 8200,
+        "away_club_formation": 8073,
+        "home_club_name": 86,
+        "away_club_name": 36,
+        "aggregate": 0,
+        "competition_type": 1214
+      },
+      "dtypes": {
+        "game_id": "int64",
+        "competition_id": "object",
+        "season": "int64",
+        "round": "object",
+        "date": "datetime64[ns]",
+        "home_club_id": "int64",
+        "away_club_id": "int64",
+        "home_club_goals": "int64",
+        "away_club_goals": "int64",
+        "home_club_position": "float64",
+        "away_club_position": "float64",
+        "home_club_manager_name": "object",
+        "away_club_manager_name": "object",
+        "stadium": "object",
+        "attendance": "float64",
+        "referee": "object",
+        "url": "object",
+        "home_club_formation": "object",
+        "away_club_formation": "object",
+        "home_club_name": "object",
+        "away_club_name": "object",
+        "aggregate": "object",
+        "competition_type": "object"
+      },
+      "date_ranges": {
+        "date": {
+          "invalid_nonmissing": 0,
+          "min": "2006-06-09 00:00:00",
+          "max": "2026-07-06 00:00:00"
+        }
+      }
+    },
+    "player_valuations": {
+      "raw_rows": 656301,
+      "clean_rows": 656301,
+      "exact_duplicates_removed": 0,
+      "key": null,
+      "key_duplicates": null,
+      "missing": {
+        "player_id": 0,
+        "date": 0,
+        "market_value_in_eur": 0,
+        "current_club_name": 0,
+        "current_club_id": 0,
+        "player_club_domestic_competition_id": 92973
+      },
+      "dtypes": {
+        "player_id": "int64",
+        "date": "datetime64[ns]",
+        "market_value_in_eur": "int64",
+        "current_club_name": "object",
+        "current_club_id": "int64",
+        "player_club_domestic_competition_id": "object"
+      },
+      "date_ranges": {
+        "date": {
+          "invalid_nonmissing": 0,
+          "min": "2000-01-20 00:00:00",
+          "max": "2026-06-12 00:00:00"
+        }
+      }
+    },
+    "players": {
+      "raw_rows": 50149,
+      "clean_rows": 50149,
+      "exact_duplicates_removed": 0,
+      "key": [
+        "player_id"
+      ],
+      "key_duplicates": 0,
+      "missing": {
+        "player_id": 0,
+        "first_name": 3164,
+        "last_name": 0,
+        "name": 0,
+        "last_season": 0,
+        "current_club_id": 0,
+        "player_code": 0,
+        "country_of_birth": 5885,
+        "city_of_birth": 5608,
+        "country_of_citizenship": 269,
+        "date_of_birth": 49,
+        "sub_position": 586,
+        "position": 0,
+        "foot": 5893,
+        "height_in_cm": 4365,
+        "contract_expiration_date": 18569,
+        "agent_name": 23296,
+        "image_url": 0,
+        "international_caps": 30793,
+        "international_goals": 30793,
+        "current_national_team_id": 46889,
+        "url": 0,
+        "current_club_domestic_competition_id": 2986,
+        "current_club_name": 2986,
+        "market_value_in_eur": 8621,
+        "highest_market_value_in_eur": 8621
+      },
+      "dtypes": {
+        "player_id": "int64",
+        "first_name": "object",
+        "last_name": "object",
+        "name": "object",
+        "last_season": "int64",
+        "current_club_id": "int64",
+        "player_code": "object",
+        "country_of_birth": "object",
+        "city_of_birth": "object",
+        "country_of_citizenship": "object",
+        "date_of_birth": "datetime64[ns]",
+        "sub_position": "object",
+        "position": "object",
+        "foot": "object",
+        "height_in_cm": "float64",
+        "contract_expiration_date": "datetime64[ns]",
+        "agent_name": "object",
+        "image_url": "object",
+        "international_caps": "float64",
+        "international_goals": "float64",
+        "current_national_team_id": "float64",
+        "url": "object",
+        "current_club_domestic_competition_id": "object",
+        "current_club_name": "object",
+        "market_value_in_eur": "float64",
+        "highest_market_value_in_eur": "float64"
+      },
+      "date_ranges": {
+        "date_of_birth": {
+          "invalid_nonmissing": 0,
+          "min": "1968-07-31 00:00:00",
+          "max": "2011-02-23 00:00:00"
+        },
+        "contract_expiration_date": {
+          "invalid_nonmissing": 0,
+          "min": "2000-05-31 00:00:00",
+          "max": "2035-06-30 00:00:00"
+        }
+      }
+    },
+    "transfers": {
+      "raw_rows": 175165,
+      "clean_rows": 175165,
+      "exact_duplicates_removed": 0,
+      "key": null,
+      "key_duplicates": null,
+      "missing": {
+        "player_id": 0,
+        "transfer_date": 0,
+        "transfer_season": 0,
+        "from_club_id": 0,
+        "to_club_id": 0,
+        "from_club_name": 0,
+        "to_club_name": 0,
+        "transfer_fee": 61526,
+        "market_value_in_eur": 68160,
+        "player_name": 0
+      },
+      "dtypes": {
+        "player_id": "int64",
+        "transfer_date": "datetime64[ns]",
+        "transfer_season": "object",
+        "from_club_id": "int64",
+        "to_club_id": "int64",
+        "from_club_name": "object",
+        "to_club_name": "object",
+        "transfer_fee": "float64",
+        "market_value_in_eur": "float64",
+        "player_name": "object",
+        "transfer_fee_source": "string",
+        "fee_missing": "bool",
+        "fee_zero": "bool",
+        "fee_negative": "bool",
+        "fee_status": "object",
+        "is_loan": "boolean",
+        "is_free_transfer": "boolean",
+        "transfer_type_status": "object",
+        "date_invalid": "bool",
+        "after_source_cutoff": "bool"
+      },
+      "date_ranges": {
+        "transfer_date": {
+          "invalid_nonmissing": 0,
+          "min": "1993-07-01 00:00:00",
+          "max": "2030-06-30 00:00:00"
+        }
+      }
+    }
+  },
+  "relationships": {
+    "transfers.player_id -> players.player_id": 0,
+    "transfers.from_club_id -> clubs.club_id": 109676,
+    "transfers.to_club_id -> clubs.club_id": 92746,
+    "appearances.game_id -> games.game_id": 0,
+    "appearances.player_id -> players.player_id": 2,
+    "player_valuations.player_id -> players.player_id": 0
+  },
+  "transfers": {
+    "fee_status": {
+      "zero_unclassified": 96085,
+      "unknown": 61526,
+      "positive": 17554
+    },
+    "after_cutoff": 488,
+    "invalid_season": 0,
+    "pl_candidate_rows": 3551,
+    "eligible_pl_rows": 3551,
+    "eligible_pl_fee_status": {
+      "zero_unclassified": 2000,
+      "positive": 1238,
+      "unknown": 313
+    },
+    "classification_limitation": "Loan and free-transfer status unknown: source has no type field."
+  },
+  "premier_league": {
+    "competition_id": "GB1",
+    "matches_by_season": {
+      "2012": 380,
+      "2013": 380,
+      "2014": 380,
+      "2015": 380,
+      "2016": 380,
+      "2017": 380,
+      "2018": 380,
+      "2019": 380,
+      "2020": 380,
+      "2021": 380,
+      "2022": 380,
+      "2023": 380,
+      "2024": 380,
+      "2025": 380
+    },
+    "clubs_by_season": {
+      "2012": 20,
+      "2013": 20,
+      "2014": 20,
+      "2015": 20,
+      "2016": 20,
+      "2017": 20,
+      "2018": 20,
+      "2019": 20,
+      "2020": 20,
+      "2021": 20,
+      "2022": 20,
+      "2023": 20,
+      "2024": 20,
+      "2025": 20
+    }
+  }
+}

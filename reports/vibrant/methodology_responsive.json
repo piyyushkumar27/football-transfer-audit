@@ -1,0 +1,13 @@
+{
+  "passed": 8,
+  "checks": [
+    "320px keyboard navigation opens clean Method hero without ticker overlap or jump-nav overlay",
+    "320px in-page limitations link is operable",
+    "390px keyboard navigation opens clean Method hero without ticker overlap or jump-nav overlay",
+    "390px in-page limitations link is operable",
+    "768px keyboard navigation opens clean Method hero without ticker overlap or jump-nav overlay",
+    "768px in-page limitations link is operable",
+    "1440px keyboard navigation opens clean Method hero without ticker overlap or jump-nav overlay",
+    "1440px in-page limitations link is operable"
+  ]
+}

@@ -1,0 +1,13 @@
+target_band,model,rows,mae_eur
+0–1m,train_median_baseline,29071,231802.99955281895
+0–1m,previous_value_baseline,29071,97033.29778817378
+0–1m,linear_regression,29071,89585.44326831635
+0–1m,gradient_boosting,29071,82926.06248640887
+1m–10m,train_median_baseline,13336,3089044.691061788
+1m–10m,previous_value_baseline,13336,721998.7252549491
+1m–10m,linear_regression,13336,682838.3242319982
+1m–10m,gradient_boosting,13336,648852.021593301
+over10m,train_median_baseline,3075,27167682.926829267
+over10m,previous_value_baseline,3075,3906203.2520325202
+over10m,linear_regression,3075,3963882.473126176
+over10m,gradient_boosting,3075,3641205.264354582

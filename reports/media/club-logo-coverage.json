@@ -1,0 +1,290 @@
+{
+  "club_count": 70,
+  "direct_crest_urls": 0,
+  "monogram_fallback_count": 70,
+  "monogram_fallbacks": [
+    {
+      "club_id": 11,
+      "name": "Arsenal FC"
+    },
+    {
+      "club_id": 13,
+      "name": "Atlético de Madrid"
+    },
+    {
+      "club_id": 29,
+      "name": "Everton FC"
+    },
+    {
+      "club_id": 31,
+      "name": "Liverpool FC"
+    },
+    {
+      "club_id": 131,
+      "name": "FC Barcelona"
+    },
+    {
+      "club_id": 142,
+      "name": "Real Zaragoza"
+    },
+    {
+      "club_id": 148,
+      "name": "Tottenham Hotspur"
+    },
+    {
+      "club_id": 150,
+      "name": "Real Betis Balompié"
+    },
+    {
+      "club_id": 180,
+      "name": "Southampton FC"
+    },
+    {
+      "club_id": 237,
+      "name": "RCD Mallorca"
+    },
+    {
+      "club_id": 281,
+      "name": "Manchester City"
+    },
+    {
+      "club_id": 289,
+      "name": "Sunderland AFC"
+    },
+    {
+      "club_id": 331,
+      "name": "CA Osasuna"
+    },
+    {
+      "club_id": 350,
+      "name": "Sheffield United"
+    },
+    {
+      "club_id": 366,
+      "name": "Real Valladolid CF"
+    },
+    {
+      "club_id": 367,
+      "name": "Rayo Vallecano"
+    },
+    {
+      "club_id": 368,
+      "name": "Sevilla FC"
+    },
+    {
+      "club_id": 379,
+      "name": "West Ham United"
+    },
+    {
+      "club_id": 399,
+      "name": "Leeds United"
+    },
+    {
+      "club_id": 405,
+      "name": "Aston Villa"
+    },
+    {
+      "club_id": 418,
+      "name": "Real Madrid"
+    },
+    {
+      "club_id": 472,
+      "name": "UD Las Palmas"
+    },
+    {
+      "club_id": 512,
+      "name": "Stoke City"
+    },
+    {
+      "club_id": 543,
+      "name": "Wolverhampton Wanderers"
+    },
+    {
+      "club_id": 603,
+      "name": "Cardiff City"
+    },
+    {
+      "club_id": 621,
+      "name": "Athletic Bilbao"
+    },
+    {
+      "club_id": 631,
+      "name": "Chelsea FC"
+    },
+    {
+      "club_id": 641,
+      "name": "Middlesbrough FC"
+    },
+    {
+      "club_id": 677,
+      "name": "Ipswich Town"
+    },
+    {
+      "club_id": 681,
+      "name": "Real Sociedad"
+    },
+    {
+      "club_id": 703,
+      "name": "Nottingham Forest"
+    },
+    {
+      "club_id": 714,
+      "name": "RCD Espanyol Barcelona"
+    },
+    {
+      "club_id": 762,
+      "name": "Newcastle United"
+    },
+    {
+      "club_id": 873,
+      "name": "Crystal Palace"
+    },
+    {
+      "club_id": 897,
+      "name": "Deportivo de La Coruña"
+    },
+    {
+      "club_id": 931,
+      "name": "Fulham FC"
+    },
+    {
+      "club_id": 940,
+      "name": "Celta de Vigo"
+    },
+    {
+      "club_id": 984,
+      "name": "West Bromwich Albion"
+    },
+    {
+      "club_id": 985,
+      "name": "Manchester United"
+    },
+    {
+      "club_id": 989,
+      "name": "AFC Bournemouth"
+    },
+    {
+      "club_id": 993,
+      "name": "Córdoba CF"
+    },
+    {
+      "club_id": 1003,
+      "name": "Leicester City"
+    },
+    {
+      "club_id": 1010,
+      "name": "Watford FC"
+    },
+    {
+      "club_id": 1031,
+      "name": "Luton Town"
+    },
+    {
+      "club_id": 1032,
+      "name": "Reading FC"
+    },
+    {
+      "club_id": 1039,
+      "name": "Queens Park Rangers"
+    },
+    {
+      "club_id": 1049,
+      "name": "Valencia CF"
+    },
+    {
+      "club_id": 1050,
+      "name": "Villarreal CF"
+    },
+    {
+      "club_id": 1071,
+      "name": "Wigan Athletic"
+    },
+    {
+      "club_id": 1084,
+      "name": "Málaga CF"
+    },
+    {
+      "club_id": 1108,
+      "name": "Deportivo Alavés"
+    },
+    {
+      "club_id": 1110,
+      "name": "Huddersfield Town"
+    },
+    {
+      "club_id": 1123,
+      "name": "Norwich City"
+    },
+    {
+      "club_id": 1132,
+      "name": "Burnley FC"
+    },
+    {
+      "club_id": 1148,
+      "name": "Brentford FC"
+    },
+    {
+      "club_id": 1237,
+      "name": "Brighton & Hove Albion"
+    },
+    {
+      "club_id": 1244,
+      "name": "CD Leganés"
+    },
+    {
+      "club_id": 1531,
+      "name": "Elche CF"
+    },
+    {
+      "club_id": 1533,
+      "name": "SD Eibar"
+    },
+    {
+      "club_id": 2288,
+      "name": "Swansea City"
+    },
+    {
+      "club_id": 2448,
+      "name": "Sporting Gijón"
+    },
+    {
+      "club_id": 2497,
+      "name": "Real Oviedo"
+    },
+    {
+      "club_id": 2687,
+      "name": "Cádiz CF"
+    },
+    {
+      "club_id": 3008,
+      "name": "Hull City"
+    },
+    {
+      "club_id": 3302,
+      "name": "UD Almería"
+    },
+    {
+      "club_id": 3368,
+      "name": "Levante UD"
+    },
+    {
+      "club_id": 3709,
+      "name": "Getafe CF"
+    },
+    {
+      "club_id": 5358,
+      "name": "SD Huesca"
+    },
+    {
+      "club_id": 12321,
+      "name": "Girona FC"
+    },
+    {
+      "club_id": 16795,
+      "name": "Granada CF"
+    }
+  ],
+  "catalog": "web/public/data/media-catalog.json",
+  "source_repository": "https://github.com/JoseArroyave/football-logos",
+  "artwork_downloaded_or_bundled": false
+}

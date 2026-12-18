@@ -1,0 +1,182 @@
+{
+  "capture": "pre-animation-round working tree",
+  "head_commit": "222570adfb43b4a6f4e08a2b6ddbe5182fe11760",
+  "base_url": "http://127.0.0.1:5173",
+  "renderer": "Playwright Chromium software WebGL/SwiftShader, headless, DPR 1; not physical-device performance",
+  "screenshots": [
+    {
+      "file": "hero-desktop.png",
+      "bytes": 262700,
+      "sha256": "c2e22f9dc1c9d541dc8332448c18f832806eaeacae9244df7211d48a861a2bbc"
+    },
+    {
+      "file": "overview-desktop.png",
+      "bytes": 506032,
+      "sha256": "1e2e795d30aa6d98d18bf259c8043f79b2e2c4293406e6937691839afbaec2ef"
+    },
+    {
+      "file": "value-gaps-desktop.png",
+      "bytes": 173226,
+      "sha256": "9eea3de30280eb454e16d0868fe0e6a5b6c678966d31eb4e2660f50797901ed5"
+    },
+    {
+      "file": "matchday-desktop.png",
+      "bytes": 280780,
+      "sha256": "f0d40bc75a968ad586b96abc83400ca1b471f5e970b9987ad1140cce26cbbbfc"
+    },
+    {
+      "file": "methodology-desktop.png",
+      "bytes": 417210,
+      "sha256": "d1a89f15d9b307eb7e0b7a7dcd682e78c84d05b9bf6874a84d9ab07ee6d614cc"
+    },
+    {
+      "file": "overview-mobile-390.png",
+      "bytes": 346468,
+      "sha256": "05d942350f087042635ebb8d99d9abaad28d3f716ea4eefed42b05eebddefd17"
+    }
+  ],
+  "responsive_overflow": [
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": false
+    }
+  ],
+  "production_assets": [
+    {
+      "file": "Charts-CaQ_fKx4.js",
+      "type": "js",
+      "bytes": 492363,
+      "gzip_bytes": 139213
+    },
+    {
+      "file": "CinemaScene-DVDSX8dO.js",
+      "type": "js",
+      "bytes": 2269,
+      "gzip_bytes": 1060
+    },
+    {
+      "file": "FootballScene-5qvlqIaa.js",
+      "type": "js",
+      "bytes": 6904,
+      "gzip_bytes": 2581
+    },
+    {
+      "file": "GalaxyScene-BPLO6KWw.js",
+      "type": "js",
+      "bytes": 18282,
+      "gzip_bytes": 5984
+    },
+    {
+      "file": "Stars-BSlBSZHw.js",
+      "type": "js",
+      "bytes": 2202,
+      "gzip_bytes": 1127
+    },
+    {
+      "file": "Wow-D0hpMOFq.js",
+      "type": "js",
+      "bytes": 30728,
+      "gzip_bytes": 11458
+    },
+    {
+      "file": "footballGeometry-Bm6RjZL3.js",
+      "type": "js",
+      "bytes": 1593,
+      "gzip_bytes": 826
+    },
+    {
+      "file": "index-CgpgQ-EG.js",
+      "type": "js",
+      "bytes": 490173,
+      "gzip_bytes": 159729
+    },
+    {
+      "file": "index-DLBjMnml.css",
+      "type": "css",
+      "bytes": 126336,
+      "gzip_bytes": 24387
+    },
+    {
+      "file": "react-three-fiber.esm-18lxQ8EW.js",
+      "type": "js",
+      "bytes": 929945,
+      "gzip_bytes": 246713
+    },
+    {
+      "file": "with-selector-B3wxPjdF.js",
+      "type": "js",
+      "bytes": 2351,
+      "gzip_bytes": 1027
+    }
+  ],
+  "entry_js": {
+    "file": "index-CgpgQ-EG.js",
+    "type": "js",
+    "bytes": 490173,
+    "gzip_bytes": 159729
+  },
+  "entry_css": {
+    "file": "index-DLBjMnml.css",
+    "type": "css",
+    "bytes": 126336,
+    "gzip_bytes": 24387
+  },
+  "desktop_js_resource_timing": [
+    {
+      "url": "index-CgpgQ-EG.js",
+      "transfer_bytes": 160584,
+      "decoded_bytes": 490173
+    },
+    {
+      "url": "Charts-CaQ_fKx4.js",
+      "transfer_bytes": 140179,
+      "decoded_bytes": 492363
+    },
+    {
+      "url": "with-selector-B3wxPjdF.js",
+      "transfer_bytes": 1330,
+      "decoded_bytes": 2351
+    },
+    {
+      "url": "FootballScene-5qvlqIaa.js",
+      "transfer_bytes": 2910,
+      "decoded_bytes": 6904
+    },
+    {
+      "url": "react-three-fiber.esm-18lxQ8EW.js",
+      "transfer_bytes": 249507,
+      "decoded_bytes": 929945
+    },
+    {
+      "url": "footballGeometry-Bm6RjZL3.js",
+      "transfer_bytes": 1124,
+      "decoded_bytes": 1593
+    },
+    {
+      "url": "Stars-BSlBSZHw.js",
+      "transfer_bytes": 1428,
+      "decoded_bytes": 2202
+    },
+    {
+      "url": "Wow-D0hpMOFq.js",
+      "transfer_bytes": 11815,
+      "decoded_bytes": 30728
+    }
+  ]
+}

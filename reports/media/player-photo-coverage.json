@@ -1,0 +1,19 @@
+{
+  "wikidata_image_links": 3854,
+  "players_with_name-matched_commons_candidates": 2788,
+  "players_with_verified_free_photos": 1333,
+  "coverage_by_league": {
+    "Premier League": {
+      "distinct_players": 2466,
+      "licensed_photo_matches": 897,
+      "photo_share": 0.3637
+    },
+    "La Liga": {
+      "distinct_players": 2677,
+      "licensed_photo_matches": 584,
+      "photo_share": 0.2182
+    }
+  },
+  "unmatched_use_initials": true,
+  "source": "Wikidata and Wikimedia Commons; each photo entry retains licence and credit metadata."
+}

@@ -1,0 +1,176 @@
+{
+  "5336": {
+    "name": "Anastasios Tsokanis",
+    "src": "/players/5336.jpg",
+    "source_url": "https://img.a.transfermarkt.technology/portrait/header/default.jpg?lm=1",
+    "sha256": "ec4ae2517263723899bf4d341befc18bba7edd7235de341f2b6a1fbfcd9c9a46"
+  },
+  "7161": {
+    "name": "Jonas Hofmann",
+    "src": "/players/7161.jpg",
+    "source_url": "https://img.a.transfermarkt.technology/portrait/header/7161-1689710421.jpg?lm=1",
+    "sha256": "983ab578a042a01ddc8f3913ee4d988b1ddb4831cc235f6c32e8ea81d4fb034a"
+  },
+  "7825": {
+    "name": "Pepe Reina",
+    "src": "/players/7825.jpg",
+    "source_url": "https://img.a.transfermarkt.technology/portrait/header/7825-1724826388.jpg?lm=1",
+    "sha256": "3ce900296c16a8bba312356776ab96ba7c20857bd5b0abd88060df61e832b2b0"
+  },
+  "9500": {
+    "name": "David Marshall",
+    "src": "/players/9500.jpg",
+    "source_url": "https://img.a.transfermarkt.technology/portrait/header/9500-1697535030.jpg?lm=1",
+    "sha256": "a4ead4d18b3c85ff3fda92dd378db816880f3a6f2b919c36fa4477b29fd0a7f4"
+  },
+  "11530": {
+    "name": "Lionel Carole",
+    "src": "/players/11530.jpg",
+    "source_url": "https://img.a.transfermarkt.technology/portrait/header/11530-1770893853.jpg?lm=1",
+    "sha256": "cd9e7968e9f9a9d92cdfa868af8c0fa7e50e140b986971d6876fa2d2687acf36"
+  },
+  "124884": {
+    "name": "Marco Bizot",
+    "src": "/players/124884.jpg",
+    "source_url": "https://img.a.transfermarkt.technology/portrait/header/124884-1707302509.jpg?lm=1",
+    "sha256": "7691b737176a4c05479a7fe350abbcdfaffd5f306c30a575632e093b41079b8e"
+  },
+  "148455": {
+    "name": "Mohamed Salah",
+    "src": "/players/148455.jpg",
+    "source_url": "https://img.a.transfermarkt.technology/portrait/header/148455-1727337594.jpg?lm=1",
+    "sha256": "ce483be56aa953eb3e5812887f0e991826e5f14a8d76ae79d2b5fd0afb1e19f1"
+  },
+  "325443": {
+    "name": "Viktor Gy\u00f6keres",
+    "src": "/players/325443.jpg",
+    "source_url": "https://img.a.transfermarkt.technology/portrait/header/325443-1737581896.jpg?lm=1",
+    "sha256": "27f062ff1f9d4506fd83e6974e7f5fad71f6c657ea24582bc7ea85c213987184"
+  },
+  "342229": {
+    "name": "Kylian Mbapp\u00e9",
+    "src": "/players/342229.jpg",
+    "source_url": "https://img.a.transfermarkt.technology/portrait/header/342229-1682683695.jpg?lm=1",
+    "sha256": "d6f3285f2aa03bbc9a4cd16420edb2627d9e4b28a45bd59eca38fa50ad5d430a"
+  },
+  "349066": {
+    "name": "Alexander Isak",
+    "src": "/players/349066.jpg",
+    "source_url": "https://img.a.transfermarkt.technology/portrait/header/349066-1680791339.jpg?lm=1",
+    "sha256": "d3b338870069b3fe90ceff070e190cf49d6629993971d34bed307646d53018f3"
+  },
+  "357662": {
+    "name": "Declan Rice",
+    "src": "/players/357662.jpg",
+    "source_url": "https://img.a.transfermarkt.technology/portrait/header/357662-1687962936.jpg?lm=1",
+    "sha256": "1c508f4ae1356398cba1dcb0126dee6f07cbc253a5e5be1f04e5dee658ee4942"
+  },
+  "382528": {
+    "name": "Kerem Akt\u00fcrko\u011flu",
+    "src": "/players/382528.png",
+    "source_url": "https://img.a.transfermarkt.technology/portrait/header/382528-1765381227.png?lm=1",
+    "sha256": "f2fd85a3a1a3c7332c47d12e695c08c476bee7a93468f500690c45a802823113"
+  },
+  "418560": {
+    "name": "Erling Haaland",
+    "src": "/players/418560.png",
+    "source_url": "https://img.a.transfermarkt.technology/portrait/header/418560-1709108116.png?lm=1",
+    "sha256": "1678b8a8eee534284c9e8fd8c4e486ed71b3c4854faa26b802af49ae1b0b0e9b"
+  },
+  "433177": {
+    "name": "Bukayo Saka",
+    "src": "/players/433177.jpg",
+    "source_url": "https://img.a.transfermarkt.technology/portrait/header/433177-1684155052.jpg?lm=1",
+    "sha256": "b06b538e3919b08e48a16e8a4441d909dada39c3c9339fdf0ae4c94a7096d14a"
+  },
+  "435772": {
+    "name": "Charles De Ketelaere",
+    "src": "/players/435772.jpg",
+    "source_url": "https://img.a.transfermarkt.technology/portrait/header/435772-1659601388.jpg?lm=1",
+    "sha256": "73c1217fe8e517aa0dea6982436970e9a4b42f9564760bf81c8ff2a7a4203446"
+  },
+  "466805": {
+    "name": "Nico Gonz\u00e1lez",
+    "src": "/players/466805.jpg",
+    "source_url": "https://img.a.transfermarkt.technology/portrait/header/466805-1743669968.jpg?lm=1",
+    "sha256": "9d2f492cee1a1018da3f4683f3a320f5777139018ac29c32043c366ecc42ce1d"
+  },
+  "470394": {
+    "name": "Kenneth Taylor",
+    "src": "/players/470394.jpg",
+    "source_url": "https://img.a.transfermarkt.technology/portrait/header/470394-1745076706.jpg?lm=1",
+    "sha256": "4ef2882752673422cffb6a9bc4e71f755387201e51fc6de1eb994d5e0b1a5158"
+  },
+  "486031": {
+    "name": "Nico Gonz\u00e1lez",
+    "src": "/players/486031.jpg",
+    "source_url": "https://img.a.transfermarkt.technology/portrait/header/486031-1673442459.jpg?lm=1",
+    "sha256": "3863d715e00944cc3c492847eeac00ac563958ed61233dc8530b8c30a8e48757"
+  },
+  "533738": {
+    "name": "Jonathan David",
+    "src": "/players/533738.jpg",
+    "source_url": "https://img.a.transfermarkt.technology/portrait/header/533738-1760114012.jpg?lm=1",
+    "sha256": "f77ef5c53678c7d8985f3e837ab46569aa1dca12525b87eabe9233c52e9015a2"
+  },
+  "566723": {
+    "name": "Michael Olise",
+    "src": "/players/566723.jpg",
+    "source_url": "https://img.a.transfermarkt.technology/portrait/header/566723-1762944477.jpg?lm=1",
+    "sha256": "63d4a95ede7fd8d5b80b19c2643a8f3cd9285dc1499089a26f2a95841c80fe0d"
+  },
+  "568177": {
+    "name": "Cole Palmer",
+    "src": "/players/568177.jpg",
+    "source_url": "https://img.a.transfermarkt.technology/portrait/header/568177-1712320986.jpg?lm=1",
+    "sha256": "db398c06512627b5ebcc366291d62335a7d47c9403165c2c38a1d6ec426eccc8"
+  },
+  "581678": {
+    "name": "Jude Bellingham",
+    "src": "/players/581678.jpg",
+    "source_url": "https://img.a.transfermarkt.technology/portrait/header/581678-1748102891.jpg?lm=1",
+    "sha256": "6613528aa2c8e44872f8b6774ace3eb69d47f315e664a57ec619c968f3cc6f3d"
+  },
+  "598577": {
+    "name": "Florian Wirtz",
+    "src": "/players/598577.jpg",
+    "source_url": "https://img.a.transfermarkt.technology/portrait/header/598577-1781163178.jpg?lm=1",
+    "sha256": "afa499f593d8d54a5bcfacbd31732475dba8df83d40666cdc5ad5e3385919cb0"
+  },
+  "628331": {
+    "name": "Giannis Konstantelias",
+    "src": "/players/628331.png",
+    "source_url": "https://img.a.transfermarkt.technology/portrait/header/628331-1762637456.png?lm=1",
+    "sha256": "47476a412badde11ae6858ac85b7903765e57840c929b095384eb44c179707c7"
+  },
+  "653610": {
+    "name": "Igor Paix\u00e3o",
+    "src": "/players/653610.jpg",
+    "source_url": "https://img.a.transfermarkt.technology/portrait/header/653610-1723200804.jpg?lm=1",
+    "sha256": "0550b81450ab36b81ef253a8ef6a90ce314f192d00f78e061ee746067ffe1357"
+  },
+  "875334": {
+    "name": "Semih K\u0131l\u0131\u00e7soy",
+    "src": "/players/875334.jpg",
+    "source_url": "https://img.a.transfermarkt.technology/portrait/header/875334-1774624387.jpeg?lm=1",
+    "sha256": "1b70a696531028b2e97aa91e09840c23ddc39b9deb4413d240277c4cc3ee115a"
+  },
+  "880245": {
+    "name": "Mateus Fernandes",
+    "src": "/players/880245.jpg",
+    "source_url": "https://img.a.transfermarkt.technology/portrait/header/880245-1727786403.jpg?lm=1",
+    "sha256": "d34523bf64685b31cc3b48fb57e1256688e42a4b46142dfaac35b69c5a8b5194"
+  },
+  "904802": {
+    "name": "Jorrel Hato",
+    "src": "/players/904802.jpg",
+    "source_url": "https://img.a.transfermarkt.technology/portrait/header/904802-1701361717.jpg?lm=1",
+    "sha256": "08a4bccac23c57c97b5f2be6e59a7b883e6d27f70893311b7db9d5de68ee1b80"
+  },
+  "906329": {
+    "name": "Roger Fernandes",
+    "src": "/players/906329.jpg",
+    "source_url": "https://img.a.transfermarkt.technology/portrait/header/906329-1732826181.jpg?lm=1",
+    "sha256": "40e8b4e6e7c662476b765920f9f449e9e552aa62c324f25815792146048dedc2"
+  }
+}
