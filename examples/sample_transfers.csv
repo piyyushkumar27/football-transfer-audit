@@ -1,0 +1,7 @@
+player_name,from_club,to_club,fee_eur_m,market_value_eur_m,age,position,contract_expiry,transfer_date,agent_fee_eur_m,league_from,league_to,transfer_type
+Clean Signing,Club A,Club B,20,20,25,CM,2028,2025-07-01,1.0,Premier League,La Liga,permanent
+Overpaid Striker,Club C,Club D,60,20,26,ST,2028,2025-07-02,6.0,Serie A,Premier League,permanent
+Free High Value,Club E,Club F,0,25,24,RW,2027,2025-07-03,0,Bundesliga,Premier League,free
+Expiring Contract,Club G,Club H,15,15,28,CB,2025,2025-07-04,0.5,Ligue 1,Serie A,permanent
+Veteran,Club I,Club J,10,10,34,CDM,2027,2025-07-05,0.5,La Liga,Premier League,permanent
+Mega Transfer,Club K,Club L,80,80,27,CAM,2029,2025-07-06,4.0,Premier League,La Liga,permanent
