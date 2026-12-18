@@ -12,48 +12,48 @@
       "initial": {
         "entries": [
           {
-            "file": "index-ClsrcJY7.js",
+            "file": "index-DE5ashvS.js",
             "decoded_bytes": 500402,
-            "transfer_bytes": 163837,
-            "duration_ms": 33.7
+            "transfer_bytes": 163839,
+            "duration_ms": 30.9
           },
           {
-            "file": "Charts-W4f237Gh.js",
+            "file": "Charts-DsMLhhnc.js",
             "decoded_bytes": 493204,
-            "transfer_bytes": 140506,
-            "duration_ms": 25
+            "transfer_bytes": 140504,
+            "duration_ms": 21.4
           },
           {
-            "file": "with-selector-BKJe6_B9.js",
+            "file": "with-selector-B5OWBCgR.js",
             "decoded_bytes": 2351,
-            "transfer_bytes": 1332,
-            "duration_ms": 10.6
+            "transfer_bytes": 1330,
+            "duration_ms": 5.9
           },
           {
-            "file": "FootballScene-UmGs1B3m.js",
+            "file": "FootballScene-DWaCqbD3.js",
             "decoded_bytes": 8645,
-            "transfer_bytes": 3421,
-            "duration_ms": 19.5
+            "transfer_bytes": 3420,
+            "duration_ms": 7.3
           },
           {
-            "file": "react-three-fiber.esm-c1qv2qU-.js",
+            "file": "react-three-fiber.esm-DDNklh2V.js",
             "decoded_bytes": 929961,
             "transfer_bytes": 249514,
-            "duration_ms": 59.5
+            "duration_ms": 36.2
           },
           {
-            "file": "footballGeometry-C6jGx2PD.js",
+            "file": "footballGeometry-B7pCta6k.js",
             "decoded_bytes": 1593,
             "transfer_bytes": 1122,
-            "duration_ms": 20
+            "duration_ms": 10.5
           }
         ],
         "decoded_js_bytes": 1936156,
-        "transfer_js_bytes": 559732,
+        "transfer_js_bytes": 559729,
         "navigation": {
-          "dom_content_loaded_ms": 102,
-          "load_ms": 102,
-          "response_ms": 9.2
+          "dom_content_loaded_ms": 97.7,
+          "load_ms": 97.7,
+          "response_ms": 5.1
         }
       },
       "three_runtime_requested": true
@@ -62,30 +62,30 @@
       "initial": {
         "entries": [
           {
-            "file": "index-ClsrcJY7.js",
+            "file": "index-DE5ashvS.js",
             "decoded_bytes": 500402,
-            "transfer_bytes": 163837,
-            "duration_ms": 24.1
+            "transfer_bytes": 163839,
+            "duration_ms": 28
           },
           {
-            "file": "Charts-W4f237Gh.js",
+            "file": "Charts-DsMLhhnc.js",
             "decoded_bytes": 493204,
-            "transfer_bytes": 140506,
-            "duration_ms": 19.4
+            "transfer_bytes": 140504,
+            "duration_ms": 14.9
           },
           {
-            "file": "with-selector-BKJe6_B9.js",
+            "file": "with-selector-B5OWBCgR.js",
             "decoded_bytes": 2351,
-            "transfer_bytes": 1332,
-            "duration_ms": 11.6
+            "transfer_bytes": 1330,
+            "duration_ms": 6.8
           }
         ],
         "decoded_js_bytes": 995957,
-        "transfer_js_bytes": 305675,
+        "transfer_js_bytes": 305673,
         "navigation": {
-          "dom_content_loaded_ms": 74.9,
-          "load_ms": 77.8,
-          "response_ms": 3.8
+          "dom_content_loaded_ms": 98.3,
+          "load_ms": 98.4,
+          "response_ms": 4.7
         }
       },
       "three_runtime_requested": false
@@ -94,30 +94,30 @@
       "initial": {
         "entries": [
           {
-            "file": "index-ClsrcJY7.js",
+            "file": "index-DE5ashvS.js",
             "decoded_bytes": 500402,
-            "transfer_bytes": 163837,
-            "duration_ms": 38.3
+            "transfer_bytes": 163839,
+            "duration_ms": 27.1
           },
           {
-            "file": "Charts-W4f237Gh.js",
+            "file": "Charts-DsMLhhnc.js",
             "decoded_bytes": 493204,
-            "transfer_bytes": 140506,
-            "duration_ms": 29.9
+            "transfer_bytes": 140504,
+            "duration_ms": 17.6
           },
           {
-            "file": "with-selector-BKJe6_B9.js",
+            "file": "with-selector-B5OWBCgR.js",
             "decoded_bytes": 2351,
-            "transfer_bytes": 1332,
-            "duration_ms": 4.6
+            "transfer_bytes": 1330,
+            "duration_ms": 4.2
           }
         ],
         "decoded_js_bytes": 995957,
-        "transfer_js_bytes": 305675,
+        "transfer_js_bytes": 305673,
         "navigation": {
-          "dom_content_loaded_ms": 107.2,
-          "load_ms": 107.2,
-          "response_ms": 5.7
+          "dom_content_loaded_ms": 81.4,
+          "load_ms": 81.4,
+          "response_ms": 4.4
         }
       },
       "three_runtime_requested": false
@@ -126,10 +126,10 @@
       "scene_canvas_count": 1,
       "new_js_resources": [
         {
-          "file": "GalaxyScene-1oFmw0QG.js",
+          "file": "GalaxyScene-D9wC_VoK.js",
           "decoded_bytes": 20330,
-          "transfer_bytes": 7171,
-          "duration_ms": 4.9
+          "transfer_bytes": 7169,
+          "duration_ms": 5.9
         }
       ],
       "scene_module_bytes": 20330
@@ -138,10 +138,10 @@
       "scene_canvas_count": 1,
       "new_js_resources": [
         {
-          "file": "CinemaScene-DptovWTQ.js",
+          "file": "CinemaScene-DYGoTJlW.js",
           "decoded_bytes": 2269,
-          "transfer_bytes": 1364,
-          "duration_ms": 10.2
+          "transfer_bytes": 1362,
+          "duration_ms": 7.4
         }
       ],
       "scene_module_bytes": 2269

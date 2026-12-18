@@ -1307,3 +1307,25 @@ footer .dataset-method-link:focus-visible {
     scroll-behavior: auto;
   }
 }
+
+@media (max-width: 480px) {
+  .deal-card > .small-muted,
+  .scout-card .small-muted,
+  .club-card > .small-muted,
+  .player-picker > .small-muted,
+  .filters > .small-muted,
+  .panel-caption,
+  .player-options small {
+    font-size: 10px !important;
+    line-height: 1.45;
+  }
+  .club-chart-tick {
+    font-size: 10px;
+  }
+  .ranking th,
+  .comparison th {
+    font-size: 10px;
+    line-height: 1.35;
+    letter-spacing: 0.06em;
+  }
+}
