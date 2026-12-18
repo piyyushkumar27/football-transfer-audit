@@ -62,6 +62,7 @@ import './vibrant-app.css';
 import './clean-theme.css';
 import './animation-v2.css';
 import StreetEnergy from './StreetEnergy';
+import { assetUrl } from './asset-url';
 const Matchday = lazy(() => import('./Wow'));
 const Cinema = lazy(() => import('./Wow').then((m) => ({ default: m.Cinema })));
 const SpendChart = lazy(() => import('./Charts').then((m) => ({ default: m.SpendChart })));
@@ -292,7 +293,7 @@ function App() {
     setTimeout(() => cinemaTrigger.current?.focus({ preventScroll: true }), 0);
   }, []);
   useEffect(() => {
-    fetch('/data/audit.json')
+    fetch(assetUrl('/data/audit.json'))
       .then((r) => {
         if (!r.ok) throw new Error('Could not load the audit dataset.');
         return r.json();
@@ -529,8 +530,8 @@ function App() {
         <EffectsControl />
         <p className="photo-credit">
           Player portraits are illustrative source images, not historical match evidence.{' '}
-          <a href="/data/portraits.json" target="_blank" rel="noreferrer">
-            Photo sources ↗
+          <a href={assetUrl('/data/media-catalog.json')} target="_blank" rel="noreferrer">
+            Photo credits &amp; licences ↗
           </a>
         </p>
       </footer>
@@ -853,11 +854,11 @@ function Overview({ data, onTab, onMethod, onCinema, cinemaTrigger, cinemaOpen }
         <Suspense
           fallback={<p className="loading-note">Loading exact-value data showpieces…</p>}
         >
-          <AuditMotion data={data} onClose={() => (location.href = '/')} />
+          <AuditMotion data={data} onClose={() => (location.href = assetUrl('/'))} />
         </Suspense>
       ) : (
         <a
-          href="/?showpiece=data"
+          href={assetUrl('/?showpiece=data')}
           className="data-motion-launch"
           aria-label="Open 14-season cumulative known recorded spend and findings"
         >
@@ -1421,7 +1422,7 @@ function Twins() {
     [id, setId] = useState(418560),
     [compare, setCompare] = useState(null);
   useEffect(() => {
-    fetch('/data/twins.json')
+    fetch(assetUrl('/data/twins.json'))
       .then((r) => {
         if (!r.ok) throw new Error('Twin profiles could not be loaded.');
         return r.json();

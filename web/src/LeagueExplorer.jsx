@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, Search, ShieldAlert } from 'lucide-react';
 import './league-explorer.css';
+import { assetUrl } from './asset-url';
 
 function initials(name) {
   return (
@@ -26,7 +27,7 @@ function ClubMark({ clubId, name, media }) {
   return source && !failed ? (
     <img
       className="league-club-mark"
-      src={source}
+      src={assetUrl(source)}
       alt=""
       loading="lazy"
       onError={() => setFailed(true)}
@@ -45,7 +46,7 @@ function PlayerPhoto({ player, media }) {
   return portrait?.src && !failed ? (
     <img
       className="league-player-photo"
-      src={portrait.src}
+      src={assetUrl(portrait.src)}
       alt={`${player.name} portrait`}
       loading="lazy"
       title={portrait.credit || portrait.source || 'Player portrait'}
@@ -97,11 +98,11 @@ export default function LeagueExplorer() {
 
   useEffect(() => {
     Promise.all([
-      fetch('/data/leagues.json').then((response) => {
+      fetch(assetUrl('/data/leagues.json')).then((response) => {
         if (!response.ok) throw new Error('League data could not be loaded.');
         return response.json();
       }),
-      fetch('/data/media-catalog.json').then((response) =>
+      fetch(assetUrl('/data/media-catalog.json')).then((response) =>
         response.ok ? response.json() : { clubs: {}, players: {} },
       ),
     ])

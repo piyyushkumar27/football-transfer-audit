@@ -26,6 +26,7 @@ import {
   aggregateClubs,
 } from './analytics';
 import { Reveal, useMotionPreferences, useSharedInterval, motionDuration } from './Motion';
+import { assetUrl } from './asset-url';
 import { supportsWebGL2 } from './webgl-support';
 import { portfolio } from './portfolio';
 import { PlayerPhoto } from './PlayerPhotos';
@@ -57,7 +58,7 @@ function useResource(path) {
     [error, setError] = useState('');
   useEffect(() => {
     let alive = true;
-    fetch(path)
+    fetch(assetUrl(path))
       .then((r) => {
         if (!r.ok) throw new Error('Dataset could not be loaded.');
         return r.json();

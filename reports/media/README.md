@@ -27,7 +27,7 @@ Measured coverage from the current source snapshot:
 | Premier League | 2,466 | 897 | 36.37% |
 | La Liga | 2,677 | 584 | 21.82% |
 
-Coverage is intentionally incomplete: no image was downloaded where identity matching or licence metadata was not sufficiently clear. Players without a verified Commons portrait use initials in the League Explorer. Existing portrait assets used by the app’s older featured-player cards remain separate and are not used or counted for the League Explorer because their reuse status is not part of this Commons verification.
+Coverage is intentionally incomplete: no image was downloaded where identity matching or licence metadata was not sufficiently clear. All player-photo components use only the Commons-verified catalogue; players without a verified portrait use initials. The older `web/public/data/portraits.json` Transfermarkt URL list is retained as legacy provenance but is no longer loaded or rendered by the app.
 
 ## Build and QA
 

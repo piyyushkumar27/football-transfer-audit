@@ -2,8 +2,10 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 const motionPreviewProfile = process.env.AUDIT_MOTION_PREVIEW === '1';
+const isGitHubPages = process.env.GITHUB_PAGES === 'true';
 
 export default defineConfig({
+  base: isGitHubPages ? '/football-transfer-audit/' : '/',
   plugins: [
     react(),
     {

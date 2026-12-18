@@ -1,13 +1,14 @@
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { useMotionPreferences, useSharedInterval } from './Motion';
+import { assetUrl } from './asset-url';
 const Portraits = createContext({});
 export function PortraitProvider({ children }) {
   const [photos, setPhotos] = useState({});
   useEffect(() => {
-    fetch('/data/portraits.json')
-      .then((r) => (r.ok ? r.json() : {}))
-      .then(setPhotos)
+    fetch(assetUrl('/data/media-catalog.json'))
+      .then((r) => (r.ok ? r.json() : { players: {} }))
+      .then((catalog) => setPhotos(catalog.players ?? {}))
       .catch(() => {});
   }, []);
   return <Portraits.Provider value={photos}>{children}</Portraits.Provider>;
@@ -25,8 +26,9 @@ export function PlayerPhoto({ id, name, className = '', eager = false }) {
     <div className={'player-photo ' + className}>
       {entry?.src && !failed ? (
         <img
-          src={entry.src}
+          src={assetUrl(entry.src)}
           alt={`${entry.name} portrait`}
+          title={`${entry.credit || 'Wikimedia Commons contributor'} · ${entry.license || 'Licence details in photo catalogue'}`}
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
           onError={() => setFailed(true)}
