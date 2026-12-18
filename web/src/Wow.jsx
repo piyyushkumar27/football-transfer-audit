@@ -949,7 +949,8 @@ function Galaxy() {
                     fill={n.id === current ? '#dd5738' : '#6c8a9a'}
                     stroke="#d99d84"
                   />
-                  <text x={x} y={y + 33} textAnchor="middle" fill="#3a5262" fontSize="9">
+                  <text className="galaxy-club-label" x={x} y={y + 33} textAnchor="middle">
+                    <title>{n.name}</title>
                     {shortClub(n.name)}
                   </text>
                 </g>
