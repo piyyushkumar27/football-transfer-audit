@@ -606,17 +606,21 @@ function App() {
               portfolio. This project follows recorded transfer fees and makes the limitations
               visible.
             </p>
-            <div className="author-links" aria-label="Piyush's profiles">
-              <a
-                href="https://www.linkedin.com/in/piyush-kumar-48ba6344a/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                LinkedIn <ExternalLink size={14} />
-              </a>
-              <a href="https://github.com/piyyushkumar27" target="_blank" rel="noreferrer">
-                GitHub <ExternalLink size={14} />
-              </a>
+            <div className="author-contact" aria-label="Contact Piyush">
+              <span className="eyebrow">CONTACT THE ANALYST</span>
+              <div className="author-links" aria-label="Piyush's contact links">
+                <a
+                  href="https://www.linkedin.com/in/piyush-kumar-48ba6344a/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  LinkedIn <ExternalLink size={14} />
+                </a>
+                <a href="https://github.com/piyyushkumar27" target="_blank" rel="noreferrer">
+                  GitHub <ExternalLink size={14} />
+                </a>
+                <a href="mailto:piyushkumarrr27@gmail.com">Email Piyush</a>
+              </div>
             </div>
             <div className="method-grid">
               <Reveal>
