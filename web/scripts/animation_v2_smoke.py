@@ -41,6 +41,7 @@ with sync_playwright() as p:
     cta = page.locator('.hero-actions .primary')
     cta.scroll_into_view_if_needed()
     cta.hover()
+    page.wait_for_timeout(250)
     hover_scale = cta.evaluate("e => new DOMMatrix(getComputedStyle(e).transform).a")
     hover_shadow = cta.evaluate("e => getComputedStyle(e).boxShadow")
     check('CTA hover scales to 1.03 and applies a soft shadow', abs(hover_scale - 1.03) < .01 and '4px' in hover_shadow)

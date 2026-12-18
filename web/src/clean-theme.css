@@ -579,3 +579,161 @@ footer a:hover {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.author-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  max-width: 1280px;
+  margin: 0 auto 28px;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid #c8cdd5;
+  background: #fff;
+}
+.author-copy {
+  min-width: 0;
+  max-width: 760px;
+}
+.author-copy .eyebrow {
+  color: var(--v-cobalt);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+.author-copy h2 {
+  margin: 7px 0 8px;
+  color: var(--v-ink);
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.1;
+}
+.author-copy p {
+  max-width: 70ch;
+  margin: 6px 0;
+  color: #454b55 !important;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.author-copy .author-source {
+  margin-top: 12px;
+  color: #343a43 !important;
+  font-size: 12px;
+  font-weight: 700;
+}
+.author-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: 100%;
+}
+footer .author-links .author-icon-link,
+footer .author-links .author-repo-link {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid #aab2bd;
+  background: #f8f9fb;
+  color: #173ac6 !important;
+  font-size: 13px;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    transform var(--motion-duration-hover) var(--motion-ease-out),
+    background-color var(--motion-duration-hover) var(--motion-ease-out);
+}
+footer .author-links .author-icon-link:hover,
+footer .author-links .author-repo-link:hover {
+  transform: translateY(-2px);
+  background: #eef1f6;
+  color: #173ac6 !important;
+}
+footer .author-links .author-icon-link:focus-visible,
+footer .author-links .author-repo-link:focus-visible {
+  outline: 3px solid var(--v-cobalt);
+  outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .author-panel {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+  }
+  .author-links {
+    justify-content: flex-start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  footer .author-links .author-icon-link,
+  footer .author-links .author-repo-link {
+    transition: none;
+  }
+  footer .author-links .author-icon-link:hover,
+  footer .author-links .author-repo-link:hover {
+    transform: none;
+  }
+}
+html[data-effects-mode='off'] footer .author-links .author-icon-link,
+html[data-effects-mode='off'] footer .author-links .author-repo-link {
+  transition: none;
+}
+html[data-effects-mode='off'] footer .author-links .author-icon-link:hover,
+html[data-effects-mode='off'] footer .author-links .author-repo-link:hover {
+  transform: none;
+}
+footer.author-site-footer {
+  margin-top: 0;
+  padding: 24px max(30px, calc((100vw - 1280px) / 2));
+  border-top: 1px solid #d1d5dc;
+  background: #f0f2f5;
+}
+.author-site-footer .author-panel {
+  margin-bottom: 0;
+}
+@keyframes author-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.author-panel {
+  animation: author-panel-enter var(--motion-duration-reveal) var(--motion-ease-out) both;
+}
+html[data-effects-mode='reduced'] .author-panel,
+html[data-effects-mode='off'] .author-panel {
+  animation: none;
+}
+html[data-effects-mode='reduced'] footer .author-links .author-icon-link,
+html[data-effects-mode='reduced'] footer .author-links .author-repo-link,
+html[data-effects-mode='off'] footer .author-links .author-icon-link,
+html[data-effects-mode='off'] footer .author-links .author-repo-link {
+  transition: none;
+}
+html[data-effects-mode='reduced'] footer .author-links .author-icon-link:hover,
+html[data-effects-mode='reduced'] footer .author-links .author-repo-link:hover,
+html[data-effects-mode='off'] footer .author-links .author-icon-link:hover,
+html[data-effects-mode='off'] footer .author-links .author-repo-link:hover {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .author-panel {
+    animation: none;
+  }
+  footer .author-links .author-icon-link,
+  footer .author-links .author-repo-link {
+    transition: none;
+  }
+  footer .author-links .author-icon-link:hover,
+  footer .author-links .author-repo-link:hover {
+    transform: none;
+  }
+}

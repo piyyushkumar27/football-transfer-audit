@@ -464,8 +464,9 @@ function App() {
               Mathematical thinking.
             </h2>
             <p>
-              I'm Piyush, a 19-year-old BSc Maths student building evidence-first data
-              analysis. This project follows the money—and makes the limitations visible.
+              I'm Piyush, a BSc Mathematics student building an evidence-first data analyst
+              portfolio. This project follows recorded transfer fees and makes the limitations
+              visible.
             </p>
             <div className="method-grid">
               <Reveal>
@@ -505,9 +506,6 @@ function App() {
                 ))}
               </div>
             </section>
-            <p className="muted">
-              Contact and résumé links will be added in the portfolio phase.
-            </p>
             <a
               className="text-link"
               href="https://www.kaggle.com/datasets/davidcariboo/player-scores"
