@@ -6,10 +6,6 @@ This is an evidence-first audit of recorded fees and model-based player-value es
 
 **Live demo:** [piyyushkumar27.github.io/football-transfer-audit](https://piyyushkumar27.github.io/football-transfer-audit/)
 
-**Text-only brief for non-JavaScript readers:** [Project review brief](https://piyyushkumar27.github.io/football-transfer-audit/ai-review.html)
-
-**Rendered screenshot pack:** [Desktop and mobile PDF](https://piyyushkumar27.github.io/football-transfer-audit/ai-review-captures.pdf)
-
 **Source:** [github.com/piyyushkumar27/football-transfer-audit](https://github.com/piyyushkumar27/football-transfer-audit)
 
 ## Status

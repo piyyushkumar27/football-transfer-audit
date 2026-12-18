@@ -533,8 +533,6 @@ function App() {
           <a href={assetUrl('/data/media-catalog.json')} target="_blank" rel="noreferrer">
             Photo credits &amp; licences ↗
           </a>
-          {' · '}
-          <a href={assetUrl('/ai-review.html')}>Text-only project brief ↗</a>
         </p>
       </footer>
     </>
