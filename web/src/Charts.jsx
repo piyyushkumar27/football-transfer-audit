@@ -17,6 +17,7 @@ import {
   PolarAngleAxis,
 } from 'recharts';
 import { money, shortClub, seasonLabel } from './analytics';
+import ClubBadge from './ClubBadge';
 import { useMotionPreferences } from './Motion';
 const tip = {
   background: 'var(--v-paper)',
@@ -34,6 +35,37 @@ function useNarrow() {
     return () => m.removeEventListener('change', update);
   }, []);
   return n;
+}
+function ClubChartTick({ x, y, payload, club, vertical = false }) {
+  if (!club) return null;
+  const width = vertical ? 84 : 96;
+  return (
+    <foreignObject
+      x={vertical ? x - width : x - width / 2}
+      y={y - 12}
+      width={width}
+      height={24}
+      aria-hidden="true"
+    >
+      <div xmlns="http://www.w3.org/1999/xhtml" className="club-chart-tick">
+        <ClubBadge clubId={club.club_id} name={club.club_name} size={16} nameAdjacent />
+        <span>{payload.value}</span>
+      </div>
+    </foreignObject>
+  );
+}
+function SpendTooltip({ active, payload }) {
+  if (!active || !payload?.length) return null;
+  const club = payload[0].payload;
+  return (
+    <div className="club-chart-tooltip" style={tip}>
+      <div className="club-chart-tooltip-name">
+        <ClubBadge clubId={club.club_id} name={club.club_name} size={24} nameAdjacent />
+        <strong>{club.club_name}</strong>
+      </div>
+      <span>{money(club.spend, 2)} · known fees</span>
+    </div>
+  );
 }
 export function SpendChart({ rows, selected }) {
   const { reduced, compact } = useMotionPreferences();
@@ -73,7 +105,9 @@ export function SpendChart({ rows, selected }) {
               <YAxis
                 type="category"
                 dataKey="label"
-                tick={tick}
+                tick={(props) => (
+                  <ClubChartTick {...props} club={rows[props.index]} vertical />
+                )}
                 axisLine={false}
                 tickLine={false}
                 width={85}
@@ -83,7 +117,7 @@ export function SpendChart({ rows, selected }) {
             <>
               <XAxis
                 dataKey="label"
-                tick={tick}
+                tick={(props) => <ClubChartTick {...props} club={rows[props.index]} />}
                 axisLine={false}
                 tickLine={false}
                 interval={0}
@@ -97,11 +131,7 @@ export function SpendChart({ rows, selected }) {
               />
             </>
           )}
-          <Tooltip
-            contentStyle={tip}
-            cursor={{ fill: '#ffffff05' }}
-            formatter={(v) => [money(v, 2), 'Known fees']}
-          />
+          <Tooltip content={<SpendTooltip />} cursor={{ fill: '#ffffff05' }} />
           <Bar
             dataKey="spend"
             radius={narrow ? [0, 3, 3, 0] : [4, 4, 0, 0]}

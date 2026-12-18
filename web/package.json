@@ -7,7 +7,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "test": "node --test src/analytics.test.js src/motion.test.js src/motion-runtime.test.js src/wow.test.js src/contrast.test.js src/webgl-support.test.js src/effects-policy.test.js src/spend-race.test.js",
+    "test": "node --test src/analytics.test.js src/motion.test.js src/motion-runtime.test.js src/wow.test.js src/contrast.test.js src/webgl-support.test.js src/effects-policy.test.js src/spend-race.test.js src/club-badge.test.js",
     "format": "prettier --write src vite.config.js index.html",
     "format:check": "prettier --check src vite.config.js index.html"
   },

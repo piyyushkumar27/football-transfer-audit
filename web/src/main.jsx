@@ -21,6 +21,7 @@ import {
 } from './Motion';
 import HeroVisual from './HeroVisual';
 import { PortraitProvider, PlayerPhoto, PhotoDeck } from './PlayerPhotos';
+import ClubBadge from './ClubBadge';
 import {
   ArrowUpRight,
   ArrowRight,
@@ -142,6 +143,123 @@ function Select({ label, value, onChange, children }) {
       </select>
       <ChevronDown size={13} />
     </label>
+  );
+}
+function ClubPicker({ label, value, onChange, options, allLabel = 'All clubs' }) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef(null);
+  const triggerRef = useRef(null);
+  const optionRefs = useRef([]);
+  const selected = options.find((option) => String(option.club_id) === String(value));
+  useEffect(() => {
+    if (!open) return;
+    const closeOutside = (event) => {
+      if (!rootRef.current?.contains(event.target)) setOpen(false);
+    };
+    document.addEventListener('pointerdown', closeOutside);
+    return () => document.removeEventListener('pointerdown', closeOutside);
+  }, [open]);
+  function choose(nextValue) {
+    onChange(String(nextValue));
+    setOpen(false);
+    triggerRef.current?.focus();
+  }
+  function handleOptionKeyDown(event, index) {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setOpen(false);
+      triggerRef.current?.focus();
+    } else if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      optionRefs.current[Math.min(index + 1, options.length)].focus();
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      optionRefs.current[Math.max(index - 1, 0)].focus();
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      optionRefs.current[0].focus();
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      optionRefs.current[options.length].focus();
+    }
+  }
+  return (
+    <div className="club-picker" ref={rootRef}>
+      <button
+        ref={triggerRef}
+        type="button"
+        className="club-picker-trigger"
+        aria-label={`${label}: ${selected?.club_name ?? allLabel}`}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        onClick={() => setOpen((current) => !current)}
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowDown') {
+            event.preventDefault();
+            if (open) {
+              optionRefs.current[0]?.focus();
+            } else {
+              setOpen(true);
+              requestAnimationFrame(() => optionRefs.current[0]?.focus());
+            }
+          } else if (event.key === 'ArrowUp') {
+            event.preventDefault();
+            if (!open) {
+              setOpen(true);
+              requestAnimationFrame(() => optionRefs.current[options.length]?.focus());
+            } else {
+              optionRefs.current[options.length]?.focus();
+            }
+          } else if (event.key === 'Escape') {
+            setOpen(false);
+          }
+        }}
+      >
+        {selected && (
+          <ClubBadge
+            clubId={selected.club_id}
+            name={selected.club_name}
+            size={24}
+            nameAdjacent
+          />
+        )}
+        <span className="club-picker-label">{selected?.club_name ?? allLabel}</span>
+        <ChevronDown size={14} aria-hidden="true" />
+      </button>
+      {open && (
+        <div className="club-picker-list" role="listbox" aria-label={label}>
+          <button
+            ref={(node) => (optionRefs.current[0] = node)}
+            type="button"
+            role="option"
+            aria-selected={value === 'all'}
+            onClick={() => choose('all')}
+            onKeyDown={(event) => handleOptionKeyDown(event, 0)}
+          >
+            {allLabel}
+          </button>
+          {options.map((option, index) => (
+            <button
+              key={option.club_id}
+              ref={(node) => (optionRefs.current[index + 1] = node)}
+              type="button"
+              role="option"
+              aria-selected={String(value) === String(option.club_id)}
+              onClick={() => choose(option.club_id)}
+              onKeyDown={(event) => handleOptionKeyDown(event, index + 1)}
+            >
+              <ClubBadge
+                clubId={option.club_id}
+                name={option.club_name}
+                size={24}
+                nameAdjacent
+              />
+              <span>{option.club_name}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
 function Tag({ children, green = false }) {
@@ -742,6 +860,7 @@ function Overview({ data, onTab, onMethod, onCinema, cinemaTrigger, cinemaOpen }
   const heroEase = motionEasing('--motion-ease-out', 'cubic-bezier(0, 0, 0.2, 1)');
   const heroOffset = motionLength('--motion-distance-hero', 20);
   const clubs = useMemo(() => aggregateClubs(data.clubSeasons), [data]);
+  const selectedClub = clubs.find((row) => String(row.club_id) === club);
   const filtered = data.clubSeasons.filter(
     (r) => season === 'all' || r.season === Number(season),
   );
@@ -901,6 +1020,12 @@ function Overview({ data, onTab, onMethod, onCinema, cinemaTrigger, cinemaOpen }
           <article className="finding-tile cobalt-tile">
             <span className="finding-index">03 / RECORDED SPEND</span>
             <strong>
+              <ClubBadge
+                clubId={clubs[0]?.club_id}
+                name={clubs[0]?.club_name}
+                size={16}
+                nameAdjacent
+              />{' '}
               {shortClub(clubs[0]?.club_name ?? 'N/A')} · {money(clubs[0]?.spend, 2)}
             </strong>
             <h3>Highest known incoming total</h3>
@@ -1002,25 +1127,25 @@ function Overview({ data, onTab, onMethod, onCinema, cinemaTrigger, cinemaOpen }
                 <Target size={19} />
               </span>
             </div>
-            <Select label="Club report card" value={club} onChange={setClub}>
-              {clubs.map((c) => (
-                <option key={c.club_id} value={c.club_id}>
-                  {c.club_name}
-                </option>
-              ))}
-            </Select>
+            <ClubPicker
+              label="Club report card"
+              value={club}
+              onChange={setClub}
+              options={clubs.map(({ club_id, club_name }) => ({
+                club_id,
+                club_name: shortClub(club_name),
+              }))}
+              allLabel="Select a club"
+            />
             <div className="club-identity">
-              <div className="club-monogram">
-                {shortClub(clubs.find((c) => String(c.club_id) === club)?.club_name ?? '')
-                  .split(' ')
-                  .map((x) => x[0])
-                  .join('')
-                  .slice(0, 3)}
-              </div>
+              <ClubBadge
+                clubId={selectedClub?.club_id ?? club}
+                name={selectedClub?.club_name ?? 'Club not recorded'}
+                size={48}
+                nameAdjacent
+              />
               <div>
-                <h3>
-                  {shortClub(clubs.find((c) => String(c.club_id) === club)?.club_name ?? '')}
-                </h3>
+                <h3>{shortClub(selectedClub?.club_name ?? '')}</h3>
                 <p>{season === 'all' ? 'Across available PL seasons' : seasonLabel(season)}</p>
               </div>
             </div>
@@ -1069,9 +1194,14 @@ function Overview({ data, onTab, onMethod, onCinema, cinemaTrigger, cinemaOpen }
             <div className="panel-head">
               <div>
                 <h3>DOES MONEY BUY POINTS?</h3>
-                <p>
-                  {shortClub(clubs.find((c) => String(c.club_id) === club)?.club_name ?? '')} ·
-                  full available history
+                <p className="club-heading-label">
+                  <ClubBadge
+                    clubId={selectedClub?.club_id}
+                    name={selectedClub?.club_name}
+                    size={16}
+                    nameAdjacent
+                  />{' '}
+                  {shortClub(selectedClub?.club_name ?? '')} · full available history
                 </p>
               </div>
               <div className="chart-legend">
@@ -1133,8 +1263,14 @@ function Overview({ data, onTab, onMethod, onCinema, cinemaTrigger, cinemaOpen }
               </span>
             </h3>
             <p>
-              Chelsea leads recorded incoming fees across the full audit. But fees alone don’t
-              measure value, impact or a club’s return.
+              <ClubBadge
+                clubId={clubs[0]?.club_id}
+                name={clubs[0]?.club_name}
+                size={16}
+                nameAdjacent
+              />{' '}
+              {shortClub(clubs[0]?.club_name ?? 'No club')} leads recorded incoming fees across
+              the full audit. But fees alone don’t measure value, impact or a club’s return.
             </p>
             <button className="text-link" onClick={() => onTab('deals')}>
               Look beyond the price tag <ArrowUpRight size={16} />
@@ -1177,6 +1313,12 @@ function Overview({ data, onTab, onMethod, onCinema, cinemaTrigger, cinemaOpen }
                         className="table-club"
                         onClick={() => setClub(String(r.club_id))}
                       >
+                        <ClubBadge
+                          clubId={r.club_id}
+                          name={r.club_name}
+                          size={16}
+                          nameAdjacent
+                        />
                         {shortClub(r.club_name)}
                         <ArrowUpRight size={12} />
                       </button>
@@ -1244,12 +1386,19 @@ function Deals({ data }) {
     [club, setClub] = useState('all'),
     [mode, setMode] = useState('positive'),
     [limit, setLimit] = useState(18);
-  const clubs = [...new Set(data.transfers.map((r) => r.to_club_name))].sort();
+  const clubs = Array.from(
+    new Map(
+      data.transfers.map((row) => [
+        String(row.to_club_id),
+        { club_id: row.to_club_id, club_name: row.to_club_name },
+      ]),
+    ).values(),
+  ).sort((a, b) => a.club_name.localeCompare(b.club_name));
   const eligible = data.transfers.filter((r) => r.score_status === 'eligible_value_gap');
   let rows = data.transfers.filter(
     (r) =>
       r.player_name.toLowerCase().includes(search.toLowerCase()) &&
-      (club === 'all' || r.to_club_name === club),
+      (club === 'all' || String(r.to_club_id) === String(club)),
   );
   rows = rows
     .filter((r) =>
@@ -1319,19 +1468,16 @@ function Deals({ data }) {
               setLimit(18);
             }}
           />
-          <Select
+          <ClubPicker
             label="Buying club"
             value={club}
             onChange={(v) => {
               setClub(v);
               setLimit(18);
             }}
-          >
-            <option value="all">All buying clubs</option>
-            {clubs.map((c) => (
-              <option key={c}>{c}</option>
-            ))}
-          </Select>
+            options={clubs}
+            allLabel="All buying clubs"
+          />
         </div>
       </div>
       <div className="results-label">
@@ -1370,12 +1516,28 @@ function Deals({ data }) {
           >
             <PlayerPhoto name={r.player_name} className="deal-portrait" />
             <div className="deal-top">
-              <span className="small-muted">{r.to_club_name.toUpperCase()}</span>
+              <span className="deal-club-label">
+                <ClubBadge
+                  clubId={r.to_club_id}
+                  name={r.to_club_name}
+                  size={16}
+                  nameAdjacent
+                />
+                {r.to_club_name}
+              </span>
               <span className="rank-no">{String(i + 1).padStart(2, '0')}</span>
             </div>
             <h3>{r.player_name}</h3>
-            <p className="small-muted">
-              {r.from_club_name} <ArrowRight size={11} /> {r.to_club_name}
+            <p className="small-muted deal-club-route">
+              <ClubBadge
+                clubId={r.from_club_id}
+                name={r.from_club_name}
+                size={16}
+                nameAdjacent
+              />
+              {r.from_club_name} <ArrowRight size={11} aria-hidden="true" />
+              <ClubBadge clubId={r.to_club_id} name={r.to_club_name} size={16} nameAdjacent />
+              {r.to_club_name}
             </p>
             {r.value_gap_score != null ? (
               <>
@@ -1709,7 +1871,16 @@ function January({ data, saved, setSaved }) {
                   {Math.floor(p.age_years)} years · {integer(p.minutes_365d)} observed min
                 </p>
                 <p className="last-club">
-                  Last observed: {p.last_observed_club ?? 'club not in directory'}
+                  Last observed:{' '}
+                  {p.last_observed_club_id != null && (
+                    <ClubBadge
+                      clubId={p.last_observed_club_id}
+                      name={p.last_observed_club}
+                      size={16}
+                      nameAdjacent
+                    />
+                  )}{' '}
+                  {p.last_observed_club ?? 'club not in directory'}
                 </p>
                 <div className="deal-values">
                   <div>
