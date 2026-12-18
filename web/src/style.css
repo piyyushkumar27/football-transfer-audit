@@ -136,22 +136,22 @@ header {
   top: -4px;
   margin: 0 2px;
 }
-nav {
+header nav {
   display: flex;
   align-items: stretch;
   gap: 29px;
   height: 100%;
 }
-nav button {
+header nav button {
   font-size: 12px;
   color: #63717a;
   position: relative;
   padding: 0;
 }
-nav button.active {
+header nav button.active {
   color: #243747;
 }
-nav button.active > span {
+header nav button.active > span {
   position: absolute;
   bottom: 0;
   left: 0;
@@ -1420,7 +1420,7 @@ hr {
   .header-inner {
     padding: 0 28px;
   }
-  nav {
+  header nav {
     gap: 20px;
   }
   .hero {
@@ -1506,7 +1506,7 @@ hr {
     display: block;
     padding: 0;
   }
-  nav {
+  header nav {
     display: none;
     position: absolute;
     left: 0;
@@ -1518,11 +1518,11 @@ hr {
     border-bottom: 1px solid #cdc9bf;
     z-index: 10;
   }
-  nav.open {
+  header nav.open {
     display: flex;
     justify-content: space-between;
   }
-  nav button {
+  header nav button {
     padding: 10px 0;
   }
   .hero {
@@ -2244,11 +2244,11 @@ hr {
   .method > p {
     font-size: 12px;
   }
-  nav.open {
+  header nav.open {
     padding: 14px 20px;
     gap: 10px;
   }
-  nav button {
+  header nav button {
     font-size: 10px;
   }
 }

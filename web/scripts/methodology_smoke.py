@@ -15,8 +15,20 @@ with sync_playwright() as p:
         method=page.get_by_role('button',name='Method',exact=True)
         method.focus();page.keyboard.press('Enter')
         expect(page.locator('.methodology-page')).to_be_visible()
-        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
-        results.append(f'{width}px keyboard navigation opens Method page without overflow')
+        hero_layout = page.locator('.methodology-hero').evaluate(
+            "e => ({tag: e.tagName, titleTop: e.querySelector('h1').getBoundingClientRect().top, "
+            "tickerBottom: document.querySelector('.street-ticker').getBoundingClientRect().bottom, "
+            "jumpPosition: getComputedStyle(e.querySelector('.methodology-jumps')).position})"
+        )
+        assert (
+            hero_layout['tag'] == 'DIV'
+            and hero_layout['titleTop'] >= hero_layout['tickerBottom']
+            and hero_layout['jumpPosition'] == 'static'
+        ), hero_layout
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width
+        results.append(
+            f'{width}px keyboard navigation opens clean Method hero without ticker overlap or jump-nav overlay'
+        )
         page.get_by_role('link',name='Known limitations').click()
         expect(page).to_have_url(__import__('re').compile(r'#limitations$'))
         results.append(f'{width}px in-page limitations link is operable')

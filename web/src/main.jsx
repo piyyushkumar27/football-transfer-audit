@@ -541,7 +541,7 @@ function App() {
 function Methodology({ data }) {
   return (
     <article className="methodology-page" aria-labelledby="methodology-title">
-      <header className="methodology-hero">
+      <div className="methodology-hero">
         <span className="eyebrow">THE RECEIPTS / METHOD & LIMITATIONS</span>
         <h1 id="methodology-title">HOW THIS AUDIT WORKS.</h1>
         <p>
@@ -554,7 +554,7 @@ function Methodology({ data }) {
           <a href="#method-model">Value model</a>
           <a href="#limitations">Known limitations</a>
         </nav>
-      </header>
+      </div>
       <section className="methodology-section" id="method-data">
         <span className="methodology-step">01 / SOURCE AND JOINS</span>
         <h2>One source snapshot. Several careful joins.</h2>
