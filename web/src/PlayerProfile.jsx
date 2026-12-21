@@ -449,8 +449,9 @@ export default function PlayerProfile({
           )}
           <p className="profile-context-note">
             Fee state is kept separate: zero is a recorded amount; unknown is missing. The
-            model-based value gap is not market value, causation, realised performance, or
-            proof of bargain or waste. A transfer fee is not necessarily a pre-transfer quote.
+            model-based value gap is a descriptive comparison, not market value, causation,
+            realised performance, or evidence of transfer success or failure. A transfer fee is
+            not necessarily a pre-transfer quote.
           </p>
         </section>
 

@@ -103,8 +103,8 @@ const analysisQuestions = [
     'Not reliably. The source lacks a dependable transfer-type field, so zero-fee movements remain unclassified and candidate movements are not all guaranteed to be permanent signings.',
   ],
   [
-    'Does the biggest spender waste the most money?',
-    'The data cannot establish that. Fee totals do not include full deal economics, player roles, injuries or counterfactuals, and a relationship between spending and results would not prove causation.',
+    'What does the highest recorded fee total show?',
+    'It shows known incoming fees only. It does not include full deal economics, player roles, injuries or counterfactuals, and it does not establish sporting value or causation.',
   ],
   [
     'How are club points calculated?',
@@ -124,7 +124,7 @@ const analysisQuestions = [
   ],
   [
     'What does a “value gap” mean?',
-    'For eligible records it compares a recorded fee with the model’s estimated market value. A positive gap means the estimate is above the fee; it is not proof of a bargain, waste, fraud or future performance.',
+    'For eligible records it compares a recorded fee with the model’s estimated market value. A positive gap means the estimate is above the fee; it is a descriptive comparison, not evidence of transfer success, failure, causation or misconduct.',
   ],
   [
     'Why are some transfers not scored?',
@@ -641,7 +641,8 @@ function App() {
                 <b>03 / BOUNDARIES</b>
                 <p>
                   Known nominal fees only. No wages or add-ons. Loans are unclassified. Points
-                  exclude deductions. Model gaps are not proof of waste or fraud.
+                  exclude deductions. Model gaps are descriptive comparisons, not evidence of
+                  transfer success, failure or misconduct.
                 </p>
               </Reveal>
             </div>
@@ -879,8 +880,8 @@ function Methodology({ data }) {
           </li>
           <li>
             <b>Transfermarkt valuations are estimates.</b> They are not transaction prices or
-            independent ground truth. A value gap is not proof of a bargain, a failure, waste,
-            fraud or causal impact.
+            independent ground truth. A value gap is a descriptive comparison, not evidence of
+            transfer success, failure, causation or misconduct.
           </li>
           <li>
             <b>Outcomes are incomplete.</b> Appearance coverage, injuries, contract length,
@@ -1020,7 +1021,7 @@ function Overview({ data, onTab, onMethod, onCinema, cinemaTrigger, cinemaOpen }
         </span>
         <strong>Where did Premier League transfer money go, and what did it buy?</strong>
         <span className="ticker-answer">
-          Spending ≠ waste. We audit the evidence. <ArrowUpRight size={15} />
+          Known fees are only one part of the evidence. <ArrowUpRight size={15} />
         </span>
       </div>
       {showAuditMotion ? (
@@ -1082,7 +1083,7 @@ function Overview({ data, onTab, onMethod, onCinema, cinemaTrigger, cinemaOpen }
             <h3>Highest known incoming total</h3>
             <p>
               Across {integer(clubs[0]?.seasons ?? 0)} observed PL seasons. Nominal recorded
-              fees—not net spend or waste.
+              fees—not total costs or a measure of sporting value.
             </p>
           </article>
           <article className="finding-tile model-tile">
@@ -1165,7 +1166,7 @@ function Overview({ data, onTab, onMethod, onCinema, cinemaTrigger, cinemaOpen }
             </Suspense>
             <div className="panel-caption">
               <span className="legend-dot" />
-              Recorded fees only. More spend does not mean more waste.
+              Recorded fees only. Fee totals do not measure sporting value.
             </div>
           </Reveal>
           <Reveal className="panel club-card" direction="right">
@@ -1303,15 +1304,9 @@ function Overview({ data, onTab, onMethod, onCinema, cinemaTrigger, cinemaOpen }
             <h3>
               THE BIGGEST
               <br />
-              SPENDER ISN’T
+              SPENDER LEADS
               <br />
-              AUTOMATICALLY
-              <br />
-              <span>
-                THE BIGGEST
-                <br />
-                WASTER.
-              </span>
+              <span>THE FEE LEDGER.</span>
             </h3>
             <p>
               <ClubBadge
@@ -1335,7 +1330,7 @@ function Overview({ data, onTab, onMethod, onCinema, cinemaTrigger, cinemaOpen }
           <div className="panel-head">
             <div>
               <h3>THE CLUB LEDGER</h3>
-              <p>Ranked by known recorded fees—not waste</p>
+              <p>Ranked by known recorded fees</p>
             </div>
             <Tag>{ranked.length} CLUBS</Tag>
           </div>
@@ -1486,11 +1481,12 @@ function Deals({ data, onOpenProfile }) {
         title="PRICE TAG."
         accent="REALITY CHECK."
         tag="CALENDAR 2025"
-        description="The ‘steals & scams’ question, without the unsupported verdicts. Compare agreed fees with model-estimated value using strictly earlier player information."
+        description="The fee-versus-model gap question, without unsupported verdicts. Compare recorded fees with model-estimated value using strictly earlier player information."
       />
       <Note>
-        A model gap is not proof of a bargain, waste or fraud. The fee is an observed
-        transaction cost, not a verified pre-transfer asking price. Loans remain unclassified.
+        A model gap is a descriptive comparison, not evidence of transfer success, failure or
+        misconduct. The fee is an observed transaction cost, not a verified pre-transfer asking
+        price. Loans remain unclassified.
       </Note>
       <div className="mini-stats">
         <span>

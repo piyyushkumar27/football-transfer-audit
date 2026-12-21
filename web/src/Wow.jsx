@@ -766,7 +766,9 @@ function TimeMachine({ data }) {
           <br />
           <span>DIFFERENT ARMS RACE.</span>
         </h2>
-        <p>Recorded incoming fees—not inflation-adjusted, not net spend, not waste.</p>
+        <p>
+          Recorded incoming fees; nominal, not inflation-adjusted, and not total deal costs.
+        </p>
       </div>
       <div className="race-controls">
         <strong>{seasonLabel(season)}</strong>
@@ -1013,7 +1015,7 @@ function Story({ data }) {
       '01',
       'THE PRICE OF AMBITION.',
       money(leader.spend, 2),
-      `${shortClub(leader.club_name)} leads known incoming fees across the full audit. That makes it the largest recorded spender—not automatically the most wasteful.`,
+      `${shortClub(leader.club_name)} leads known incoming fees across the full audit. This is the largest recorded fee total, not a measure of sporting value or a club’s return.`,
     ],
     [
       '02',
@@ -1085,11 +1087,11 @@ function MoneyRain({ data }) {
         <h2>
           BIG FEES.
           <br />
-          <span>NOT PROVEN WASTE.</span>
+          <span>ABOVE-MODEL GAPS.</span>
         </h2>
         <p>
-          The requested “wasted money” counter would overstate the evidence. This counter
-          instead totals positive fee-over-model gaps across scored 2025 movements.
+          This counter totals positive fee-over-model gaps across scored 2025 movements. It
+          does not measure transfer success, failure or total deal costs.
         </p>
       </div>
       <div className="money-counter">
