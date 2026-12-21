@@ -1,9 +1,19 @@
 name: CI
 
+# The full pipeline suite needs ignored Parquet/model artifacts. Required jobs
+# run tests that do not need those artifacts; the optional full-data job checks
+# for artifacts restored in its runner workspace before running full discovery.
+# A clean GitHub-hosted checkout does not contain those ignored files.
 on:
   push:
-    branches: [main]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      full_data:
+        description: Run full Python tests after restoring ignored pipeline artifacts in the runner workspace
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -27,9 +37,71 @@ jobs:
         run: mypy src/football_transfer_audit
       - name: Test the standalone transfer-row auditor
         run: >-
-          pytest --cov=football_transfer_audit --cov-report=term-missing
+          python -m pytest --cov=football_transfer_audit --cov-report=term-missing
           tests/test_models.py tests/test_audit.py tests/test_loaders.py
           tests/test_cli.py tests/test_reporting.py
+
+  python-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pipeline and development dependencies
+        run: python -m pip install -r requirements.txt -e ".[dev]"
+      - name: Run data-independent Python unittest checks
+        run: >-
+          python -m unittest -v
+          tests.test_clean.CleaningTests.test_missing_zero_positive_and_negative_are_distinct
+          tests.test_clean.CleaningTests.test_future_and_invalid_dates
+          tests.test_dashboard
+          tests.test_recruitment.RecruitmentTests.test_score_bounds_and_unknown_costs
+          tests.test_recruitment.RecruitmentTests.test_model_cannot_score_before_selection
+          tests.test_recruitment.RecruitmentTests.test_inference_ignores_same_day_and_future
+          tests.test_recruitment.RecruitmentTests.test_twins_cosine_self_exclusion_and_ties
+          tests.test_recruitment.RecruitmentTests.test_dated_pool_excludes_future_and_scaler_is_standardized
+          tests.test_training.TrainingTests.test_strict_temporal_feature_fixture
+          tests.test_training.TrainingTests.test_split_boundaries
+          tests.test_training.TrainingTests.test_imputer_only_fits_training_rows
+          tests.test_training.TrainingTests.test_reported_mae_matches_exported_predictions
+
+  python-full-data:
+    if: github.event_name == 'workflow_dispatch' && inputs.full_data == true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pipeline and development dependencies
+        run: python -m pip install -r requirements.txt -e ".[dev]"
+      - name: Check required pipeline artifacts
+        run: |
+          for path in \
+            data/processed/players.parquet \
+            data/processed/clubs.parquet \
+            data/processed/competitions.parquet \
+            data/processed/games.parquet \
+            data/processed/appearances.parquet \
+            data/processed/club_games.parquet \
+            data/processed/transfers.parquet \
+            data/processed/player_valuations.parquet \
+            data/processed/pl_transfers.parquet \
+            data/processed/pl_club_seasons.parquet \
+            data/processed/ml_features.parquet \
+            data/processed/recruitment.json \
+            models/value_model.joblib \
+            models/twin_scaler.joblib; do
+            if [ ! -f "$path" ]; then
+              echo "Missing required artifact: $path"
+              exit 1
+            fi
+          done
+      - name: Run full Python unit discovery
+        run: python -m unittest discover -s tests -v
+      - name: Run complete pytest suite
+        run: python -m pytest
 
   web:
     runs-on: ubuntu-latest
