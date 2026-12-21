@@ -284,7 +284,7 @@ function FindingsStory({ data }) {
                 {clubs[0]?.club_name ?? 'No club'} leads known recorded spend
               </>
             }
-            caveat="Only known recorded fees are summed. Unobserved fees are not treated as zero, and spending is not evidence of waste or value."
+            caveat="Only known recorded fees are summed. Unobserved fees are not treated as zero, and fee totals do not measure sporting value."
             onActive={setActiveFinding}
           >
             <p>{money(clubs[0]?.spend ?? null, 2)} recorded over the observed club-seasons.</p>

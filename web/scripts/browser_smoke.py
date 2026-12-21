@@ -34,7 +34,7 @@ with sync_playwright() as p:
     assert page.locator('.chart-legend span + span i').evaluate('(e)=>getComputedStyle(e).borderTopStyle')=='dashed'
     title=' '.join(page.locator('.hero-question').inner_text().split())
     check('Non-verdict headline appears in the hero',title=='Where did Premier League transfer money go, and what did it buy?')
-    check('Page title and description use evidence-first framing', 'Where did Premier League transfer money go?' in page.title() and 'Spending is not proof of waste.' in page.locator('meta[name="description"]').get_attribute('content'))
+    check('Page title and description use evidence-first framing', 'Where did Premier League transfer money go?' in page.title() and 'Known fees are only one part of the evidence.' in page.locator('meta[name="description"]').get_attribute('content'))
     expect(page.locator('.finding-tile')).to_have_count(4)
     findings=' '.join(page.locator('.key-findings').inner_text().split())
     check('Key findings preserve audited fee counts, spend leader and held-out MAE', all(x in findings for x in ['3,551','2,000','1,238','313','Chelsea','€2.88bn','€489,436']))
